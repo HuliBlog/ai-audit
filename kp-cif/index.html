@@ -258,8 +258,8 @@
   document.querySelector(".bar-top").addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) set(b.getAttribute("data-lang"), true); });
   set(lang, false);
   var deck = document.getElementById("deck");
-  function fit(){ deck.style.zoom = 1; var w = deck.offsetWidth, vw = document.documentElement.clientWidth; deck.style.zoom = vw < w ? vw / w : 1; }
-  window.addEventListener("resize", fit); fit();
+  function fit(){ deck.style.zoom = 1; var w = deck.offsetWidth, vw = document.documentElement.clientWidth; if (!w || !vw) return; deck.style.zoom = vw < w ? vw / w : 1; }
+  window.addEventListener("resize", fit); window.addEventListener("load", fit); document.addEventListener("visibilitychange", fit); fit();
 })();
 </script>
 </body>
