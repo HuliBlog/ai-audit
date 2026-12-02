@@ -167,6 +167,7 @@
       nextT:"Что дальше",
       steps:["Вы отправляете анкету.","При необходимости мы задаём уточняющие вопросы - обычно это один короткий созвон.","Мы готовим окончательное предложение: состав работ, фиксированная стоимость обслуживания и аудита, перечень разовых работ по приёму учёта.","После согласования подписываем договор и получаем доступы к банку, TAXISNET и системе социального страхования."],
       count:function(a,b){return "Заполнено "+a+" из "+b;}, send:"Отправить анкету",
+      failH:"Анкета заполнена, но не дошла до нас", failP:"Автоматическая отправка не сработала. Пожалуйста, нажмите «Отправить копию на почту» или скопируйте ответы и пришлите их нам сообщением.",
       doneH:"Спасибо, анкета отправлена", doneP:"Мы вернёмся с предложением. Чтобы у вас осталась копия ответов, отправьте их себе и нам на почту или скопируйте.",
       mail:"Отправить копию на почту", copy:"Скопировать ответы", copied:"Скопировано" },
     en:{ doc:"Mg Accounting · Questionnaire for a CySEC investment firm",
@@ -181,6 +182,7 @@
       nextT:"What happens next",
       steps:["You submit the questionnaire.","If needed, we ask follow-up questions - usually one short call is enough.","We prepare a final proposal: scope of work, fixed fee for accounting and audit, and the one-off work needed to take over the books.","Once agreed, we sign the engagement letter and receive access to the bank, TAXISNET and the Social Insurance system."],
       count:function(a,b){return a+" of "+b+" answered";}, send:"Submit",
+      failH:"The questionnaire is filled in, but it did not reach us", failP:"Automatic sending did not work. Please press \"E-mail a copy\", or copy your answers and send them to us in a message.",
       doneH:"Thank you, the questionnaire has been sent", doneP:"We will come back with a proposal. To keep a copy of your answers, e-mail them to yourself and to us, or copy them.",
       mail:"E-mail a copy", copy:"Copy answers", copied:"Copied" }
   };
@@ -217,6 +219,8 @@
   var ALL = []; S.forEach(function(s){ s.q.forEach(function(q){ ALL.push(q); }); });
 
   var lang = "ru", ans = {};
+  var failed = false;
+  function fail(){ failed = true; render(); }
   try { var saved = JSON.parse(localStorage.getItem(KEY) || "{}"); ans = saved.ans || {}; if (saved.lang) lang = saved.lang; }
   catch(e){}
   if (!ans || typeof ans !== "object") ans = {};
@@ -229,6 +233,7 @@
     var L = T[lang];
     document.documentElement.lang = lang; document.title = L.doc;
     document.querySelectorAll("[data-t]").forEach(function(el){ el.innerHTML = L[el.getAttribute("data-t")]; });
+    if (failed) { document.querySelector('[data-t="doneH"]').innerHTML = L.failH; document.querySelector('[data-t="doneP"]').innerHTML = L.failP; }
     document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang")===lang); });
     var html = "";
     S.forEach(function(s,si){
@@ -297,9 +302,9 @@
     if (first) { first.scrollIntoView({block:"center"}); var i = first.querySelector("input"); if (i) i.focus({preventScroll:true}); return; }
     var text = summary();
     try {
-      fetch(ENDPOINT, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"},
-        body: JSON.stringify({ company: ans.name || "", field: "Mg Accounting: анкета CIF, Кипр", contactName: ans.contact || "", contactHandle: "", levelName: "Анкета: бухгалтерия CIF", note: text }) }).catch(function(){});
-    } catch(err){}
+      fetch(ENDPOINT, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body: JSON.stringify({ company: ans.name || "", field: "Mg Accounting: анкета CIF, Кипр", contactName: ans.contact || "", contactHandle: "", levelName: "Анкета: бухгалтерия CIF", note: text }) }).then(function(r){ return r.json(); }).then(function(j){ if (!j || !j.ok) fail(); }).catch(fail);
+    } catch(err){ fail(); }
     document.getElementById("mail").href = "mailto:info@maizongroup.com?subject=" + encodeURIComponent("Анкета CIF: " + (ans.name || "")) + "&body=" + encodeURIComponent(text);
     document.body.classList.add("sent"); window.scrollTo(0,0);
   });

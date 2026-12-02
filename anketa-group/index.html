@@ -180,6 +180,7 @@
       nextT:"Что дальше",
       steps:["Вы отправляете анкету.","Мы запрашиваем данные для анализа: регистрационные документы компаний, последнюю отчётность, выгрузки учёта и пример первичных документов по нескольким сделкам.","Проводим короткую встречу с вашим финансовым директором и подтверждаем модель работы.","Представляем предложение отдельными блоками: по каждой компании и по консолидации."],
       count:function(a,b){return "Заполнено "+a+" из "+b;}, send:"Отправить анкету",
+      failH:"Анкета заполнена, но не дошла до нас", failP:"Автоматическая отправка не сработала. Пожалуйста, нажмите «Отправить копию на почту» или скопируйте ответы и пришлите их нам сообщением.",
       doneH:"Спасибо, анкета отправлена", doneP:"Мы вернёмся с запросом данных и планом работ. Чтобы у вас осталась копия ответов, отправьте их себе и нам на почту или скопируйте.",
       mail:"Отправить копию на почту", copy:"Скопировать ответы", copied:"Скопировано" },
     en:{ doc:"Mg Accounting · Questionnaire for a group of companies",
@@ -196,6 +197,7 @@
       nextT:"What happens next",
       steps:["You submit the questionnaire.","We request data for the assessment: company registration documents, latest financial statements, accounting exports and sample source documents for several deals.","We hold a short meeting with your CFO and confirm the working model.","We present the proposal in separate blocks: one per company and one for consolidation."],
       count:function(a,b){return a+" of "+b+" answered";}, send:"Submit",
+      failH:"The questionnaire is filled in, but it did not reach us", failP:"Automatic sending did not work. Please press \"E-mail a copy\", or copy your answers and send them to us in a message.",
       doneH:"Thank you, the questionnaire has been sent", doneP:"We will come back with a data request and a work plan. To keep a copy of your answers, e-mail them to yourself and to us, or copy them.",
       mail:"E-mail a copy", copy:"Copy answers", copied:"Copied" }
   };
@@ -259,6 +261,8 @@
   ];
 
   var lang = "ru", ans = {}, cos = [{}];
+  var failed = false;
+  function fail(){ failed = true; render(); }
   try { var saved = JSON.parse(localStorage.getItem(KEY) || "{}"); ans = saved.ans || {}; if (saved.cos && saved.cos.length) cos = saved.cos; if (saved.lang) lang = saved.lang; }
   catch(e){}
   if (!ans || typeof ans !== "object") ans = {};
@@ -296,6 +300,7 @@
     var L = T[lang];
     document.documentElement.lang = lang; document.title = L.doc;
     document.querySelectorAll("[data-t]").forEach(function(el){ el.innerHTML = L[el.getAttribute("data-t")]; });
+    if (failed) { document.querySelector('[data-t="doneH"]').innerHTML = L.failH; document.querySelector('[data-t="doneP"]').innerHTML = L.failP; }
     document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang")===lang); });
     var html = "";
     S.forEach(function(s,si){
@@ -390,9 +395,9 @@
     if (first) { first.scrollIntoView({block:"center"}); var i = first.querySelector("input"); if (i) i.focus({preventScroll:true}); return; }
     var text = summary();
     try {
-      fetch(ENDPOINT, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"},
-        body: JSON.stringify({ company: ans.group || "", field: "Mg Accounting: анкета для группы компаний", contactName: ans.contact || "", contactHandle: "", levelName: "Анкета: группа компаний", note: text }) }).catch(function(){});
-    } catch(err){}
+      fetch(ENDPOINT, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body: JSON.stringify({ company: ans.group || "", field: "Mg Accounting: анкета для группы компаний", contactName: ans.contact || "", contactHandle: "", levelName: "Анкета: группа компаний", note: text }) }).then(function(r){ return r.json(); }).then(function(j){ if (!j || !j.ok) fail(); }).catch(fail);
+    } catch(err){ fail(); }
     document.getElementById("mail").href = "mailto:info@maizongroup.com?subject=" + encodeURIComponent("Анкета группы компаний: " + (ans.group || "")) + "&body=" + encodeURIComponent(text);
     document.body.classList.add("sent"); window.scrollTo(0,0);
   });
