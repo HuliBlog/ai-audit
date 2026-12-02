@@ -1,0 +1,27 @@
+# Раз в день проверяет, что приёмник заявок с форм audit.maizongroup.com отвечает.
+# Если нет: заводит задачу в этом репозитории и роняет запуск, GitHub пришлёт письмо владельцу.
+name: receiver-check
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check form receiver
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: https://script.google.com/macros/s/AKfycbyD0x_m3pR8nmB0sFk9ci46lMgGOWO2pBquoVyVsvljDY5m1zCmMZXfp_TLEaDvyL_u4A/exec
+          TITLE: "Приёмник заявок audit.maizongroup.com не отвечает"
+        run: |
+          ok() { curl -sL --max-time 60 "$URL" | grep -q '"ok":true'; }
+          if ok; then echo "receiver ok"; exit 0; fi
+          sleep 180
+          if ok; then echo "receiver ok on retry"; exit 0; fi
+          if [ -z "$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$TITLE in:title" --json number --jq '.[0].number')" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "Скрипт Google Apps Script «ИИзация Заявки» не вернул ok. Анкеты, опросник и формы сайта сейчас не доставляют заявки. Что делать: открыть проект в script.google.com под личным аккаунтом, Начать развертывание - Управление развертываниями - карандаш - Новая версия - выдать доступ."
+          fi
+          exit 1
