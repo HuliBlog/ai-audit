@@ -171,7 +171,7 @@
       title:"Учёт, аудит и консолидация <span>для группы компаний</span>",
       sub:"Ответьте на вопросы о компаниях группы, и мы подготовим план работ и расчёт отдельными блоками: по каждой компании и по консолидации.",
       s1b:"5 разделов", s1:"только то, что влияет на объём работ",
-      s2b:"15-20 минут", s2:"ответы сохраняются, можно вернуться",
+      s2b:"10-15 минут", s2:"ответы сохраняются, можно вернуться",
       s3b:"Расчёт по блокам", s3:"каждая компания и консолидация отдельно",
       hint:"Если по какому-то пункту точных данных нет, укажите примерное значение или оставьте поле пустым: уточним на встрече с вашей финансовой командой.",
       yes:"Да", no:"Нет", req:"Заполните это поле",
@@ -188,7 +188,7 @@
       title:"Accounting, audit and consolidation <span>for a group of companies</span>",
       sub:"Tell us about the companies in your group and we will prepare a work plan and a quote in separate blocks: one per company and one for consolidation.",
       s1b:"5 sections", s1:"only what affects the scope of work",
-      s2b:"15-20 minutes", s2:"answers are saved, you can come back",
+      s2b:"10-15 minutes", s2:"answers are saved, you can come back",
       s3b:"Quote by block", s3:"each company and consolidation separately",
       hint:"If you do not have exact figures for an item, give an estimate or leave the field blank: we will clarify it in a meeting with your finance team.",
       yes:"Yes", no:"No", req:"Please fill in this field",
@@ -211,49 +211,34 @@
     {id:"ctask", t:"ms", ru:"Что нужно по этой компании", en:"What is needed for this company", o:[
       ["books","Бухгалтерский учёт","Bookkeeping"],["audit","Аудит","Audit"],["tax","Налоговая отчётность","Tax filings"],
       ["zero","Нулевая отчётность","Nil filings"],["restore","Восстановление учёта","Backlog clean-up"],["liq","Ликвидация","Liquidation"]]},
-    {id:"crole", on:"active", ru:"Чем занимается компания и какова её роль в группе", en:"What the company does and its role in the group"},
     {id:"cturn", on:"active", ru:"Годовой оборот", en:"Annual turnover", hru:"примерно, с валютой и периодом", hen:"approximately, with currency and period"},
-    {id:"cbank", on:"active", ru:"Банковские операции: сколько в месяц", en:"Bank transactions per month", hru:"строк в выписках суммарно", hen:"statement lines across all accounts"},
-    {id:"cdocs", on:"active", ru:"Первичные документы: сколько в месяц", en:"Source documents per month", hru:"контракты, инвойсы, транспортные и страховые документы", hen:"contracts, invoices, shipping and insurance documents"},
+    {id:"cvol", on:"active", ru:"Объём в месяц", en:"Monthly volume", hru:"банковские операции, первичные документы, сотрудники на зарплате", hen:"bank transactions, source documents, employees on payroll"},
     {id:"cacc", on:"active", ru:"Банки, количество счетов и валюты", en:"Banks, number of accounts and currencies"},
-    {id:"cstaff", on:"active", ru:"Количество сотрудников на зарплате", en:"Number of employees on payroll"},
-    {id:"csys", on:"active", ru:"Кто ведёт учёт сейчас и в какой программе", en:"Who keeps the books now and in which software", hru:"своя команда, внешний подрядчик; 1С, QuickBooks, Zoho, Excel и др.", hen:"in-house team, external provider; 1C, QuickBooks, Zoho, Excel, etc."},
-    {id:"cfy", ru:"Финансовый год и последний закрытый период", en:"Financial year and last closed period"},
-    {id:"ctax", ru:"Налоговые регистрации и последние поданные декларации", en:"Tax registrations and latest returns filed", hru:"налог на прибыль, НДС; за какой период подано", hen:"corporate tax, VAT; which period was filed"},
-    {id:"caudit", on:"active", ru:"Последняя аудированная отчётность, аудитор и срок следующего аудита", en:"Latest audited statements, auditor and next audit deadline", hru:"в том числе срок от свободной зоны, банка или контрагента", hen:"including any deadline set by the free zone, a bank or a counterparty"},
+    {id:"csys", on:"active", ru:"Кто ведёт учёт сейчас, в какой программе и какой период закрыт последним", en:"Who keeps the books now, in which software, and the last closed period", hru:"своя команда, внешний подрядчик; 1С, QuickBooks, Zoho, Excel и др.", hen:"in-house team, external provider; 1C, QuickBooks, Zoho, Excel, etc."},
+    {id:"caudit", on:"active", ru:"Последний аудит и срок следующего", en:"Latest audit and next audit deadline", hru:"за какой год, кто аудитор; срок от свободной зоны, банка или контрагента", hen:"which year, which auditor; deadline set by the free zone, a bank or a counterparty"},
     {id:"cfrom", on:"active", ru:"С какой даты нужно принять учёт", en:"From which date should we take over the books"},
-    {id:"csince", on:"idle", ru:"С какого времени нет операций", en:"Since when has there been no activity"},
-    {id:"copen", on:"idle", ru:"Что остаётся открытым", en:"What remains open", hru:"банковские счета, лицензия, сотрудники, визы, аренда", hen:"bank accounts, licence, employees, visas, lease"},
-    {id:"coverdue", ru:"Просроченные отчёты, штрафы и запросы налоговой", en:"Overdue filings, penalties and tax authority requests"}
+    {id:"cidle", on:"idle", ru:"С какого времени нет операций и что остаётся открытым", en:"Since when there is no activity and what remains open", hru:"банковские счета, лицензия, сотрудники, визы, аренда", hen:"bank accounts, licence, employees, visas, lease"},
+    {id:"ctax", ru:"Налоги: регистрации, последние поданные декларации, просрочки", en:"Tax: registrations, latest returns filed, anything overdue", hru:"налог на прибыль, НДС; штрафы и запросы налоговой, если есть", hen:"corporate tax, VAT; penalties and tax authority requests, if any"}
   ];
   var S = [
     { ru:"О группе", en:"About the group", q:[
       {id:"group", r:1, ru:"Название группы и основная деятельность", en:"Group name and core business"},
       {id:"contact", r:1, ru:"Контактное лицо и e-mail", en:"Contact person and e-mail"},
       {id:"decision", ru:"Кто принимает решение и кто финансовый директор группы", en:"Who makes the decision and who is the Group CFO", hru:"имя, должность, страна", hen:"name, position, country"},
-      {id:"turnoverG", ru:"Оборот группы за последний полный год и за текущий", en:"Group turnover for the last full year and the current one", hru:"примерно, с валютой; если цифры относятся к разным компаниям, уточните к каким", hen:"approximately, with currency; if figures refer to different companies, say which"},
-      {id:"structure", ru:"Страны присутствия и общее число юридических лиц", en:"Countries of presence and total number of legal entities", hru:"включая компании, которые остаются у вашей бухгалтерии", hen:"including entities that stay with your own accounting team"},
-      {id:"need", t:"ms", ru:"Какие задачи нужно закрыть", en:"What needs to be covered", o:[
-        ["books","Учёт","Bookkeeping"],["audit","Аудит","Audit"],["tax","Налоги","Tax"],["cons","Консолидация","Consolidation"],
-        ["restore","Восстановление учёта","Backlog clean-up"],["close","Закрытие компаний","Closing entities"]]} ]},
+      {id:"turnoverG", ru:"Оборот группы за последний полный год и за текущий", en:"Group turnover for the last full year and the current one", hru:"примерно, с валютой; если цифры относятся к разным компаниям, уточните к каким", hen:"approximately, with currency; if figures refer to different companies, say which"} ]},
     { ru:"Компании группы", en:"Group companies", co:1 },
     { ru:"Операции и финансирование", en:"Operations and financing", q:[
       {id:"inter", ru:"Между какими компаниями группы есть сделки, займы и взаиморасчёты", en:"Which group companies have deals, loans and settlements with each other"},
-      {id:"goods", t:"yn", ru:"Группа торгует товарами", en:"The group trades goods"},
-      {id:"goodsHow", ru:"Как ведётся товарный учёт", en:"How inventory is tracked", hru:"кто связывает партии товара с контрактами, инвойсами и логистическими документами", hen:"who links shipments to contracts, invoices and logistics documents"},
+      {id:"goodsHow", ru:"Если есть торговля товарами: как ведётся товарный учёт", en:"If the group trades goods: how inventory is tracked", hru:"кто связывает партии товара с контрактами, инвойсами и логистическими документами", hen:"who links shipments to contracts, invoices and logistics documents"},
       {id:"fin", ru:"Торговое финансирование и кредиты", en:"Trade finance and loans", hru:"аккредитивы, факторинг, кредитные линии; в каких компаниях", hen:"letters of credit, factoring, credit lines; in which companies"} ]},
     { ru:"Консолидация и управленческая отчётность", en:"Consolidation and management reporting", q:[
       {id:"cons", t:"ch", ru:"Какая консолидация нужна", en:"Which consolidation is needed", o:[
         ["mgmt","Управленческая","Management"],["ifrs","МСФО","IFRS"],["both","Обе","Both"],["none","Не нужна","Not needed"]]},
-      {id:"consPer", ru:"Какие компании входят в периметр консолидации", en:"Which companies are in the consolidation scope", hru:"включая те, что остаются у вашей бухгалтерии; из какой системы придут их данные", hen:"including those kept by your own team; which system their data will come from"},
-      {id:"users", ru:"Кто пользуется отчётом", en:"Who uses the report", hru:"собственник, финансовый директор, банки, аудиторы", hen:"owner, CFO, banks, auditors"},
-      {id:"freq", ru:"Как часто нужен отчёт и к какому числу закрывается период", en:"How often the report is needed and by which day the period is closed"},
-      {id:"cur", ru:"Валюта отчётности", en:"Reporting currency"},
-      {id:"reports", ru:"Какие отчёты и разрезы нужны", en:"Which reports and breakdowns are needed", hru:"прибыли и убытки, баланс, движение денег; по странам, товарам, сделкам, менеджерам", hen:"P&L, balance sheet, cash flow; by country, product, deal, manager"},
-      {id:"now", ru:"Как отчёт собирается сейчас и сколько времени это занимает", en:"How the report is prepared now and how long it takes"},
-      {id:"coa", t:"yn", ru:"Есть единый план счетов группы", en:"There is a single group chart of accounts"},
-      {id:"elim", t:"yn", ru:"Нужно исключать внутригрупповые операции", en:"Intra-group transactions need to be eliminated"},
-      {id:"consAudit", t:"yn", ru:"Потребуется аудит консолидированной отчётности", en:"The consolidated statements will need an audit"} ]},
+      {id:"consPer", cons:1, ru:"Какие компании входят в периметр консолидации", en:"Which companies are in the consolidation scope", hru:"включая те, что остаются у вашей бухгалтерии; из какой системы придут их данные", hen:"including those kept by your own team; which system their data will come from"},
+      {id:"users", cons:1, ru:"Кто пользуется отчётом, как часто и к какому числу он нужен", en:"Who uses the report, how often and by which day it is needed", hru:"собственник, финансовый директор, банки, аудиторы", hen:"owner, CFO, banks, auditors"},
+      {id:"reports", cons:1, ru:"Какие отчёты и разрезы нужны, в какой валюте", en:"Which reports and breakdowns are needed, in which currency", hru:"прибыли и убытки, баланс, движение денег; по странам, товарам, сделкам, менеджерам", hen:"P&L, balance sheet, cash flow; by country, product, deal, manager"},
+      {id:"now", cons:1, ru:"Как отчёт собирается сейчас и сколько времени это занимает", en:"How the report is prepared now and how long it takes"},
+      {id:"consAudit", cons:1, t:"yn", ru:"Потребуется аудит консолидированной отчётности", en:"The consolidated statements will need an audit"} ]},
     { ru:"Сроки и требования", en:"Timing and requirements", q:[
       {id:"start", ru:"Когда хотите начать и что определяет срок", en:"When you want to start and what drives the timing", hru:"окончание договора с текущим подрядчиком или подписки на учётную систему, срок аудита", hen:"end of the current provider contract or software subscription, audit deadline"},
       {id:"data", ru:"Требования к хранению данных и конфиденциальности", en:"Data storage and confidentiality requirements", hru:"где должны храниться документы, ограничения на обработку, NDA", hen:"where documents must be stored, processing restrictions, NDA"},
@@ -268,6 +253,23 @@
   if (!ans || typeof ans !== "object") ans = {};
   if (!Array.isArray(cos) || !cos.length) cos = [{}];
   try { if (/[?&]lang=en\b/.test(location.search)) lang = "en"; } catch(e){}
+  // ответы, сохранённые в первой версии анкеты, переносим в объединённые поля
+  function merge(o, to, from){
+    var parts = (o[to] || "").trim() ? [o[to].trim()] : [];
+    from.forEach(function(f){ var v = (o[f[0]] || "").trim(); if (v) parts.push(f[1] ? f[1]+": "+v : v); delete o[f[0]]; });
+    if (parts.length) o[to] = parts.join("; ");
+  }
+  cos.forEach(function(c){
+    merge(c, "cvol", [["cbank","банковских операций"],["cdocs","документов"],["cstaff","сотрудников"]]);
+    merge(c, "csys", [["cfy","период"]]);
+    merge(c, "cidle", [["csince",""],["copen",""]]);
+    merge(c, "ctax", [["coverdue","просрочки"]]);
+    merge(c, "cfrom", []); if ((c.crole || "").trim()) { ans.other = ((ans.other || "").trim() ? ans.other.trim()+"\n" : "") + (c.cname || "Компания")+": "+c.crole.trim(); } delete c.crole;
+  });
+  merge(ans, "users", [["freq",""]]);
+  merge(ans, "reports", [["cur","валюта"]]);
+  if ((ans.structure || "").trim()) ans.other = ((ans.other || "").trim() ? ans.other.trim()+"\n" : "") + ans.structure.trim();
+  ["structure","need","goods","coa","elim"].forEach(function(k){ delete ans[k]; });
 
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
   function save(){ try { localStorage.setItem(KEY, JSON.stringify({ans:ans,cos:cos,lang:lang})); } catch(e){} }
@@ -276,6 +278,7 @@
     var idle = c.cstatus === "dormant" || c.cstatus === "close";
     return q.on === "idle" ? idle : !idle;
   }
+  function vis(s){ return s.q.filter(function(q){ return !(q.cons && ans.cons === "none"); }); }
   function coFields(c){ return CO.filter(function(q){ return shown(q, c); }); }
 
   function field(q, name, v, num, req){
@@ -314,7 +317,7 @@
         });
         html += '<div class="addrow"><button type="button" class="btn ghost" id="add">'+L.add+'</button><small>'+esc(L.addHint)+'</small></div>';
       } else {
-        s.q.forEach(function(q,qi){ html += field(q, q.id, ans[q.id], (si+1)+"."+(qi+1), q.r); });
+        vis(s).forEach(function(q,qi){ html += field(q, q.id, ans[q.id], (si+1)+"."+(qi+1), q.r); });
       }
       html += '</section>';
     });
@@ -327,7 +330,7 @@
     var n = 0, all = 0, f = function(v){ return (v || "").trim() ? 1 : 0; };
     S.forEach(function(s){
       if (s.co) cos.forEach(function(c){ coFields(c).forEach(function(q){ all++; n += f(c[q.id]); }); });
-      else s.q.forEach(function(q){ all++; n += f(ans[q.id]); });
+      else vis(s).forEach(function(q){ all++; n += f(ans[q.id]); });
     });
     document.getElementById("count").textContent = T[lang].count(n, all);
     document.getElementById("fill").style.width = (all ? 100*n/all : 0)+"%";
@@ -347,7 +350,7 @@
         out.push(""); out.push("Компания "+(ci+1));
         coFields(c).forEach(function(q){ out.push("  "+q.ru+": "+val(q, c[q.id])); });
       });
-      else s.q.forEach(function(q,qi){ out.push((si+1)+"."+(qi+1)+" "+q.ru+": "+val(q, ans[q.id])); });
+      else vis(s).forEach(function(q,qi){ out.push((si+1)+"."+(qi+1)+" "+q.ru+": "+val(q, ans[q.id])); });
       out.push("");
     });
     return out.join("\n");
@@ -365,7 +368,7 @@
     var m = /^c(\d+)__(.+)$/.exec(el.name);
     if (m) { if (!cos[+m[1]]) return; cos[+m[1]][m[2]] = v; } else ans[el.name] = v;
     save();
-    if (m && m[2] === "cstatus") { var y = window.scrollY; render(); window.scrollTo(0, y); return; }
+    if ((m && m[2] === "cstatus") || el.name === "cons") { var y = window.scrollY; render(); window.scrollTo(0, y); return; }
     if (m && m[2] === "cname") { var hb = el.closest(".co").querySelector(".ch b"); hb.textContent = T[lang].coN(+m[1]+1) + (v.trim() ? " · "+v.trim() : ""); }
     progress();
     var box = el.closest(".q"); if (box && v.trim()) box.classList.remove("err");
