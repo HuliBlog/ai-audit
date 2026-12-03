@@ -84,6 +84,8 @@
   .button.orange:hover{background:#ff9a55}
   .button.line{border-color:rgba(246,240,232,.32);color:var(--on-dark)}
   .button.line:hover{border-color:var(--on-dark)}
+  .pay-note{margin:14px 0 0;font-size:13px;color:var(--muted);max-width:46ch}
+  .pay-note a{text-decoration:underline;text-underline-offset:3px}
   .arr{position:relative;display:inline-block;width:1em;height:1em;overflow:hidden;line-height:1}
   .arr::before,.arr::after{content:attr(data-a);position:absolute;inset:0;transition:translate .45s var(--ease)}
   .arr::after{translate:-110% 110%}
@@ -441,7 +443,7 @@
     <a href="#evening">Вечер</a>
     <a href="#first">Первая встреча</a>
   </nav>
-  <a class="header-cta" href="https://t.me/Mg_Digitai_bot" target="_blank" rel="noopener">Записаться <span class="arr" data-a="↗" aria-hidden="true"></span></a>
+  <a class="header-cta" href="https://book.stripe.com/00w14f37xaX8avt8HEbMQ03" data-pay target="_blank" rel="noopener">Купить место <span class="arr" data-a="↗" aria-hidden="true"></span></a>
 </header>
 
 <main>
@@ -455,7 +457,7 @@
     <span class="eyebrow" data-in style="--i:2;margin:-8px 0 20px;color:var(--copper)">ЛИМАССОЛ &nbsp;·&nbsp; МАЙАМИ &nbsp;·&nbsp; ДУБАЙ</span>
     <p class="lede" data-in style="--i:3">Живые воркшопы для предпринимателей в Лимассоле, Майами и Дубае. За три часа ставите <span class="nb">ИИ-ассистента</span> на свой ноутбук, подключаете к нему рабочие инструменты и собираете первый дашборд.</p>
     <div class="hero-actions" data-in style="--i:4">
-      <a class="button dark mag" href="https://t.me/Mg_Digitai_bot" target="_blank" rel="noopener">Записаться на первую встречу <span class="arr" data-a="↗" aria-hidden="true"></span></a>
+      <a class="button dark mag" href="https://book.stripe.com/00w14f37xaX8avt8HEbMQ03" data-pay target="_blank" rel="noopener">Купить место, 100 € <span class="arr" data-a="↗" aria-hidden="true"></span></a>
       <a class="button ghost mag" href="#video">Смотреть видео <span class="arr down" data-a="↓" aria-hidden="true"></span></a>
     </div>
   </div>
@@ -631,7 +633,8 @@
         <div><span>МЕСТА</span><b>16 мест. Место закрепляем после оплаты</b></div>
         <div><span>ГЕРМЕС</span><b>В программу не входит, заказывается отдельно. 100 € за встречу идут в зачёт, если закажете его в течение 7&nbsp;дней</b></div>
       </div>
-      <a class="button dark mag" href="https://t.me/Mg_Digitai_bot" target="_blank" rel="noopener">Записаться в Telegram <span class="arr" data-a="↗" aria-hidden="true"></span></a>
+      <a class="button dark mag" href="https://book.stripe.com/00w14f37xaX8avt8HEbMQ03" data-pay target="_blank" rel="noopener">Купить место, 100 € <span class="arr" data-a="↗" aria-hidden="true"></span></a>
+      <p class="pay-note">Оплата картой через Stripe. После оплаты откроется ссылка на чат участников. Вопросы: <a href="https://t.me/Mg_Digitai_bot" target="_blank" rel="noopener">в Telegram</a></p>
     </div>
     <div class="ticket-side">
       <div>
@@ -722,10 +725,10 @@
   <canvas id="net" aria-hidden="true"></canvas>
   <span class="eyebrow" data-rv>ЗАПИСЬ ОТКРЫТА</span>
   <h2 data-rv style="--d:.08s">Соберите своего<br><em>ассистента.</em></h2>
-  <p data-rv style="--d:.16s">Напишите нам в Telegram. Пришлём адрес зала и что поставить заранее.</p>
+  <p data-rv style="--d:.16s">Оплатите место, и откроется ссылка на чат участников: там адрес зала и что поставить заранее. Вопросы пишите в Telegram.</p>
   <div class="actions" data-rv style="--d:.24s">
-    <a class="button orange mag" href="https://t.me/Mg_Digitai_bot" target="_blank" rel="noopener">Записаться в Telegram <span class="arr" data-a="↗" aria-hidden="true"></span></a>
-    <a class="button line mag" href="https://digitai.maizongroup.com/" target="_blank" rel="noopener">Сайт Mg DigitAI <span class="arr" data-a="↗" aria-hidden="true"></span></a>
+    <a class="button orange mag" href="https://book.stripe.com/00w14f37xaX8avt8HEbMQ03" data-pay target="_blank" rel="noopener">Купить место, 100 € <span class="arr" data-a="↗" aria-hidden="true"></span></a>
+    <a class="button line mag" href="https://t.me/Mg_Digitai_bot" target="_blank" rel="noopener">Вопрос в Telegram <span class="arr" data-a="↗" aria-hidden="true"></span></a>
   </div>
 </section>
 
@@ -746,6 +749,7 @@
   try{
     var qs=new URLSearchParams(location.search), src=(qs.get('s')||qs.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);
     if(src)[].forEach.call(d.querySelectorAll('a[href^="https://t.me/Mg_Digitai_bot"]'),function(a){a.href='https://t.me/Mg_Digitai_bot?start=hub_'+src});
+    [].forEach.call(d.querySelectorAll('a[data-pay]'),function(a){a.href=a.href.split('?')[0]+'?client_reference_id=hub_'+(src||'site')});
   }catch(e){}
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine=window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches;
