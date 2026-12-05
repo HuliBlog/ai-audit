@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f8f5ef">
+<title>Цифровая команда компании | Mg DigitAI</title>
+<meta name="description" content="Онлайн-курс Mg DigitAI: за шесть коротких уроков у вас появится цифровой сотрудник, который знает ваш продукт, находит ответы в документах и сам присылает сводку важных дел. Первый урок бесплатно, полный курс 149 €.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Цифровая команда компании. Онлайн-курс Mg DigitAI">
+<meta property="og:description" content="Шесть уроков, после которых Claude работает на ваш бизнес: база знаний, сводка писем, черновики ответов в Telegram, ИИ-исследователь и цифровой продажник. Урок 1 бесплатно.">
+<meta property="og:image" content="https://audit.maizongroup.com/ai-hub/mg-glass.jpg">
+<meta property="og:url" content="https://audit.maizongroup.com/kurs/">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ff6b12'/%3E%3Ctext x='7' y='44' font-family='Arial,sans-serif' font-weight='bold' font-size='34' fill='%23171715'%3EMg%3C/text%3E%3C/svg%3E">
+<style>
+  /* Тот же фирменный стиль, что у audit.maizongroup.com/ai-hub/: песочная бумага, оранжевый акцент, тёмные блоки */
+  :root{
+    color-scheme:light;
+    --ink:#1d1d1b; --text:#171715; --muted:#5f5b55;
+    --paper:#f8f5ef; --sand:#ede7dd; --line:#ddd3c5; --card:#fffdf9;
+    --accent:#f86a18; --copper:#bd4409;
+    --dark:#20211f; --dark-2:#2a2b28; --on-dark:#f6f0e8; --on-dark-muted:#b9b0a4;
+    --ok:#2f7a3d; --ok-bg:#e6f1e3; --warn:#9a5a00; --warn-bg:#fbeedb;
+    --ease:cubic-bezier(.2,.8,.2,1);
+    --head:68px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  [id]{scroll-margin-top:calc(var(--head) + 16px)}
+  .nb{white-space:nowrap}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(248,245,239,.88);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(29,29,27,.07)}
+  header .wrap{height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:inline-flex;align-items:baseline;gap:6px;font-size:24px;letter-spacing:-.04em;color:var(--ink);text-decoration:none}
+  .brand b{font-weight:700}
+  .brand span{font-weight:300}
+  .brand span i{font-style:normal;font-weight:500;color:var(--accent)}
+  nav{display:flex;gap:26px;font-size:14px;color:#5d5750}
+  nav a{text-decoration:none;padding:6px 0}
+  nav a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:40px;padding:15px 24px;font-size:15px;font-weight:700;text-decoration:none;transition:background .25s,transform .25s var(--ease);white-space:nowrap}
+  .btn:active{transform:scale(.98)}
+  .btn-dark{background:#1c1c1a;color:#fff}
+  .btn-dark:hover{background:var(--copper)}
+  .btn-accent{background:var(--accent);color:#fff}
+  .btn-accent:hover{background:var(--copper)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);background:transparent}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .btn-sm{padding:10px 16px;font-size:13px}
+
+  .hero{padding-block:64px 40px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin:0 0 16px}
+  h1{font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.035em;margin:0 0 22px;color:var(--ink);text-wrap:balance}
+  .lead{font-size:clamp(17px,2vw,19px);color:#3d3a35;max-width:34em;margin:0 0 30px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .cta-note{margin:14px 0 0;font-size:14px;color:var(--muted)}
+
+  .demo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 50px -24px rgba(60,40,20,.28);min-width:0}
+  .demo-k{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
+  .demo h2{font-size:21px;margin:0 0 16px;letter-spacing:-.02em}
+  .demo table{width:100%;border-collapse:collapse;font-size:14px}
+  .demo th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:0 0 8px;border-bottom:1px solid var(--line)}
+  .demo td{padding:11px 8px 11px 0;border-bottom:1px solid var(--sand);vertical-align:top}
+  .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap}
+  .tag.ok{color:var(--ok);background:var(--ok-bg)}
+  .tag.wait{color:var(--warn);background:var(--warn-bg)}
+  .demo-foot{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+
+  .stats{border-block:1px solid var(--line);background:#f3eee5}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-block:22px}
+  .stat b{display:block;font-size:30px;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .stat span{font-size:14px;color:var(--muted)}
+
+  section{padding-block:72px}
+  h2.sec{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.03em;margin:0 0 14px;color:var(--ink);text-wrap:balance}
+  .sec-lead{font-size:17px;color:#4a463f;max-width:40em;margin:0 0 36px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;min-width:0}
+  .panel h3{margin:0 0 10px;font-size:19px;letter-spacing:-.01em}
+  .panel p{margin:0 0 10px;color:#3d3a35}
+  .panel ul{margin:0;padding-left:20px;color:#3d3a35}
+  .panel li{margin:6px 0}
+
+  .program{display:grid;gap:14px}
+  .lesson{display:grid;grid-template-columns:88px 1fr auto;gap:22px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px}
+  .lesson-n{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .lesson-n b{display:block;font-size:40px;line-height:1;color:var(--ink);letter-spacing:-.04em;margin-top:4px}
+  .lesson h3{margin:0 0 6px;font-size:20px;letter-spacing:-.015em}
+  .lesson .res{margin:0 0 10px;color:#3d3a35}
+  .lesson ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px}
+  .lesson li{margin:3px 0}
+  .lesson .tag{margin-top:2px}
+  .lesson.free{border-color:#f3b98f;background:#fff7ef}
+
+  .dark{background:var(--dark);color:var(--on-dark)}
+  .dark h2.sec{color:#fff}
+  .dark .sec-lead{color:var(--on-dark-muted)}
+  .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .result{background:var(--dark-2);border:1px solid #3a3b37;border-radius:16px;padding:22px;min-width:0}
+  .result h3{margin:0 0 8px;font-size:17px;color:#fff}
+  .result p{margin:0;font-size:14.5px;color:var(--on-dark-muted)}
+
+  .price{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+  .price-card{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:32px;min-width:0}
+  .price-card .sum{font-size:56px;font-weight:700;letter-spacing:-.04em;color:var(--ink);line-height:1;margin:6px 0 4px}
+  .price-card .per{color:var(--muted);margin:0 0 22px}
+  .price-card ul{margin:0 0 26px;padding-left:20px}
+  .price-card li{margin:7px 0}
+  .pay-note{font-size:14px;color:var(--muted);margin:14px 0 0}
+
+  .ladder{display:grid;gap:12px}
+  .step{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding:12px 0}
+  .step b{font-size:16px}
+  .step span{color:var(--muted);font-size:14.5px}
+  .step em{font-style:normal;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+  .faq{display:grid;gap:10px;max-width:820px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+  summary{cursor:pointer;font-weight:700;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+  details[open] summary::after{content:"−"}
+  details p{margin:12px 0 0;color:#3d3a35}
+
+  .final{text-align:center;padding-block:80px}
+  .final h2.sec{margin-left:auto;margin-right:auto;max-width:18em}
+  .final .sec-lead{margin-left:auto;margin-right:auto}
+  .final .cta-row{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding-block:28px 40px;font-size:14px;color:var(--muted)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--ink)}
+
+  @media (max-width:900px){
+    .hero-grid,.two,.price{grid-template-columns:1fr}
+    .result-grid{grid-template-columns:1fr 1fr}
+    nav{display:none}
+  }
+  @media (max-width:640px){
+    .hero{padding-block:36px 28px}
+    section{padding-block:52px}
+    .stats .wrap{grid-template-columns:1fr 1fr}
+    .result-grid{grid-template-columns:1fr}
+    .lesson{grid-template-columns:1fr;gap:10px;padding:20px}
+    .lesson-n b{display:inline;font-size:28px;margin-left:6px}
+    .price-card{padding:24px}
+    .btn{width:100%}
+    header .btn{width:auto}
+    .step{flex-direction:column;gap:2px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Mg DigitAI"><b>Mg</b><span>Digit<i>AI</i></span></a>
+    <nav aria-label="Разделы">
+      <a href="#program">Программа</a>
+      <a href="#result">Результат</a>
+      <a href="#price">Стоимость</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="btn btn-dark btn-sm" href="https://t.me/Mg_Education_bot?start=site">Урок 1 бесплатно</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Онлайн-курс Mg DigitAI</p>
+        <h1>Цифровая команда компании</h1>
+        <p class="lead">За шесть коротких уроков у вас появится цифровой сотрудник. Он знает ваш продукт, находит ответы в документах компании, сам присылает сводку важных писем и помогает доводить заявки до продажи. Программировать не нужно.</p>
+        <div class="cta-row">
+          <a class="btn btn-accent" href="https://t.me/Mg_Education_bot?start=site">Начать бесплатно в Telegram</a>
+          <a class="btn btn-ghost" href="#program">Посмотреть программу</a>
+        </div>
+        <p class="cta-note">Курс проходит в Telegram-боте. Первый урок открывается сразу.</p>
+      </div>
+
+      <div class="demo" aria-label="Пример из первого урока">
+        <p class="demo-k">Первый урок</p>
+        <h2>Ваш первый рабочий день с Claude</h2>
+        <table>
+          <thead><tr><th>Задача</th><th>Результат</th></tr></thead>
+          <tbody>
+            <tr><td>Важное сообщение в Telegram</td><td><span class="tag ok">Черновик ответа готов</span></td></tr>
+            <tr><td>Интервью о вашей роли и задачах</td><td><span class="tag ok">Рабочие правила сохранены</span></td></tr>
+            <tr><td>Итоги дня</td><td><span class="tag wait">Каждый вечер, по команде</span></td></tr>
+          </tbody>
+        </table>
+        <p class="demo-foot">Первые 10 минут курса: демо на живых сообщениях, установка Claude Code и настройка под вашу работу.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b>6 уроков</b><span>видео и практика</span></div>
+      <div class="stat"><b>Урок 1</b><span>бесплатно, сразу в боте</span></div>
+      <div class="stat"><b>149 €</b><span>за полный курс</span></div>
+      <div class="stat"><b>1 месяц</b><span>доступа, ещё месяц по запросу</span></div>
+    </div>
+  </div>
+
+  <section id="who">
+    <div class="wrap">
+      <h2 class="sec">Кому подойдёт курс</h2>
+      <p class="sec-lead">Владельцам бизнеса, руководителям и специалистам, у которых задачи и договорённости живут в голове, в почте и в десятке чатов. Если вы умеете писать в Telegram, вы справитесь.</p>
+      <div class="two">
+        <div class="panel">
+          <h3>Что изменится в работе</h3>
+          <ul>
+            <li>Срочные письма и встречи на сегодня приходят одним сообщением.</li>
+            <li>Ответ на вопрос клиента Claude находит в ваших документах и показывает, где он прописан.</li>
+            <li>Черновики ответов на важные сообщения готовы до того, как вы о них вспомнили.</li>
+            <li>Вы видите, на каком этапе продаж теряете деньги.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Что понадобится</h3>
+          <ul>
+            <li>Компьютер и Telegram.</li>
+            <li>Подписка Claude Pro или выше, от 20 € в месяц. Оплачивается отдельно.</li>
+            <li>Короткие видео и практика в своём темпе. Уроки открываются по порядку.</li>
+            <li>После каждого урока проверка из трёх вопросов, чтобы ничего важного не пропустить.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="program" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec">Программа курса</h2>
+      <p class="sec-lead">Каждый урок заканчивается рабочим результатом на ваших задачах: не теорией про ИИ, а настройкой, которая остаётся с вами.</p>
+      <div class="program">
+        <article class="lesson free">
+          <div class="lesson-n">Урок <b>1</b></div>
+          <div>
+            <h3>Настройка Claude под вашу работу</h3>
+            <p class="res">Claude будет учитывать вашу роль, рабочие задачи и правила для ответов.</p>
+            <ul>
+              <li>Демо: Claude находит важное сообщение в Telegram и готовит черновик ответа</li>
+              <li>Из каких пяти слоёв состоит цифровой сотрудник</li>
+              <li>Установка Claude Code и интервью о вашей роли</li>
+              <li>Короткие итоги дня с daily-log</li>
+            </ul>
+          </div>
+          <span class="tag ok">Бесплатно</span>
+        </article>
+        <article class="lesson">
+          <div class="lesson-n">Урок <b>2</b></div>
+          <div>
+            <h3>База знаний компании</h3>
+            <p class="res">У вас будет база знаний о продукте и клиентах. Claude найдёт в ней ответ на рабочий вопрос.</p>
+            <ul>
+              <li>Связанные заметки в Obsidian и первая рабочая заметка</li>
+              <li>Скилл /atomize: записи превращаются в короткие связанные заметки</li>
+              <li>Демо: Claude сопоставляет заметки и отвечает на вопрос</li>
+            </ul>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="lesson-n">Урок <b>3</b></div>
+          <div>
+            <h3>Почта, календарь и Telegram</h3>
+            <p class="res">Сводка важных писем приходит по расписанию, черновик ответа в Telegram готов за минуту.</p>
+            <ul>
+              <li>Подключение Telegram и WhatsApp</li>
+              <li>Claude в Chrome собирает информацию с сайтов</li>
+              <li>Gmail и Google Календарь, автоматическая сводка по письмам</li>
+            </ul>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="lesson-n">Урок <b>4</b></div>
+          <div>
+            <h3>ИИ-исследователь</h3>
+            <p class="res">Разбор рынка, конкурента, партнёра или договора с выводами и ссылками на источники.</p>
+            <ul>
+              <li>Несколько независимых оценок и сверка выводов</li>
+              <li>Демо: риски договора по обязанностям сторон, оплате и расторжению</li>
+              <li>Свой ИИ-исследователь и черновик поста по итогам поиска</li>
+            </ul>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="lesson-n">Урок <b>5</b></div>
+          <div>
+            <h3>Цифровая команда</h3>
+            <p class="res">Цифровой сотрудник выполняет задачу по расписанию, цифровой продажник записывает клиентов на встречу.</p>
+            <ul>
+              <li>Регулярная задача с результатом в Telegram</li>
+              <li>Демо: ИИ-бухгалтер Mg уточняет заявку и записывает клиента на встречу</li>
+              <li>Отчёт по сделкам: выручка, средний чек и конверсия на каждом этапе</li>
+            </ul>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="lesson-n">Урок <b>6</b></div>
+          <div>
+            <h3>Разбор вопросов и план внедрения</h3>
+            <p class="res">План: какую задачу поручить Claude следующей, кто отвечает, к какому сроку и как проверить результат.</p>
+            <ul>
+              <li>Самодиагностика: что уже работает и что ещё настроить</li>
+              <li>Несколько проектов, длинные разговоры и проверка ответов Claude</li>
+              <li>Практика: план внедрения для следующей задачи</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="dark">
+    <div class="wrap">
+      <h2 class="sec">Что будет у вас после курса</h2>
+      <p class="sec-lead">Не конспект и не сертификат. Рабочие настройки на вашем компьютере, которые продолжают работать после последнего урока.</p>
+      <div class="result-grid">
+        <div class="result"><h3>Цифровой ассистент</h3><p>Знает вашу роль и правила, готовит черновики ответов, собирает важное из сообщений и выполняет задачу по расписанию.</p></div>
+        <div class="result"><h3>База знаний</h3><p>Информация о продукте и клиентах. Claude находит в ней ответы и показывает, откуда взял.</p></div>
+        <div class="result"><h3>ИИ-исследователь</h3><p>Справка о рынке, конкуренте или партнёре со ссылками на источники. Тот же подход для разбора договора.</p></div>
+        <div class="result"><h3>Цифровой продажник</h3><p>Уточняет запросы клиентов и помогает записывать их на встречу.</p></div>
+        <div class="result"><h3>Отчёт по сделкам</h3><p>Выручка, средний чек и этап, на котором вы теряете деньги.</p></div>
+        <div class="result"><h3>План внедрения</h3><p>Какую задачу передать Claude следующей, кто за неё отвечает и когда проверять результат.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap price">
+      <div class="price-card">
+        <p class="eyebrow">Полный курс</p>
+        <div class="sum">149 €</div>
+        <p class="per">один платёж, без подписки</p>
+        <ul>
+          <li>6 видеоуроков с практикой</li>
+          <li>Инструкции, шаблоны, готовые скиллы и ответы на частые вопросы</li>
+          <li>Доступ ко всем урокам на месяц, ещё месяц по запросу</li>
+          <li>Помощь с настройкой в Telegram</li>
+        </ul>
+        <a class="btn btn-accent" href="https://t.me/Mg_Education_bot?start=site">Начать с бесплатного урока</a>
+        <p class="pay-note">Оплата в боте после первого урока: картой любого банка через Stripe, картой российского банка через Tribute. Урок 2 открывается сразу после оплаты.</p>
+      </div>
+      <div class="panel">
+        <h3>Если захотите, чтобы настроили за вас</h3>
+        <p>Курс для тех, кто хочет разобраться и настроить сам. Если нужнее готовый результат, команда Mg DigitAI сделает это под ключ.</p>
+        <div class="ladder">
+          <div class="step"><div><b>AI HUB, живой воркшоп</b><br><span>3 часа руками в Лимассоле, ассистент на вашем ноутбуке</span></div><em>100 €</em></div>
+          <div class="step"><div><b>Гермес, личный ассистент</b><br><span>в Telegram, голосом и текстом, запуск за 3-5 дней</span></div><em>490 €</em></div>
+          <div class="step"><div><b>Гермес для команды</b><br><span>до 5 сотрудников, общая база знаний и сводка руководителю</span></div><em>990 €</em></div>
+          <div class="step"><div><b>Обучение команды</b><br><span>6 онлайн-встреч, группа до 10 человек</span></div><em>5 555 €</em></div>
+        </div>
+        <p class="pay-note"><a href="../ai-hub/">Подробнее про AI HUB</a> · <a href="https://digitai.maizongroup.com/">Все услуги Mg DigitAI</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec">Частые вопросы</h2>
+      <div class="faq">
+        <details>
+          <summary>Нужно уметь программировать?</summary>
+          <p>Нет. Курс для предпринимателей и руководителей, а не для разработчиков. Все команды и настройки показаны на видео, к каждому уроку есть инструкции и готовые шаблоны.</p>
+        </details>
+        <details>
+          <summary>Зачем платить отдельно за Claude?</summary>
+          <p>Цифровой сотрудник работает на Claude, это ваша собственная подписка от 20 € в месяц. Ваши данные и настройки остаются у вас, а не у нас.</p>
+        </details>
+        <details>
+          <summary>Можно сначала попробовать?</summary>
+          <p>Да. Первый урок бесплатный: после него Claude уже учитывает вашу роль и задачи. Решение о покупке принимаете после урока.</p>
+        </details>
+        <details>
+          <summary>Как оплатить картой российского банка?</summary>
+          <p>В боте есть оплата через Tribute. Доступ к урокам откроется сам в течение пары минут после оплаты.</p>
+        </details>
+        <details>
+          <summary>Что если не успею за месяц?</summary>
+          <p>В боте есть кнопка «Нужен ещё месяц». Продлим доступ ещё на месяц бесплатно.</p>
+        </details>
+        <details>
+          <summary>Что делать, если что-то не получается?</summary>
+          <p>В боте можно задать вопрос по уроку, а с настройкой поможет команда в Telegram: <span class="nb">@assistant_mg_global</span>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final dark">
+    <div class="wrap">
+      <h2 class="sec">Первый урок займёт один вечер</h2>
+      <p class="sec-lead">Откройте бот, оставьте контакт и получите видео с материалами. Через час Claude будет знать вашу роль и правила работы.</p>
+      <div class="cta-row">
+        <a class="btn btn-accent" href="https://t.me/Mg_Education_bot?start=site">Начать бесплатно в Telegram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Mg DigitAI · AI - это ты</span>
+    <span><a href="https://t.me/assistant_mg_global">Помощь в Telegram</a> · <a href="https://digitai.maizongroup.com/">digitai.maizongroup.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
