@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>ИИ без утечек: три контура данных | Mg DigitAI</title>
+<meta name="description" content="Как внедрить ИИ в компании и не отдать наружу клиентские и финансовые данные. Три контура, закрытый контур для финансов на одном Mac Studio, обязательные меры и ограничения.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://audit.maizongroup.com/ai-security/">
+<meta property="og:title" content="ИИ без утечек: три контура данных">
+<meta property="og:description" content="Базовый вариант без сервера: облако по подписке и закрытый контур для финансов на одном Mac Studio за $4 499.">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ff6b12'/%3E%3Ctext x='7' y='44' font-family='Arial,sans-serif' font-weight='bold' font-size='34' fill='%23171715'%3EMg%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    color-scheme:light;
+    --ink:#1d1d1b; --text:#171715; --muted:#5f5b55; --soft:#6f6357;
+    --paper:#f8f5ef; --sand:#ede7dd; --line:#ddd3c5;
+    --accent:#f86a18; --copper:#bd4409; --orange:#ff7b2a;
+    --dark:#20211f; --dark-2:#2a2b28; --on-dark:#f6f0e8; --on-dark-muted:#b9b0a4;
+    --c1:#3f7d5c; --c2:#c98a1b; --c3:#bd4409;
+    --ease:cubic-bezier(.2,.8,.2,1);
+    --head:68px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--orange);color:var(--ink)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .pad{padding-left:6%;padding-right:6%}
+  .nb{white-space:nowrap}
+  [id]{scroll-margin-top:calc(var(--head) + 16px)}
+
+  .progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#b7430d,#ff892e 60%,#ffb37f);pointer-events:none}
+
+  header{position:sticky;top:0;z-index:50;height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:20px;background:rgba(248,245,239,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(29,29,27,.08)}
+  .brand{display:inline-flex;align-items:baseline;gap:7px;font-size:25px;letter-spacing:-.04em;color:var(--ink)}
+  .brand b{font-weight:700}
+  .brand sup{font-size:.42em;color:var(--accent);margin-left:1px;vertical-align:top;position:relative;top:.25em}
+  .brand span{font-weight:300}
+  .brand span i{font-style:normal;font-weight:500;color:var(--accent)}
+  nav{display:flex;gap:26px;font-size:13px;color:#5d5750}
+  nav a:hover{color:var(--ink)}
+  .header-cta{font-size:13px;padding:11px 18px;border-radius:40px;background:#1c1c1a;color:#fff;white-space:nowrap;transition:background .25s}
+  .header-cta:hover{background:#b6440c}
+
+  .eyebrow{display:block;font-size:11px;letter-spacing:2px;color:var(--soft);line-height:1.5;text-transform:uppercase}
+  .eyebrow b{font-weight:700;color:var(--ink)}
+  .spark{display:inline-block;color:var(--accent);margin-right:8px;font-size:13px}
+  h1,h2,h3{margin:0;color:var(--ink);font-weight:500;text-wrap:balance}
+  h1{font-size:clamp(44px,7.4vw,104px);line-height:.96;letter-spacing:-.06em}
+  h2{font-size:clamp(30px,4.4vw,58px);line-height:1.03;letter-spacing:-.055em}
+  h3{font-size:21px;letter-spacing:-.03em;line-height:1.18}
+  em{font-style:normal}
+  h1 em,h2 em{background:linear-gradient(100deg,#b7430d 15%,#ff892e 40%,#b7430d 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite;padding-bottom:.1em}
+  .on-dark h2 em{background-image:linear-gradient(100deg,#ff7b2a 15%,#ffc79c 42%,#ff7b2a 70%)}
+  @keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  p{margin:0;text-wrap:pretty}
+  .lede{font-size:18px;line-height:1.5;color:var(--muted);max-width:600px}
+
+  .button{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 24px;border-radius:50px;font-size:14px;line-height:1.2;border:1px solid transparent;transition:background .25s,border-color .25s,color .25s}
+  .button.dark{background:#1c1c1a;color:#fff}
+  .button.dark:hover{background:#b6440c}
+  .button.ghost{border-color:#cfc4b4;color:var(--ink)}
+  .button.ghost:hover{border-color:var(--ink)}
+  .button.light{background:var(--on-dark);color:var(--ink)}
+  .button.light:hover{background:var(--orange)}
+  .button.line{border-color:#55554f;color:var(--on-dark)}
+  .button.line:hover{border-color:var(--on-dark)}
+
+  /* hero */
+  .hero{padding-top:clamp(48px,8vw,104px);padding-bottom:clamp(40px,6vw,80px);position:relative;overflow:hidden}
+  .hero .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+  .hero .o1{width:420px;height:420px;right:-120px;top:-120px;background:#ffd2ae}
+  .hero .o2{width:300px;height:300px;right:22%;bottom:-160px;background:#f0e2cc}
+  .hero > *{position:relative}
+  .hero h1{margin:18px 0 22px;max-width:980px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:clamp(40px,6vw,72px)}
+  .stats div{background:var(--paper);padding:26px 24px}
+  .stats strong{display:block;font-size:clamp(30px,4vw,48px);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--ink)}
+  .stats span{display:block;margin-top:10px;font-size:14px;color:var(--muted);line-height:1.4}
+
+  section.block{padding-top:clamp(56px,8vw,112px);padding-bottom:clamp(56px,8vw,112px)}
+  .sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:32px;align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+  .sec-head .eyebrow{margin-bottom:16px}
+  .sec-head p{color:var(--muted);font-size:17px}
+  .on-dark{background:var(--dark);color:var(--on-dark)}
+  .on-dark h2,.on-dark h3{color:var(--on-dark)}
+  .on-dark .eyebrow{color:var(--on-dark-muted)}
+  .on-dark .eyebrow b{color:var(--on-dark)}
+  .on-dark .sec-head p{color:var(--on-dark-muted)}
+
+  /* risks */
+  .risks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .risk{border:1px solid var(--line);border-radius:22px;padding:26px 24px;background:#fff}
+  .risk .n{font-size:12px;letter-spacing:2px;color:var(--copper)}
+  .risk h3{margin:14px 0 10px}
+  .risk p{color:var(--muted);font-size:15px}
+
+  /* router */
+  .router{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:22px;align-items:stretch}
+  .picker{border:1px solid #3a3b37;border-radius:22px;padding:24px;background:var(--dark-2)}
+  .picker small{display:block;font-size:11px;letter-spacing:2px;color:var(--on-dark-muted);text-transform:uppercase;margin-bottom:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips button{font:inherit;font-size:14px;color:var(--on-dark);background:transparent;border:1px solid #55554f;border-radius:40px;padding:9px 15px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+  .chips button:hover{border-color:var(--on-dark)}
+  .chips button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+  .verdict{margin-top:20px;padding-top:18px;border-top:1px solid #3a3b37;font-size:15px;color:var(--on-dark-muted);min-height:92px}
+  .verdict b{display:block;color:var(--on-dark);font-size:18px;font-weight:500;letter-spacing:-.02em;margin-bottom:6px}
+  .lanes{display:grid;gap:12px}
+  .lane{position:relative;border:1px solid #3a3b37;border-radius:22px;padding:22px 24px 22px 28px;background:var(--dark-2);transition:border-color .35s var(--ease),background .35s var(--ease),transform .35s var(--ease),opacity .35s}
+  .lane::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:4px;background:var(--k)}
+  .lane.l1{--k:#6fbf95}.lane.l2{--k:#f0b548}.lane.l3{--k:#ff7b2a}
+  .lane .tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--k)}
+  .lane h3{margin:8px 0 8px}
+  .lane p{font-size:14.5px;color:var(--on-dark-muted)}
+  .lane dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0 0;font-size:13.5px}
+  .lane dt{color:var(--on-dark-muted)}
+  .lane dd{margin:0;color:var(--on-dark)}
+  .lanes.picked .lane{opacity:.42}
+  .lanes.picked .lane.on{opacity:1;border-color:var(--k);background:#30312d;transform:translateX(6px)}
+
+  /* mac */
+  .mac{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+  .device{background:linear-gradient(160deg,#fff,#efe9df);border:1px solid var(--line);border-radius:28px;padding:34px 30px;position:relative;overflow:hidden}
+  .device .box{width:min(240px,70%);aspect-ratio:1/.48;margin:10px auto 26px;border-radius:26px;background:linear-gradient(180deg,#e9e9e6,#cfcfca);box-shadow:0 26px 40px -22px rgba(0,0,0,.45),inset 0 2px 0 #fff;position:relative}
+  .device .box::after{content:"";position:absolute;right:14%;bottom:22%;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #fff}
+  .device .offline{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--copper);border:1px solid #e8c9b6;border-radius:40px;padding:7px 13px;background:#fff7f1}
+  .device .offline i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .device strong{display:block;font-size:clamp(44px,6vw,72px);font-weight:500;letter-spacing:-.06em;line-height:1;margin-top:20px;color:var(--ink)}
+  .device span.sub{display:block;margin-top:8px;color:var(--muted);font-size:14.5px}
+  .spec{display:grid;gap:0;border-top:1px solid var(--line)}
+  .spec div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .spec dt,.spec .k{color:var(--muted)}
+  .spec .v{color:var(--ink)}
+  .src{margin-top:16px;font-size:13px;color:var(--soft)}
+  .src a{border-bottom:1px solid #cdbfae}
+  .src a:hover{color:var(--copper)}
+
+  /* measures */
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .col{border:1px solid #3a3b37;border-radius:22px;padding:26px 24px;background:var(--dark-2)}
+  .col .count{font-size:44px;font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--orange)}
+  .col h3{margin:10px 0 16px}
+  .col ol{margin:0;padding:0;list-style:none;counter-reset:m}
+  .col li{counter-increment:m;position:relative;padding:11px 0 11px 34px;border-top:1px solid #3a3b37;font-size:14.5px;color:var(--on-dark-muted)}
+  .col li::before{content:counter(m,decimal-leading-zero);position:absolute;left:0;top:12px;font-size:11px;letter-spacing:1px;color:var(--orange)}
+
+  /* limits */
+  .limits{display:grid;gap:14px}
+  .limit{display:grid;grid-template-columns:84px minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;border:1px solid var(--line);border-radius:22px;padding:24px;background:#fff}
+  .limit .num{font-size:48px;font-weight:500;letter-spacing:-.06em;line-height:.9;color:var(--k)}
+  .limit small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+  .limit .ok small{color:var(--c1)}
+  .limit .no small{color:var(--copper)}
+  .limit p{font-size:15px;color:var(--text)}
+  .note{margin-top:18px;font-size:14.5px;color:var(--muted);max-width:760px;border-left:3px solid var(--accent);padding-left:14px}
+
+  /* ladder */
+  .ladder{display:grid;gap:10px}
+  .step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) auto;gap:20px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:18px 22px;background:#fff;position:relative;overflow:hidden}
+  .step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:linear-gradient(90deg,rgba(248,106,24,.13),rgba(248,106,24,.02));pointer-events:none}
+  .step > *{position:relative}
+  .step .when{font-size:14.5px;color:var(--muted)}
+  .step .what{font-size:16px;color:var(--ink)}
+  .step .price{font-size:18px;letter-spacing:-.03em;white-space:nowrap;color:var(--ink)}
+  .step.base{border-color:var(--accent)}
+  .step.base .price{color:var(--copper)}
+
+  /* weak */
+  .weak{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .weak div{background:var(--paper);padding:26px 24px}
+  .weak h3{margin-bottom:8px}
+  .weak p{font-size:15px;color:var(--muted)}
+
+  /* law */
+  .law{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .law article{border:1px solid var(--line);border-radius:22px;padding:28px 26px;background:#fff}
+  .law h3{font-size:26px;margin-bottom:16px}
+  .law ul{margin:0;padding:0;list-style:none}
+  .law li{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+  .law li b{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--soft);font-weight:400;margin-bottom:4px}
+
+  /* final */
+  .final{background:var(--dark);color:var(--on-dark);padding-top:clamp(64px,9vw,128px);padding-bottom:clamp(64px,9vw,128px);text-align:left}
+  .final h2{color:var(--on-dark);max-width:900px}
+  .final h2 em{background-image:linear-gradient(100deg,#ff7b2a 15%,#ffc79c 42%,#ff7b2a 70%)}
+  .final p{margin-top:20px;color:var(--on-dark-muted);font-size:18px;max-width:620px}
+  .final .hero-actions{margin-top:32px}
+  footer{background:var(--dark);color:var(--on-dark-muted);border-top:1px solid #3a3b37;padding-top:26px;padding-bottom:40px;font-size:13px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+  footer a:hover{color:var(--on-dark)}
+
+  [data-in]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  [data-in].in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    nav{display:none}
+    .sec-head,.router,.mac{grid-template-columns:1fr}
+    .risks,.cols,.law{grid-template-columns:1fr}
+    .limit{grid-template-columns:1fr;gap:14px}
+    .step{grid-template-columns:1fr;gap:6px}
+    .weak{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    .lanes.picked .lane.on{transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    [data-in]{opacity:1;transform:none;transition:none}
+    h1 em,h2 em{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="pad">
+  <a class="brand" href="https://digitai.maizongroup.com/" aria-label="Mg DigitAI, сайт"><b>Mg<sup>✣</sup></b><span>Digit<i>AI</i></span></a>
+  <nav aria-label="Разделы страницы">
+    <a href="#schema">Схема</a>
+    <a href="#mac">Базовый вариант</a>
+    <a href="#mery">Меры</a>
+    <a href="#rost">Рост</a>
+    <a href="#pravo">Право</a>
+  </nav>
+  <a class="header-cta" href="https://t.me/Mg_Digitai_bot" target="_blank" rel="noopener">Обсудить ↗</a>
+</header>
+
+<main>
+
+<section class="hero pad">
+  <div class="orb o1" aria-hidden="true"></div>
+  <div class="orb o2" aria-hidden="true"></div>
+  <span class="eyebrow"><span class="spark" aria-hidden="true">✣</span><b>Mg DigitAI</b> &nbsp;·&nbsp; ИИ и защита данных</span>
+  <h1>ИИ в компании <em>без утечек.</em></h1>
+  <p class="lede">Сотрудники уже пользуются ИИ. Вопрос в том, куда при этом уходят договоры, клиентские базы и финансы. Делим данные на три контура и закрываем финансовый контур одним <span class="nb">Mac Studio</span>, без сервера.</p>
+  <div class="hero-actions">
+    <a class="button dark" href="#schema">Посмотреть схему <span aria-hidden="true">↓</span></a>
+    <a class="button ghost" href="https://t.me/Mg_Digitai_bot" target="_blank" rel="noopener">Обсудить внедрение <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="stats" data-in>
+    <div><strong>3</strong><span>контура: выбираются по классу данных, а не по отделу</span></div>
+    <div><strong>$4&nbsp;499</strong><span>разовые затраты на железо в базовом варианте</span></div>
+    <div><strong>3–5</strong><span>человек работают в закрытом финансовом контуре</span></div>
+  </div>
+</section>
+
+<section class="block pad" id="riski">
+  <div class="sec-head" data-in>
+    <div>
+      <span class="eyebrow"><b>01</b> / Откуда утечки</span>
+      <h2>Данные уходят <em>не через взлом.</em></h2>
+    </div>
+    <p>Три сценария дают большинство реальных инцидентов. Все три закрываются организацией работы, а не дорогим оборудованием.</p>
+  </div>
+  <div class="risks">
+    <article class="risk" data-in>
+      <span class="n">ТЕНЕВОЙ ИИ</span>
+      <h3>Личные чат-боты</h3>
+      <p>Сотрудник вставляет договор или выгрузку клиентов в личный аккаунт. Запреты не работают, работает одобренный инструмент и короткая политика.</p>
+    </article>
+    <article class="risk" data-in>
+      <span class="n">ПРАВА ДОСТУПА</span>
+      <h3>Ассистент видит лишнее</h3>
+      <p>Корпоративный поиск на базе ИИ достаёт чужие зарплаты и договоры, потому что права на папки давно никто не проверял.</p>
+    </article>
+    <article class="risk" data-in>
+      <span class="n">АГЕНТЫ</span>
+      <h3>Внедрённые инструкции</h3>
+      <p>Агент с доступом к почте читает письмо со скрытой командой и отправляет данные наружу. Нужны минимальные права и подтверждение человеком.</p>
+    </article>
+  </div>
+</section>
+
+<section class="block pad on-dark" id="schema">
+  <div class="sec-head" data-in>
+    <div>
+      <span class="eyebrow"><b>02</b> / Схема</span>
+      <h2>Три контура. <em>Один вопрос.</em></h2>
+    </div>
+    <p>Перед каждым запросом сотрудник отвечает на один вопрос: какие это данные. Нажмите на пример и посмотрите, в какой контур он попадает.</p>
+  </div>
+  <div class="router" data-in>
+    <div class="picker">
+      <small>Что отправляем в ИИ</small>
+      <div class="chips" id="chips">
+        <button type="button" data-lane="1" data-why="Публичный материал без имён и реквизитов. Можно брать самую сильную облачную модель.">Пост для соцсетей</button>
+        <button type="button" data-lane="1" data-why="Код и коммерческие приложения без клиентских данных идут в открытый контур.">Код приложения</button>
+        <button type="button" data-lane="1" data-why="Отчётность уже опубликована, защищать в ней нечего.">Публичная отчётность</button>
+        <button type="button" data-lane="2" data-why="Конфиденциально. Имена и реквизиты заменяются токенами до отправки в модель.">Договор клиента</button>
+        <button type="button" data-lane="2" data-why="Обычные персональные данные: облако с DPA, хранением в ЕС и маскированием.">Переписка с клиентом</button>
+        <button type="button" data-lane="2" data-why="Кадровые данные конфиденциальны, но не под профессиональной тайной.">Резюме кандидата</button>
+        <button type="button" data-lane="3" data-why="Банковские данные не покидают компанию. Только локальная модель без интернета.">Банковская выписка</button>
+        <button type="button" data-lane="3" data-why="KYC и сведения под профессиональной тайной остаются на собственном железе.">KYC-досье</button>
+        <button type="button" data-lane="3" data-why="Внутренние финансы идут в закрытый контур. Расчёты выполняет таблица, модель объясняет.">Управленческий отчёт</button>
+      </div>
+      <div class="verdict" id="verdict" aria-live="polite">Выберите пример, чтобы увидеть маршрут.</div>
+    </div>
+    <div class="lanes" id="lanes">
+      <article class="lane l1" data-n="1">
+        <span class="tag">Контур 1 · Открытый</span>
+        <h3>Облако с лучшими моделями</h3>
+        <p>Креатив, маркетинг, код, публичная аналитика.</p>
+        <dl><dt>Где</dt><dd>Корпоративная подписка, обучение на данных отключено</dd><dt>Кто</dt><dd>Все сотрудники</dd></dl>
+      </article>
+      <article class="lane l2" data-n="2">
+        <span class="tag">Контур 2 · Защищённый</span>
+        <h3>Облако с маскированием</h3>
+        <p>Договоры, переписка, HR, обычные персональные данные.</p>
+        <dl><dt>Где</dt><dd>Та же подписка с DPA, хранением в ЕС и нулевым сроком хранения</dd><dt>Кто</dt><dd>Именной список</dd></dl>
+      </article>
+      <article class="lane l3" data-n="3">
+        <span class="tag">Контур 3 · Закрытый</span>
+        <h3>Локальная модель без интернета</h3>
+        <p>Финансы, банковские данные, KYC, профессиональная тайна.</p>
+        <dl><dt>Где</dt><dd>Mac Studio в офисе, отдельный сегмент сети</dd><dt>Кто</dt><dd>3–5 человек финансового блока</dd></dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block pad" id="mac">
+  <div class="sec-head" data-in>
+    <div>
+      <span class="eyebrow"><b>03</b> / Базовый вариант</span>
+      <h2>Закрытый контур <em>на одном Mac.</em></h2>
+    </div>
+    <p>У чипов Apple общая память для процессора и графики. В неё помещаются большие открытые модели, для которых на обычном ПК нужна дорогая видеокарта.</p>
+  </div>
+  <div class="mac">
+    <div class="device" data-in>
+      <span class="offline"><i></i>Без выхода в интернет</span>
+      <div class="box" aria-hidden="true"></div>
+      <strong>$4&nbsp;499</strong>
+      <span class="sub">Mac Studio M5 Max, 128 ГБ. Разовая покупка: $2&nbsp;499 + $2&nbsp;000 за память.</span>
+    </div>
+    <div data-in>
+      <div class="spec">
+        <div><span class="k">Модель</span><span class="v">Открытая, до ~100 млрд параметров в 4-битном сжатии</span></div>
+        <div><span class="k">Задачи</span><span class="v">Сверка, извлечение данных из выписок и отчётов, внутренние финансовые справки</span></div>
+        <div><span class="k">Пользователи</span><span class="v">3–5 человек по именному списку, запросы выполняются по очереди</span></div>
+        <div><span class="k">Размещение</span><span class="v">Запираемое помещение в офисе, отдельный сегмент сети</span></div>
+        <div><span class="k">Обслуживание</span><span class="v">Один ответственный: обновления, журнал, резервные копии</span></div>
+        <div><span class="k">Контуры 1 и 2</span><span class="v">Корпоративная облачная подписка по тарифу поставщика, железо не нужно</span></div>
+      </div>
+      <p class="src">Цена и класс моделей: <a href="https://www.tetranoodle.com/blog/on-premise-ai-for-business" target="_blank" rel="noopener">TetraNoodle, ноябрь 2026</a>. Цены США, без НДС и доставки.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block pad on-dark" id="mery">
+  <div class="sec-head" data-in>
+    <div>
+      <span class="eyebrow"><b>04</b> / Обязательные меры</span>
+      <h2>Семнадцать пунктов, <em>на которых не экономят.</em></h2>
+    </div>
+    <p>Эти меры стоят мало и закрывают большинство утечек. Без них изолированная машина не защищает.</p>
+  </div>
+  <div class="cols">
+    <article class="col" data-in>
+      <div class="count">5</div>
+      <h3>Облако: контуры 1 и 2</h3>
+      <ol>
+        <li>Вход только через корпоративные учётные записи с двухфакторной аутентификацией.</li>
+        <li>В договоре с поставщиком: запрет обучения на данных, DPA, регион и срок хранения.</li>
+        <li>Личные аккаунты ИИ-сервисов закрыты на рабочих устройствах.</li>
+        <li>В контуре 2 имена, номера документов, счета и контакты заменяются токенами.</li>
+        <li>Модель подключается только к папкам, разрешённым конкретному сотруднику.</li>
+      </ol>
+    </article>
+    <article class="col" data-in>
+      <div class="count">8</div>
+      <h3>Mac Studio: контур 3</h3>
+      <ol>
+        <li>Диск зашифрован, у каждого сотрудника своя учётная запись.</li>
+        <li>Отдельный сегмент сети без маршрута в интернет.</li>
+        <li>Модели и обновления переносит один ответственный с проверенного носителя.</li>
+        <li>Журнал каждого запроса: кто, когда, какие файлы.</li>
+        <li>Резервная копия шифруется и хранится отдельно от машины.</li>
+        <li>Запираемое помещение, поимённый список допущенных.</li>
+        <li>Результат выходит наружу обезличенным и после проверки человеком.</li>
+        <li>Расчёты выполняет таблица или код, модель готовит и объясняет.</li>
+      </ol>
+    </article>
+    <article class="col" data-in>
+      <div class="count">4</div>
+      <h3>Организация</h3>
+      <ol>
+        <li>Четыре метки данных и таблица «задача → контур» на одной странице.</li>
+        <li>Политика для сотрудников на одну страницу и часовое обучение.</li>
+        <li>Оценка воздействия (DPIA) для контуров 2 и 3 до запуска.</li>
+        <li>Раз в квартал: проверка списков доступа и выборочный просмотр журнала.</li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+<section class="block pad" id="limity">
+  <div class="sec-head" data-in>
+    <div>
+      <span class="eyebrow"><b>05</b> / Ограничения</span>
+      <h2>Что можно вводить <em>и что нельзя.</em></h2>
+    </div>
+    <p>Правило помещается на одну страницу и висит у каждого сотрудника. Сомневаетесь в классе данных, выбирайте более закрытый контур.</p>
+  </div>
+  <div class="limits">
+    <article class="limit" style="--k:var(--c1)" data-in>
+      <div class="num">1</div>
+      <div class="ok"><small>Разрешено</small><p>Публичные и внутренние материалы без имён и реквизитов.</p></div>
+      <div class="no"><small>Запрещено</small><p>Данные клиентов, договоры, финансовые показатели.</p></div>
+    </article>
+    <article class="limit" style="--k:var(--c2)" data-in>
+      <div class="num">2</div>
+      <div class="ok"><small>Разрешено</small><p>Документы клиентов и переписка после маскирования.</p></div>
+      <div class="no"><small>Запрещено</small><p>Банковские данные, KYC, сведения под профессиональной тайной.</p></div>
+    </article>
+    <article class="limit" style="--k:var(--c3)" data-in>
+      <div class="num">3</div>
+      <div class="ok"><small>Разрешено</small><p>Финансовые и банковские данные, KYC.</p></div>
+      <div class="no"><small>Запрещено</small><p>Вынос сырых данных и ответов модели за пределы контура.</p></div>
+    </article>
+  </div>
+  <p class="note" data-in>Предел в 3–5 человек для контура 3 взят из источника как размер пилота. Фактическую нагрузку показывает первая неделя работы.</p>
+</section>
+
+<section class="block pad" id="chestno" style="padding-top:0">
+  <div class="sec-head" data-in>
+    <div>
+      <span class="eyebrow"><b>06</b> / Честно</span>
+      <h2>Чем базовый вариант <em>слабее полного.</em></h2>
+    </div>
+    <p>За экономию вы платите четырьмя ограничениями. Каждое снимается следующим шагом.</p>
+  </div>
+  <div class="weak" data-in>
+    <div><h3>Маршрутизация ручная</h3><p>Контур выбирает сотрудник по таблице, а не шлюз. Защита держится на дисциплине.</p></div>
+    <div><h3>Резерва нет</h3><p>При поломке Mac Studio финансовый контур стоит до ремонта или замены.</p></div>
+    <div><h3>Модель слабее облачных</h3><p>Справляется со сверкой и извлечением данных, но не со сложным анализом.</p></div>
+    <div><h3>Одна очередь</h3><p>Одновременные запросы замедляют друг друга.</p></div>
+  </div>
+</section>
+
+<section class="block pad" id="rost" style="padding-top:0">
+  <div class="sec-head" data-in>
+    <div>
+      <span class="eyebrow"><b>07</b> / Рост</span>
+      <h2>Когда переходить <em>на следующий уровень.</em></h2>
+    </div>
+    <p>Сервер покупается после пилота: до него неизвестны ни нагрузка, ни нужный класс модели.</p>
+  </div>
+  <div class="ladder">
+    <div class="step base" style="--w:4%" data-in><span class="when">Старт: финансовый блок до 5 человек</span><span class="what">Mac Studio, 128 ГБ</span><span class="price">$4 499</span></div>
+    <div class="step" style="--w:8%" data-in><span class="when">Больше 5 человек или очередь мешает работе</span><span class="what">Второй Mac Studio</span><span class="price">$4 499</span></div>
+    <div class="step" style="--w:22%" data-in><span class="when">Нужны одновременные диалоги и модели класса 120 млрд</span><span class="what">Рабочая станция с RTX PRO 6000, 96 ГБ</span><span class="price">$27 000–32 000</span></div>
+    <div class="step" style="--w:55%" data-in><span class="when">Закрытым контуром пользуется отдел</span><span class="what">Сервер на 4 GPU</span><span class="price">$117 000–173 000</span></div>
+    <div class="step" style="--w:100%" data-in><span class="when">Нужны самые крупные открытые модели</span><span class="what">Сервер на 8 GPU класса H200 или B200</span><span class="price">$340 000–470 000</span></div>
+  </div>
+  <p class="note" data-in>Покупка составляет меньшую часть бюджета сервера. Владение сервером на 2 GPU обходится в €32 500–104 300 в год, и больше половины верхней оценки приходится на инженера.</p>
+  <p class="src" data-in>Источники: <a href="https://vrlatech.com/how-much-does-an-ai-server-cost-2026/" target="_blank" rel="noopener">VRLA Tech, 3 декабря 2026</a>, <a href="https://www.tetranoodle.com/blog/on-premise-ai-for-business" target="_blank" rel="noopener">TetraNoodle</a>, <a href="https://www.askthisguy.com/en/blog/llm-local-enterprise-sovereignty-illusion/" target="_blank" rel="noopener">AskThisGuy</a>.</p>
+</section>
+
+<section class="block pad" id="pravo" style="padding-top:0">
+  <div class="sec-head" data-in>
+    <div>
+      <span class="eyebrow"><b>08</b> / Право</span>
+      <h2>Кипр и ОАЭ: <em>один стандарт.</em></h2>
+    </div>
+    <p>Система, построенная по стандарту GDPR, закрывает обе юрисдикции. Это общая схема, а не юридическое заключение.</p>
+  </div>
+  <div class="law">
+    <article data-in>
+      <h3>Кипр</h3>
+      <ul>
+        <li><b>Основной закон</b>GDPR и кипрский закон о защите данных</li>
+        <li><b>Регулирование ИИ</b>AI Act: обязанности по высокорисковым системам наступают 2 декабря 2027 года</li>
+        <li><b>До запуска</b>DPIA для контуров 2 и 3, DPA с каждым поставщиком</li>
+        <li><b>Передача за рубеж</b>За пределы ЕС нужно отдельное основание</li>
+      </ul>
+    </article>
+    <article data-in>
+      <h3>ОАЭ</h3>
+      <ul>
+        <li><b>Основной закон</b>Три режима: федеральный PDPL, отдельные законы DIFC и ADGM</li>
+        <li><b>Статус</b>PDPL в силе с 2 января 2022 года, исполнительный регламент не издан</li>
+        <li><b>Регулятор</b>Федеральный орган по ИИ и данным объявлен 14 июня 2026 года</li>
+        <li><b>Практика</b>Данные резидентов ОАЭ по умолчанию хранить в регионе</li>
+      </ul>
+    </article>
+  </div>
+  <p class="src" data-in>Источники: <a href="https://www.orrick.com/zh-CN/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes" target="_blank" rel="noopener">Orrick, 29 июля 2026</a>, <a href="https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data" target="_blank" rel="noopener">Morgan Lewis, 15 июня 2026</a>.</p>
+</section>
+
+<section class="final pad">
+  <span class="eyebrow" style="color:var(--on-dark-muted)"><span class="spark" aria-hidden="true">✣</span><b style="color:var(--on-dark)">Mg DigitAI</b> &nbsp;·&nbsp; Внедрение ИИ в компаниях</span>
+  <h2 style="margin-top:18px">Соберём три контура <em>под вашу компанию.</em></h2>
+  <p>Mg DigitAI внедряет ИИ в бизнес: ИИ-агент под ключ, автоматизация, обучение команды. Начнём с таблицы «задача → контур» для ваших процессов.</p>
+  <div class="hero-actions">
+    <a class="button light" href="https://t.me/Mg_Digitai_bot" target="_blank" rel="noopener">Написать в Telegram <span aria-hidden="true">↗</span></a>
+    <a class="button line" href="/ai-hub/">AI HUB WORLD: живые воркшопы <span aria-hidden="true">→</span></a>
+    <a class="button line" href="/kurs/">Курс «Цифровая команда» <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="pad">
+  <span>Mg DigitAI · цены на 6 декабря 2026 года, США, без НДС, доставки и пошлин</span>
+  <span><a href="mailto:info@maizongroup.com">info@maizongroup.com</a> · <a href="https://maizongroup.com" target="_blank" rel="noopener">maizongroup.com</a></span>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function prog(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')'}
+  window.addEventListener('scroll',prog,{passive:true});prog();
+
+  var els=document.querySelectorAll('[data-in]');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
+  var chips=document.querySelectorAll('#chips button'),lanes=document.getElementById('lanes'),verdict=document.getElementById('verdict');
+  var names={1:'Контур 1 · Открытый',2:'Контур 2 · Защищённый',3:'Контур 3 · Закрытый'};
+  function pick(btn){
+    chips.forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false')});
+    var n=btn.getAttribute('data-lane');
+    lanes.classList.add('picked');
+    lanes.querySelectorAll('.lane').forEach(function(l){l.classList.toggle('on',l.getAttribute('data-n')===n)});
+    verdict.textContent='';
+    var b=document.createElement('b');b.textContent=names[n];
+    verdict.appendChild(b);verdict.appendChild(document.createTextNode(btn.getAttribute('data-why')));
+  }
+  chips.forEach(function(b){b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){pick(b)})});
+})();
+</script>
+</body>
+</html>
