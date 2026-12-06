@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mg на TAXERA Global Forum · 10.12.2026</title>
+<meta property="og:title" content="Консолидация малых международных групп с ИИ">
+<meta property="og:description" content="Доклад Mg на TAXERA Global Forum, Дубай, 10 декабря 2026">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; }
+html, body { height: 100%; background: #0B0B0B; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#stage > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; }
+#stage > section:not(.on) { display: none; }
+:root {
+  --ink: #141414;
+  --paper: #F7F4EC;
+  --beige: #E7DFD0;
+  --line: #CFC5B3;
+  --muted: #5E564B;
+  --muted-d: #B9B1A3;
+  --red: #A53326;
+  --red-l: #EE8E7C;
+}
+body { font-family: 'Manrope', Arial, sans-serif; color: var(--ink); }
+section {
+  background: var(--paper);
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+section.dark { background: var(--ink); color: var(--paper); }
+section.red { background: var(--red); color: var(--paper); }
+section.alt { background: var(--beige); }
+
+h1 { font-size: 92px; font-weight: 800; line-height: 1.08; letter-spacing: -2px; }
+h2 { font-size: 60px; font-weight: 800; line-height: 1.1; letter-spacing: -1px; }
+h3 { font-size: 40px; font-weight: 700; line-height: 1.15; }
+p { font-size: 32px; line-height: 1.4; }
+
+/* верхняя строка: рубрика слева, номер справа, линия под ними */
+.top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--ink); padding-bottom: 18px; }
+.dark .top { border-bottom-color: var(--paper); }
+.red .top { border-bottom-color: var(--paper); }
+.eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 24px; font-weight: 500; line-height: 1.4; letter-spacing: 2px; text-transform: uppercase; color: var(--red); }
+.dark .eyebrow { color: var(--red-l); }
+.red .eyebrow { color: var(--paper); }
+.pg { font-family: 'IBM Plex Mono', monospace; font-size: 24px; line-height: 1.4; color: var(--muted); }
+.dark .pg { color: var(--muted-d); }
+.red .pg { color: var(--paper); }
+.logo { font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -1px; }
+
+/* нижняя строка */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; line-height: 1.4; color: var(--muted); }
+.dark .foot { color: var(--muted-d); }
+.red .foot { color: var(--paper); }
+
+.spacer { flex: 1; }
+.lead { font-size: 32px; line-height: 1.4; color: var(--muted); }
+.dark .lead { color: var(--muted-d); }
+.red .lead { font-size: 36px; color: var(--paper); }
+.small { font-size: 24px; line-height: 1.4; color: var(--muted); }
+.dark .small { color: var(--muted-d); }
+.note { font-size: 24px; line-height: 1.4; color: var(--muted); margin-top: auto; }
+.dark .note { color: var(--muted-d); }
+.statement { font-size: 40px; font-weight: 700; line-height: 1.25; }
+.acc { color: var(--red); }
+.dark .acc { color: var(--red-l); }
+
+/* колонка под жирной линией: основной блок колоды */
+.row { display: flex; gap: 48px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; row-gap: 28px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 32px; row-gap: 24px; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 12px; border-top: 3px solid var(--ink); padding-top: 20px; }
+.dark .col { border-top-color: var(--paper); }
+.k { font-family: 'IBM Plex Mono', monospace; font-size: 24px; font-weight: 500; line-height: 1.3; letter-spacing: 1px; text-transform: uppercase; color: var(--red); }
+.dark .k { color: var(--red-l); }
+.h { font-size: 32px; font-weight: 700; line-height: 1.2; }
+.t { font-size: 26px; line-height: 1.35; color: var(--muted); }
+.dark .t { color: var(--muted-d); }
+.body { font-size: 28px; line-height: 1.35; }
+
+/* цифры */
+.big { font-size: 88px; font-weight: 800; line-height: 1; letter-spacing: -2px; color: var(--red); font-variant-numeric: tabular-nums; }
+.num { font-size: 120px; font-weight: 800; line-height: 1; letter-spacing: -3px; color: var(--red-l); }
+.code { font-family: 'IBM Plex Mono', monospace; font-size: 40px; font-weight: 600; line-height: 1.1; color: var(--red); }
+.strip { display: flex; gap: 56px; }
+.fact { font-family: 'IBM Plex Mono', monospace; font-size: 26px; line-height: 1.3; color: var(--muted); }
+
+/* залитая ячейка и тёмная панель */
+.fill { background: var(--ink); color: var(--paper); padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; }
+.panel { background: var(--ink); color: var(--paper); padding: 28px 36px; display: flex; gap: 48px; }
+.inv { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.panel .k { color: var(--red-l); }
+
+/* контур из пяти шагов */
+.pipe { display: flex; gap: 12px; align-items: stretch; }
+.stepb { flex: 1; background: var(--paper); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.stepb .h { font-size: 30px; }
+.stepb .t { font-size: 24px; }
+.arr { width: 40px; align-self: center; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 32px; line-height: 1; color: var(--red); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.mach { background: var(--ink); color: var(--paper); padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; }
+.mach .k { color: var(--red-l); }
+.hum { border: 3px solid var(--ink); padding: 25px 29px; display: flex; flex-direction: column; gap: 10px; }
+
+/* пример: две записи и граница периода */
+.entry { display: flex; flex-direction: column; gap: 8px; border-top: 3px solid var(--ink); padding-top: 18px; }
+.cut { display: flex; align-items: center; gap: 16px; }
+.dash { flex: 1; border-top: 3px dashed var(--red); }
+.flag { font-size: 26px; font-weight: 600; line-height: 1.35; color: var(--red); }
+.line { display: flex; justify-content: space-between; gap: 24px; padding: 12px 0; border-top: 1px solid var(--line); }
+.line .a { font-size: 28px; line-height: 1.4; color: var(--muted); }
+.line .b { font-family: 'IBM Plex Mono', monospace; font-size: 28px; font-weight: 500; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.total { border-top: 3px solid var(--ink); }
+.total .a { color: var(--ink); font-weight: 700; }
+.total .b { color: var(--red); font-weight: 600; }
+
+/* цитата */
+.quote { display: flex; flex-direction: column; gap: 10px; border-top: 3px solid var(--ink); padding-top: 20px; }
+
+/* финал */
+.qr { width: 340px; height: 340px; background: var(--paper); color: var(--ink); display: flex; align-items: center; justify-content: center; }
+.qr p { font-family: 'IBM Plex Mono', monospace; font-size: 26px; }
+
+/* появление по очереди */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.in { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 100ms); }
+
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { height: auto; overflow: visible; background: none; }
+  #stage { position: static; transform: none !important; width: auto; height: auto; }
+  #stage > section, #stage > section:not(.on) { display: flex; position: relative; break-after: page; }
+  .in { animation: none; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="dark" data-transition="fade">
+<svg style="position:absolute; left:1340px; top:300px; width:452px; height:452px" width="452" height="452" viewBox="0 0 452 452" aria-label="Схема группы компаний: пять компаний, одна связь между ними разорвана">
+<path d="M226 82 V136 M66 190 V136 H386 V190 M66 262 V370 M386 262 V370 M122 226 H330" fill="none" stroke="#5E564B" stroke-width="3"/>
+<path d="M122 406 H196 M256 406 H330" fill="none" stroke="#EE8E7C" stroke-width="3" stroke-dasharray="10 8"/>
+<circle cx="226" cy="406" r="20" fill="none" stroke="#EE8E7C" stroke-width="3"/>
+<path d="M217 397 L235 415 M235 397 L217 415" fill="none" stroke="#EE8E7C" stroke-width="3"/>
+<rect x="170" y="10" width="112" height="72" fill="#F7F4EC"/>
+<rect x="11.5" y="191.5" width="109" height="69" fill="none" stroke="#F7F4EC" stroke-width="3"/>
+<rect x="331.5" y="191.5" width="109" height="69" fill="none" stroke="#F7F4EC" stroke-width="3"/>
+<rect x="11.5" y="371.5" width="109" height="69" fill="none" stroke="#F7F4EC" stroke-width="3"/>
+<rect x="331.5" y="371.5" width="109" height="69" fill="none" stroke="#F7F4EC" stroke-width="3"/>
+</svg>
+<div class="top"><p class="eyebrow">TAXERA GLOBAL FORUM · Дубай · 10 декабря 2026</p><p class="logo">Mg</p></div>
+<div class="spacer"></div>
+<h1 class="in" style="--i:0; width:1180px">Консолидация малых<br>международных групп<br><span class="acc">с ИИ</span></h1>
+<p class="lead in" style="--i:1; width:1100px">Где она ломается на практике и что из этого можно доверить машине. Доклад практиков: с цифрами, ошибками и границами.</p>
+<div class="spacer"></div>
+<div class="row in" style="--i:2">
+<div style="width:520px"><h3>Стас Жуковец</h3><p class="small">основатель Mg</p></div>
+<div style="flex:1"><h3>Галина Дубова</h3><p class="small">главный бухгалтер, операционный директор Mg</p></div>
+</div>
+<p class="foot">Mg · учёт и отчётность международных групп компаний</p>
+</section>
+<section id="gap">
+<div class="top"><p class="eyebrow">Слепая зона</p><p class="pg">02 / 12</p></div>
+<h2 class="in" style="--i:0">3-10 компаний в 2-5 странах: для ERP мало, для требований уже достаточно</h2>
+<div class="row">
+<div class="col in" style="--i:1"><p class="k">У корпорации</p><p class="h">Единая система и групповой контролёр</p><p class="t">Общий план счетов, регламент закрытия, консолидация как процесс.</p></div>
+<div class="col in" style="--i:2"><p class="k">У малой группы</p><p class="h">В каждой стране свой бухгалтер и своя программа</p><p class="t">Разные планы счетов, валюты и сроки. Сводит владелец, в таблице.</p></div>
+<div class="col in" style="--i:3"><p class="k">Требования одинаковые</p><p class="h">Связанные стороны, аудит, вопросы банка</p><p class="t">Регулятору и банку всё равно, сколько у группы бухгалтеров.</p></div>
+</div>
+<div class="spacer"></div>
+<div class="quote in" style="--i:4">
+<p class="statement">«У меня бухгалтерии в двух странах, и я сам между ними носитель данных»</p>
+<p class="small">Слова владельца группы, клиента Mg. Обезличено.</p>
+</div>
+<p class="foot">Mg · учёт и отчётность международных групп компаний</p>
+</section>
+<section id="practice" class="alt">
+<div class="top"><p class="eyebrow">Что мы видим в работе</p><p class="pg">03 / 12</p></div>
+<h2 class="in" style="--i:0">Четыре случая из практики, 2025-2026</h2>
+<div class="grid2">
+<div class="col in" style="--i:1"><p class="k">8 проектов · 5 юрисдикций</p><p class="h">Счета почти на 3 млн без первичных документов</p><p class="t">Агент в одной стране не принимает расходы, которые оплачены из другой.</p></div>
+<div class="col in" style="--i:2"><p class="k">4 компании · 2 страны</p><p class="h">Расходы шли с личных счетов и из соседних компаний</p><p class="t">Учёт восстанавливается с 2019 года. Одну компанию пришлось восстанавливать в реестре.</p></div>
+<div class="col in" style="--i:3"><p class="k">Аудит одной компании группы</p><p class="h">Одна сумма в двух статьях с разными знаками</p><p class="t">Долг связанной стороны без условий и сроков аудитор читает как скрытый заём.</p></div>
+<div class="col in" style="--i:4"><p class="k">Холдинг · компания · филиал</p><p class="h">Проводка есть у филиала, у головной её нет</p><p class="t">Нашли и выровняли до подписания аудиторского заключения.</p></div>
+</div>
+<p class="note in" style="--i:5">Случаи реальные, обезличены. Ни один не про арифметику: все про стыки между компаниями.</p>
+<p class="foot">Mg · учёт и отчётность международных групп компаний</p>
+</section>
+<section id="diagnosis" class="red" data-transition="fade">
+<div class="top"><p class="eyebrow">Диагноз</p><p class="pg">04 / 12</p></div>
+<div class="spacer"></div>
+<h1 class="in" style="--i:0; width:1500px">Консолидация ломается не на арифметике, а на стыках</h1>
+<p class="lead in" style="--i:1; width:1300px">Между компаниями, периодами, валютами и людьми. Сложить три баланса может таблица. Объяснить, почему они не сходятся, - это и есть работа.</p>
+<div class="spacer"></div>
+<p class="foot">Mg · учёт и отчётность международных групп компаний</p>
+</section>
+<section id="types">
+<div class="top"><p class="eyebrow">Метод</p><p class="pg">05 / 12</p></div>
+<h2 class="in" style="--i:0">Семь типов расхождений внутри группы</h2>
+<div class="grid4">
+<div class="col in" style="--i:1"><p class="code">E1</p><p class="h">Несимметричная пара</p><p class="t">Стороны отразили одну операцию на разные суммы</p></div>
+<div class="col in" style="--i:2"><p class="code">E2</p><p class="h">Разный период</p><p class="t">У одной компании октябрь, у другой ноябрь</p></div>
+<div class="col in" style="--i:3"><p class="code">E3</p><p class="h">Отклонение курса</p><p class="t">Пересчитали по разным курсам или датам</p></div>
+<div class="col in" style="--i:4"><p class="code">E4</p><p class="h">Дубль</p><p class="t">Одна операция проведена дважды</p></div>
+<div class="col in" style="--i:5"><p class="code">E5</p><p class="h">Неразнесённое</p><p class="t">Деньги пришли, но ни к чему не привязаны</p></div>
+<div class="col in" style="--i:6"><p class="code">E6</p><p class="h">Односторонняя запись</p><p class="t">Есть в книге одной компании, во второй нет</p></div>
+<div class="col in" style="--i:7"><p class="code">E7</p><p class="h">Счёт вне единого плана</p><p class="t">Локальный счёт без соответствия в групповом</p></div>
+<div class="fill in" style="--i:8"><p class="h">У каждого типа свой способ закрытия и свой уровень риска</p></div>
+</div>
+<p class="note in" style="--i:9">Рабочая классификация Mg. Открыта для критики: если в вашей практике есть восьмой тип, мы хотим о нём знать.</p>
+<p class="foot">Mg · учёт и отчётность международных групп компаний</p>
+</section>
+<section id="architecture" class="alt">
+<div class="top"><p class="eyebrow">Контур</p><p class="pg">06 / 12</p></div>
+<h2 class="in" style="--i:0">Что делает машина и что решает человек</h2>
+<div class="pipe">
+<div class="stepb in" style="--i:1"><p class="k">01</p><p class="h">Источники</p><p class="t">Учётные системы компаний. Доступ только на чтение</p></div>
+<p class="arr in" style="--i:2">→</p>
+<div class="stepb in" style="--i:2"><p class="k">02</p><p class="h">Единый план счетов</p><p class="t">Локальные счета сопоставлены с групповыми</p></div>
+<p class="arr in" style="--i:3">→</p>
+<div class="stepb in" style="--i:3"><p class="k">03</p><p class="h">Сверка пар</p><p class="t">Внутригрупповые операции сторона к стороне</p></div>
+<p class="arr in" style="--i:4">→</p>
+<div class="stepb in" style="--i:4"><p class="k">04</p><p class="h">Исключения и валюты</p><p class="t">Обороты внутри группы, пересчёт, нереализованная прибыль</p></div>
+<p class="arr in" style="--i:5">→</p>
+<div class="stepb in" style="--i:5"><p class="k">05</p><p class="h">Пакет</p><p class="t">Отчётность группы, матрица, реестр расхождений</p></div>
+</div>
+<div class="spacer"></div>
+<div class="duo">
+<div class="mach in" style="--i:6"><p class="k">Машина</p><p class="body">Сопоставляет, относит расхождение к типу, готовит проект корректировки и объяснение</p></div>
+<div class="hum in" style="--i:7"><p class="k">Человек</p><p class="body">Подтверждает каждую корректировку, отвечает за учётную политику и подпись</p></div>
+</div>
+<p class="foot">Mg · учёт и отчётность международных групп компаний</p>
+</section>
+<section id="example">
+<div class="top"><p class="eyebrow">Пример · учебные данные, не клиентские</p><p class="pg">07 / 12</p></div>
+<h2 class="in" style="--i:0">Одна операция, два периода: 60 000</h2>
+<div class="row" style="gap:64px">
+<div style="flex:1; display:flex; flex-direction:column; gap:16px">
+<div class="entry in" style="--i:1"><p class="k">Компания в США</p><p class="h">Запись 30 октября</p><p class="t">Операция попала в отчётный период</p></div>
+<div class="cut in" style="--i:2"><div class="dash"></div><p class="k">граница периода</p><div class="dash"></div></div>
+<div class="entry in" style="--i:3; border-top:none; padding-top:0"><p class="k">Компания на Кипре</p><p class="h">Запись 3 ноября</p><p class="t">Вторая сторона уже за границей периода</p></div>
+<p class="flag in" style="--i:4">Тип E2. Система показывает обе записи и предлагает корректировку. До подтверждения в книги ничего не идёт.</p>
+</div>
+<div class="in" style="--i:5; flex:1; display:flex; flex-direction:column">
+<p class="k" style="padding-bottom:14px">От суммы книг к прибыли группы</p>
+<div class="line"><p class="a">Прибыль трёх компаний по книгам</p><p class="b">200 574</p></div>
+<div class="line"><p class="a">Пересчёт валют</p><p class="b">(768)</p></div>
+<div class="line"><p class="a">Нереализованная прибыль в запасах</p><p class="b">(11 000)</p></div>
+<div class="line"><p class="a">Отложенный налог</p><p class="b">1 650</p></div>
+<div class="line"><p class="a">Округление</p><p class="b">1</p></div>
+<div class="line total"><p class="a">Прибыль группы</p><p class="b">190 457</p></div>
+</div>
+</div>
+<p class="note in" style="--i:6">Учебная группа из трёх компаний: ОАЭ, Кипр, США. Три валюты, период с июля по октябрь. Под вопросом 154 920, семь расхождений.</p>
+<p class="foot">Mg · учёт и отчётность международных групп компаний</p>
+</section>
+<section id="control" class="dark">
+<div class="top"><p class="eyebrow">Контроль</p><p class="pg">08 / 12</p></div>
+<h2 class="in" style="--i:0">Три правила, без которых ИИ к отчётности не подпускаем</h2>
+<div class="row">
+<div class="col in" style="--i:1"><p class="num">1</p><p class="h">Только чтение</p><p class="t">В книги компаний ничего не проводится, пока бухгалтер не подтвердил корректировку.</p></div>
+<div class="col in" style="--i:2"><p class="num">2</p><p class="h">Журнал только на добавление</p><p class="t">Кто, когда и что подтвердил. Записи не правятся и не стираются: журнал читает аудитор.</p></div>
+<div class="col in" style="--i:3"><p class="num">3</p><p class="h">Сначала объяснение, потом проводка</p><p class="t">Каждая корректировка со ссылкой на исходные записи обеих сторон. Чего нет в источнике, того нет в отчёте.</p></div>
+</div>
+<p class="note in" style="--i:4">Те же правила мы применяем там, где ИИ уже работает на первичных документах: программа сама не удаляет записи и не создаёт суммы, которых нет в исходнике.</p>
+<p class="foot">Mg · учёт и отчётность международных групп компаний</p>
+</section>
+<section id="measured" class="alt">
+<div class="top"><p class="eyebrow">Что измерено</p><p class="pg">09 / 12</p></div>
+<h2 class="in" style="--i:0">Живое внедрение ИИ в первичный учёт<br>группы из 7 юрлиц</h2>
+<div class="strip in" style="--i:1">
+<p class="fact">1 700 счетов</p>
+<p class="fact">121 налоговый код</p>
+<p class="fact">2 000 документов за первые 5 дней</p>
+</div>
+<div class="row">
+<div class="col in" style="--i:2"><p class="big">2,3 мин</p><p class="t">тратил бухгалтер на один документ до внедрения</p></div>
+<div class="col in" style="--i:3"><p class="big">39-41%</p><p class="t">документов проводятся без участия человека, три недели подряд</p></div>
+<div class="col in" style="--i:4"><p class="big">21 из 268</p><p class="t">автопроведений за месяц оказались с ошибкой статьи. Нашли сплошной сверкой</p></div>
+</div>
+<div class="grid2">
+<div class="col in" style="--i:5"><p class="k">Найдено между компаниями группы</p><p class="body">Счёт на 3 423,63 записан в книге как 3 740,00</p></div>
+<div class="col in" style="--i:6"><p class="k">И ещё</p><p class="body">Залог 7 120,00 выписан на одно юрлицо и не отражён ни в одной книге</p></div>
+</div>
+<p class="note in" style="--i:7">Это первичный учёт, не консолидация. Но расхождения между компаниями группы машина находит уже на этом этапе.</p>
+<p class="foot">Mg · учёт и отчётность международных групп компаний</p>
+</section>
+<section id="limits">
+<div class="top"><p class="eyebrow">Где ИИ ошибался у нас</p><p class="pg">10 / 12</p></div>
+<h2 class="in" style="--i:0">Четыре ошибки, которые модель сама не заметила</h2>
+<div class="grid2">
+<div class="col in" style="--i:1"><p class="k">01</p><p class="h">Дата прочитана с ошибкой в одной цифре</p><p class="t">65 документов выпали из рабочего окна и для бухгалтера «пропали».</p></div>
+<div class="col in" style="--i:2"><p class="k">02</p><p class="h">«Сумма сошлась сама с собой»</p><p class="t">Модель ошиблась на одну цифру в двух местах сразу. Контрольная сумма совпала.</p></div>
+<div class="col in" style="--i:3"><p class="k">03</p><p class="h">Тихий отказ</p><p class="t">Из 98 повторных обработок 32 остались без результата. В двух третях случаев дело было в сбое модели, а не в документе.</p></div>
+<div class="col in" style="--i:4"><p class="k">04</p><p class="h">Статистика врала</p><p class="t">Считали только проведённое, отказы не попадали. Плохие дни выглядели хорошими.</p></div>
+</div>
+<div class="spacer"></div>
+<div class="fill in" style="--i:5"><p class="statement">Вывод: контроль строится снаружи модели. Сверка с книгой, вторая модель, человек.</p></div>
+<p class="foot">Mg · учёт и отчётность международных групп компаний</p>
+</section>
+<section id="stage" class="alt">
+<div class="top"><p class="eyebrow">Где мы сейчас</p><p class="pg">11 / 12</p></div>
+<h2 class="in" style="--i:0">Прототип на учебных книгах. Пилот начинаем в декабре</h2>
+<div class="row">
+<div class="col in" style="--i:1"><p class="k">Сделано</p><p class="h">Контур сверки и пакет отчётности на трёх учебных компаниях</p><p class="t">На настоящих книгах система не проверялась.</p></div>
+<div class="col in" style="--i:2"><p class="k">Декабрь</p><p class="h">Пилот на собственной группе компаний</p><p class="t">Сначала рискуем своими книгами, потом клиентскими.</p></div>
+<div class="col in" style="--i:3"><p class="k">Критерий успеха</p><p class="h">3 действующие группы</p><p class="t">Минус 20 часов бухгалтера в месяц. Цифры группы на 10 дней раньше.</p></div>
+</div>
+<div class="spacer"></div>
+<div class="panel in" style="--i:4">
+<div class="inv"><p class="k">Аудиторам</p><p class="body">Проверить наш журнал и контроль</p></div>
+<div class="inv"><p class="k">Университетам</p><p class="body">Исследование на обезличенных данных</p></div>
+<div class="inv"><p class="k">Группам</p><p class="body">Место в пилоте</p></div>
+</div>
+<p class="foot">Mg · учёт и отчётность международных групп компаний</p>
+</section>
+<section id="final" class="dark" data-transition="fade">
+<div class="top"><p class="eyebrow">Итог</p><p class="pg">12 / 12</p></div>
+<div class="spacer"></div>
+<div class="row" style="align-items:center; gap:64px">
+<div style="flex:1; display:flex; flex-direction:column; gap:36px">
+<h1 class="in" style="--i:0; font-size:84px">Арифметику - <span class="acc">машине.</span><br>Суждение - <span class="acc">человеку.</span><br>Журнал - <span class="acc">аудитору.</span></h1>
+<p class="lead in" style="--i:1">Стас Жуковец, Галина Дубова · Mg</p>
+</div>
+<div class="in" style="--i:2; width:340px; display:flex; flex-direction:column; gap:20px; align-items:center">
+<div class="qr"><p>место для QR</p></div>
+<p class="small" style="text-align:center">Методика и участие в пилоте</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="foot">Mg · учёт и отчётность международных групп компаний</p>
+</section>
+</div>
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var s = stage.children, n = s.length, cur = -1;
+  function fit() {
+    var k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = 'scale(' + k + ') translate(-50%, -50%)';
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === cur) return;
+    if (cur >= 0) s[cur].classList.remove('on');
+    s[i].classList.add('on'); cur = i;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  addEventListener('resize', fit); fit();
+  go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+  addEventListener('hashchange', function () { go((parseInt(location.hash.slice(1), 10) || 1) - 1); });
+  addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') { go(cur + 1); e.preventDefault(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { go(cur - 1); e.preventDefault(); }
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(n - 1);
+    else if (k === 'f' || k === 'F' || k === 'а' || k === 'А') {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+    }
+  });
+  var x0 = null;
+  addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); else go(cur + (e.changedTouches[0].clientX > innerWidth / 3 ? 1 : -1));
+  });
+  addEventListener('click', function (e) { if ('ontouchstart' in window) return; go(cur + (e.clientX > innerWidth / 3 ? 1 : -1)); });
+})();
+</script>
+</body>
+</html>
