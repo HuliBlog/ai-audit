@@ -134,6 +134,11 @@ p { font-size: 32px; line-height: 1.4; }
 /* появление по очереди */
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 .in { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 100ms); }
+.brand { font-weight: 800; letter-spacing: -1px; white-space: nowrap; text-transform: none; color: var(--ink); }
+.brand b { font-weight: 800; color: var(--red); }
+.dark .brand, .fill .brand { color: var(--paper); }
+.dark .brand b, .fill .brand b { color: var(--red-l); }
+.flag .brand { letter-spacing: 0; }
 
 @media print {
   @page { size: 1920px 1080px; margin: 0; }
@@ -158,10 +163,10 @@ p { font-size: 32px; line-height: 1.4; }
 <rect x="11.5" y="371.5" width="109" height="69" fill="none" stroke="#F7F4EC" stroke-width="3"/>
 <rect x="331.5" y="371.5" width="109" height="69" fill="none" stroke="#F7F4EC" stroke-width="3"/>
 </svg>
-<div class="top"><p class="eyebrow">TAXERA GLOBAL FORUM · Дубай · 10 декабря 2026</p><p class="logo">Mg</p></div>
+<div class="top"><p class="eyebrow">TAXERA GLOBAL FORUM · Дубай · 10 декабря 2026</p><p class="logo brand">Mg <b>FinView</b></p></div>
 <div class="spacer"></div>
 <h1 class="in" style="--i:0; width:1180px">Консолидация малых<br>международных групп<br><span class="acc">с ИИ</span></h1>
-<p class="lead in" style="--i:1; width:1100px">Как закрыть стыки между компаниями группы и что из этого уже делает машина. Метод, контур и цифры Mg FinView: системы, которая работает каждый день.</p>
+<p class="lead in" style="--i:1; width:1100px">Как закрыть стыки между компаниями группы и что из этого уже делает машина. Метод, контур и цифры <span class="brand">Mg <b>FinView</b></span>: системы, которая работает каждый день.</p>
 <div class="spacer"></div>
 <div class="row in" style="--i:2">
 <div style="width:400px"><h3>Стас Жуковец</h3><p class="small">основатель Mg</p></div>
@@ -243,7 +248,7 @@ p { font-size: 32px; line-height: 1.4; }
 <p class="foot">Mg · учёт и отчётность международных групп компаний</p>
 </section>
 <section id="example">
-<div class="top"><p class="eyebrow">Пример · <span style="text-transform:none">Mg FinView</span> · демонстрационная группа</p><p class="pg">07 / 13</p></div>
+<div class="top"><p class="eyebrow">Пример · демонстрационная группа</p><p class="logo brand" style="font-size:32px; margin-left:auto; margin-right:40px">Mg <b>FinView</b></p><p class="pg">07 / 13</p></div>
 <h2 class="in" style="--i:0">Одна операция, два периода: 60 000</h2>
 <div class="row" style="gap:64px">
 <div style="flex:1; display:flex; flex-direction:column; gap:16px">
@@ -325,7 +330,7 @@ p { font-size: 32px; line-height: 1.4; }
 </section>
 <section id="stage" class="alt">
 <div class="top"><p class="eyebrow">Подключение</p><p class="pg">12 / 13</p></div>
-<h2 class="in" style="--i:0">Mg FinView работает. Подключаем первых до официального релиза</h2>
+<h2 class="in" style="--i:0"><span class="brand">Mg <b>FinView</b></span> работает. Подключаем первых до официального релиза</h2>
 <div class="row">
 <div class="col in" style="--i:1"><p class="k">Первичный учёт</p><p class="h">ИИ читает документы и проводит их в книгу</p><p class="t">В работе каждый день: 7 юрлиц, 13 ресторанов.</p></div>
 <div class="col in" style="--i:2"><p class="k">Сверка группы</p><p class="h">Расхождения между компаниями по семи типам</p><p class="t">Решение за бухгалтером, журнал для аудитора.</p></div>
