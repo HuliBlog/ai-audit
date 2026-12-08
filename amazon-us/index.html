@@ -98,7 +98,9 @@ th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;font
 th{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 th:first-child,td:first-child{text-align:left}
 td:first-child{font-variant-numeric:normal}
-td .sub{display:block;font-size:13px;color:var(--muted)}
+td .sub{display:block;font-size:13px;color:var(--muted);font-variant-numeric:normal}
+table.rates td,table.rates th{text-align:left;font-variant-numeric:normal}
+table.rates td b{white-space:nowrap}
 .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:flex;margin-top:6px;min-width:90px}
 .bar i{display:block;height:100%}
 .bar .c{background:var(--accent)}
@@ -257,7 +259,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:
         <dt>Налог компании</dt><dd>0% при выручке до 3 млн дирхамов (льгота до конца 2029). Выше: 9% с прибыли сверх 375 тыс. дирхамов. Ставка 0% свободной зоны на продажи физлицам не действует.</dd>
         <dt>Дивиденды</dt><dd>В ОАЭ 0%, в России 13-15%.</dd>
         <dt>КИК</dt><dd>Освобождение как активной компании, подтверждать каждый год.</dd>
-        <dt>Слабое место</dt><dd>Если компанией управляют из России, её могут признать российским налогоплательщиком: 25% с прибыли.</dd>
+        <dt>Слабое место</dt><dd>Личный налог в России остаётся: 13-15% с дивидендов. Банк и Amazon ждут визу резидента и адрес в ОАЭ.</dd>
       </dl>
     </div>
     <div class="card opt">
@@ -287,8 +289,28 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:
 
 <section>
   <div class="sec-head">
+    <h2>Ставки налогов по странам</h2>
+    <p class="muted">Что действует в 2026 году. Эти же ставки стоят в расчёте ниже.</p>
+  </div>
+  <div class="card">
+    <div class="tbl-wrap">
+      <table class="rates">
+        <thead><tr><th>Страна</th><th>Налог компании</th><th>Дивиденды</th><th>Личный налог владельца</th></tr></thead>
+        <tbody>
+          <tr><td><b>Армения</b></td><td>Налог с оборота для торговли: <b>10%</b> выручки минус 9,5% подтверждённых расходов, не ниже <b>1%</b> выручки. Действует до 115 млн драмов выручки в год.<span class="sub">Выше порога общий режим: 18% с прибыли.</span></td><td><b>5%</b> удерживает компания при выплате</td><td>Владелец не живёт в Армении: кроме 5% с дивидендов, ничего</td></tr>
+          <tr><td><b>ОАЭ</b></td><td><b>0%</b> при выручке до 3 млн дирхамов в год (льгота до конца 2029).<span class="sub">Без льготы: 0% с первых 375 тыс. дирхамов прибыли, 9% с остального.</span></td><td><b>0%</b></td><td><b>0%</b>, подоходного налога нет</td></tr>
+          <tr><td><b>США</b></td><td><b>0%</b>, пока нет «бизнеса в США».<span class="sub">Если он есть: владелец LLC платит по шкале 10-37%, иностранная компания 21% и ещё 30% с остатка, до 44,7%.</span></td><td>У LLC с одним владельцем отдельного налога нет</td><td>Только с дохода от бизнеса в США, шкала <b>10-37%</b></td></tr>
+          <tr><td><b>Россия</b><span class="sub">где живёт владелец</span></td><td>Иностранная компания налог в России не платит.<span class="sub">Прибыль компании без освобождения от правил КИК: 13-22% у владельца.</span></td><td><b>13%</b> до 2,4 млн руб. в год, <b>15%</b> выше.<span class="sub">Налог, удержанный в Армении, идёт в зачёт.</span></td><td>Тот же налог с дивидендов: 13-15%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
     <h2>Сколько налогов: посчитайте на своих цифрах</h2>
-    <p class="muted">Введите выручку и рентабельность. Расчёт показывает налог компании и налог владельца за год.</p>
+    <p class="muted">Введите выручку и рентабельность. Расчёт показывает налог компании и налог владельца за год, под каждой суммой стоит применённая ставка.</p>
   </div>
   <div class="calc">
     <div class="inputs">
@@ -411,20 +433,21 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:
     $('profit').textContent=fmt(P);
     // Армения
     var amTurn=R<=AM_CAP, amC=amTurn?Math.max(0.10*R-0.095*costs,0.01*R):0.18*P;
-    rows.push({n:'ООО в Армении',s:amTurn?'налог с оборота':'общий режим, 18% с прибыли',c:amC,p:ruDiv((P-amC)*pay,rate),pill:'good',pt:'старт'});
+    var RU='13% до 2,4 млн руб., 15% выше';
+    rows.push({n:'ООО в Армении',s:amTurn?'налог с оборота':'общий режим',cr:amTurn?'10% выручки минус 9,5% расходов, не ниже 1%':'18% с прибыли',pr:'5% в Армении, доплата в России: '+RU,c:amC,p:ruDiv((P-amC)*pay,rate),pill:'good',pt:'старт'});
     // ОАЭ
-    var sbr=R<=UAE_SBR, aeC=sbr?0:Math.max(P-UAE_FREE,0)*0.09, aeS=sbr?'льгота малого бизнеса, 0%':'9% сверх 375 тыс. дирхамов';
-    rows.push({n:'ОАЭ, живёт в России',s:aeS,c:aeC,p:ruDiv((P-aeC)*pay,rate),pill:'warn',pt:'рост'});
-    rows.push({n:'ОАЭ и переезд',s:aeS,c:aeC,p:0,pill:'good',pt:'максимум'});
+    var sbr=R<=UAE_SBR, aeC=sbr?0:Math.max(P-UAE_FREE,0)*0.09, aeS=sbr?'льгота малого бизнеса':'общий режим', aeR=sbr?'0%: выручка до 3 млн дирхамов':'0% до 375 тыс. дирхамов прибыли, 9% выше';
+    rows.push({n:'ОАЭ, живёт в России',s:aeS,cr:aeR,pr:'Россия: '+RU,c:aeC,p:ruDiv((P-aeC)*pay,rate),pill:'warn',pt:'рост'});
+    rows.push({n:'ОАЭ и переезд',s:aeS,cr:aeR,pr:'0%, подоходного налога в ОАЭ нет',c:aeC,p:0,pill:'good',pt:'максимум'});
     // США
-    rows.push({n:'LLC в США, налога в США нет',s:'мягкое прочтение правил',c:0,p:ruDiv(P*pay,rate),pill:'bad',pt:'закрыто'});
+    rows.push({n:'LLC в США, налога в США нет',s:'мягкое прочтение правил',cr:'0% в США',pr:'Россия: '+RU,c:0,p:ruDiv(P*pay,rate),pill:'bad',pt:'закрыто'});
     var us=usFed(P);
-    rows.push({n:'LLC в США, склад FBA признан бизнесом',s:'жёсткое прочтение, без зачёта в России',c:us,p:ruDiv((P-us)*pay,rate),pill:'bad',pt:'закрыто'});
+    rows.push({n:'LLC в США, склад FBA признан бизнесом',s:'жёсткое прочтение, без зачёта в России',cr:'шкала США 10-37%',pr:'Россия: '+RU,c:us,p:ruDiv((P-us)*pay,rate),pill:'bad',pt:'закрыто'});
     var h='';
     rows.forEach(function(r){
       var t=r.c+r.p,share=P>0?t/P:0;
       h+='<tr><td><b>'+r.n+'</b> <span class="pill '+r.pill+'">'+r.pt+'</span><span class="sub">'+r.s+'</span></td>'+
-         '<td>'+fmt(r.c)+'</td><td>'+fmt(r.p)+'</td><td class="total">'+fmt(t)+'</td>'+
+         '<td>'+fmt(r.c)+'<span class="sub">'+r.cr+'</span></td><td>'+fmt(r.p)+'<span class="sub">'+r.pr+'</span></td><td class="total">'+fmt(t)+'</td>'+
          '<td>'+(share*100).toFixed(1).replace('.',',')+'%<div class="bar"><i class="c" style="width:'+(P>0?Math.min(r.c/P,1)*100:0)+'%"></i><i class="p" style="width:'+(P>0?Math.min(r.p/P,1)*100:0)+'%"></i></div></td>'+
          '<td>'+fmt(P-t)+'</td></tr>';
     });
