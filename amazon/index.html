@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Компания в ОАЭ для продавца Amazon</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://audit.maizongroup.com/amazon/">
+<meta property="og:title" content="Mg · Компания в ОАЭ для продавца Amazon">
+<meta property="og:description" content="Регистрация, банк, налоги: маршрут по шагам, расчёт налогов компании и владельца, что берёт на себя Mg.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Идея раскладки: одна колонка-маршрут, слева линия дороги со станциями; цифры и суммы в моноширинных колонках */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#0f1f33; --muted:#5a6a7e; --line:#d7dee8;
+  --accent:#0a5f7a; --accent-soft:#e2f0f4;
+  --good:#17754a; --good-soft:#e3f3ea; --warn:#a85a06; --warn-soft:#fbeedd; --bad:#b3261e; --bad-soft:#fbe6e4;
+  --display:"Unbounded","Golos Text",system-ui,sans-serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0d1622; --surface:#152233; --ink:#e8eef6; --muted:#9aabbf; --line:#2a3b50;
+    --accent:#5cc4de; --accent-soft:#16384a;
+    --good:#5fd39a; --good-soft:#143526; --warn:#f0b061; --warn-soft:#3d2c12; --bad:#ff8c84; --bad-soft:#44201d;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d1622; --surface:#152233; --ink:#e8eef6; --muted:#9aabbf; --line:#2a3b50;
+  --accent:#5cc4de; --accent-soft:#16384a;
+  --good:#5fd39a; --good-soft:#143526; --warn:#f0b061; --warn-soft:#3d2c12; --bad:#ff8c84; --bad-soft:#44201d;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:32px 16px 64px;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(26px,5vw,40px);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(19px,3vw,24px);line-height:1.25}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--accent)}
+header{display:flex;flex-direction:column;gap:16px}
+.lead{font-size:18px;max-width:65ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:14px}
+section{display:flex;flex-direction:column;gap:18px}
+.sec-head{display:flex;flex-direction:column;gap:6px;max-width:65ch}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.limit{border-top:4px solid var(--bad)}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.info{background:var(--accent-soft);color:var(--accent)}
+
+/* дорога */
+.road{list-style:none;margin:0;padding:0;position:relative;display:flex;flex-direction:column;gap:14px}
+.road::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:4px;border-radius:2px;
+  background:repeating-linear-gradient(to bottom,var(--accent) 0 14px,transparent 14px 22px)}
+.road li{position:relative;padding-left:58px}
+.road .num{position:absolute;left:0;top:10px;width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--bg);
+  font-family:var(--display);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;border:4px solid var(--bg)}
+.road .fork .num{background:var(--warn)}
+.road .card{gap:8px}
+.road .out{font-size:14px;color:var(--muted)}
+.road .out b{color:var(--ink);font-weight:600}
+.branches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.branch{border:1px dashed var(--line);border-radius:10px;padding:12px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+
+/* варианты */
+.opt dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:14.5px}
+.opt dt{color:var(--muted)}
+.opt dd{margin:0}
+.opt-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+
+/* калькулятор */
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:18px}
+.inputs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:13px;color:var(--muted);font-weight:500}
+.field input{font:inherit;font-variant-numeric:tabular-nums;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.field input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
+th{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-variant-numeric:normal}
+td .sub{display:block;font-size:13px;color:var(--muted);font-variant-numeric:normal}
+table.rates td,table.rates th{text-align:left;font-variant-numeric:normal}
+table.rates td b{white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:flex;margin-top:6px;min-width:90px}
+.bar i{display:block;height:100%}
+.bar .c{background:var(--accent)}
+.bar .p{background:var(--warn)}
+.total{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.legend .lc::before{background:var(--accent)}
+.legend .lp::before{background:var(--warn)}
+.note{border-left:4px solid var(--warn);background:var(--warn-soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:14.5px}
+.note.bad{border-color:var(--bad);background:var(--bad-soft)}
+.note.good{border-color:var(--good);background:var(--good-soft)}
+.pick{border-top:4px solid var(--good)}
+.alt{border-top:4px solid var(--line)}
+.price{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.price b{color:var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none;border-radius:10px;padding:12px 20px;font-size:16px}
+.btn:hover{filter:brightness(1.08)}
+.cta{background:var(--accent-soft);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.cal{display:grid;grid-template-columns:150px 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.cal div{padding:12px 14px;border-bottom:1px solid var(--line);font-size:14.5px}
+.cal div:nth-last-child(-n+2){border-bottom:0}
+.cal .k{font-weight:600;background:var(--accent-soft);color:var(--accent)}
+ol.q{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:65ch}
+.src{font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.src ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:8px}
+@media (max-width:760px){
+  .grid3,.grid2,.branches{grid-template-columns:1fr}
+  .inputs{grid-template-columns:1fr 1fr}
+  .cal{grid-template-columns:1fr}
+  .cal .k{border-bottom:0;padding-bottom:4px}
+  .opt dl{grid-template-columns:1fr;gap:2px}
+  .opt dd{margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Mg · AMAZON США · СВЕРЕНО 08.12.2026</div>
+  <h1>Компания в ОАЭ для продавца Amazon: регистрация, банк, налоги</h1>
+  <p class="lead">Для продавцов из России, которые выходят на Amazon.com или уже продают там. Что открывать, в каком порядке, сколько налогов получится и что из этого берёт на себя Mg.</p>
+  <div class="chips">
+    <span class="chip">Регистрация компании</span>
+    <span class="chip">Виза резидента</span>
+    <span class="chip">Счёт в банке</span>
+    <span class="chip">Учёт и декларация</span>
+  </div>
+  <div><a class="btn" href="https://t.me/AI_Mg_Global_bot?start=amazon">Обсудить свой случай в Telegram</a></div>
+</header>
+
+
+<section>
+  <div class="sec-head">
+    <h2>Наш вывод: компания в ОАЭ</h2>
+    <p class="muted">Для продавца, который живёт в России, из рабочих вариантов остаётся один. Регистрацию и учёт берёт на себя Mg.</p>
+  </div>
+  <div class="grid2">
+    <div class="card pick">
+      <span class="pill good">Почему ОАЭ</span>
+      <h3>Одна компания на весь рост</h3>
+      <ul class="small">
+        <li>Налог компании 0% при выручке до 3 млн дирхамов в год (около 817 тыс. $), льгота действует до конца 2029.</li>
+        <li>Не придётся менять компанию на работающем аккаунте Amazon, когда продажи вырастут.</li>
+        <li>Виза резидента и Emirates ID дают подтверждённый адрес для Amazon и банка.</li>
+        <li>Готовая база для переезда: личный налог в ОАЭ 0%.</li>
+      </ul>
+    </div>
+    <div class="card pick">
+      <span class="pill info">Почему через Mg</span>
+      <h3>Регистрация и учёт в одних руках</h3>
+      <ul class="small">
+        <li>Своя лицензия в Дубае (Meydan FZ) и статус официального партнёра IFZA.</li>
+        <li>Компания, виза резидента, счёт и регистрация по налогу идут одним пакетом.</li>
+        <li>Дальше ведём учёт и сдаём декларацию: льготу 0% нужно заявлять каждый год.</li>
+        <li>Зарабатываем на долгом сопровождении, а не на регистрации.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Почему важно выбрать страну до старта. Смену компании на аккаунте Amazon проверяет заново. Перевод на компанию из другой страны рассматривают отдельно, и это может занять месяцы.</p>
+  <p class="small muted">Честная оговорка: при небольшой прибыли содержание компании съедает заметную часть экономии. Сверяем на созвоне, расчёт ниже.</p>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Три ограничения, от которых зависит всё</h2>
+    <p class="muted">Вопрос «ОАЭ или США» вторичен. Сначала эти три пункта.</p>
+  </div>
+  <div class="grid3">
+    <div class="card limit">
+      <h3>Amazon не берёт продавцов из России</h3>
+      <p class="small">Проверяют не только компанию, но и адрес проживания владельца: документ не старше 180 дней, плюс видеозвонок. ОАЭ в списке принимаемых стран.</p>
+    </div>
+    <div class="card limit">
+      <h3>Россия облагает мировой доход</h3>
+      <p class="small">Любая зарубежная компания резидента России становится контролируемой (КИК): уведомления каждый год, налог с дивидендов 13-15%, а при отсутствии льготы и с нераспределённой прибыли, 13-22%.</p>
+    </div>
+    <div class="card limit">
+      <h3>США закрыты для тех, кто в России</h3>
+      <p class="small">С 07.06.2022 американским фирмам запрещено регистрировать компании и быть агентом для лиц, находящихся в России. Финтех-банки США резидентам РФ счета не открывают.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Маршрут по шагам</h2>
+    <p class="muted">Порядок важен: каждый шаг даёт документ, без которого не пройти следующий.</p>
+  </div>
+  <ol class="road">
+    <li><span class="num">1</span><div class="card">
+      <h3>Компания в свободной зоне ОАЭ</h3>
+      <p class="small">Подбираем зону под торговлю на маркетплейсах и число виз. Не ИП и не самозанятость в России: такого продавца Amazon не примет.</p>
+      <p class="out"><b>На выходе:</b> лицензия и документы компании.</p>
+    </div></li>
+    <li><span class="num">2</span><div class="card">
+      <h3>Виза резидента и Emirates ID</h3>
+      <p class="small">Владелец получает визу резидента через свою компанию. Это документ с адресом в ОАЭ для Amazon и банка.</p>
+      <p class="out"><b>На выходе:</b> виза резидента, Emirates ID.</p>
+    </div></li>
+    <li><span class="num">3</span><div class="card">
+      <h3>Банк и приём выплат</h3>
+      <p class="small">Счёт компании банк открывает после визы и Emirates ID. Отдельно продумываем, как деньги на закупку попадают из России: источник средств спросит любой банк.</p>
+      <p class="out"><b>На выходе:</b> счёт, международная карта для списаний Amazon, выписка с адресом.</p>
+    </div></li>
+    <li><span class="num">4</span><div class="card">
+      <h3>Аккаунт продавца Amazon</h3>
+      <p class="small">Анкета, загрузка паспорта и подтверждения адреса, фото или видеозвонок. Имя и адрес должны совпадать во всех документах буква в букву. Входить в кабинет с российского адреса нельзя: это главный повод для блокировки. Решается постоянным выделенным адресом в стране компании или сотрудником на месте.</p>
+      <p class="out"><b>На выходе:</b> активный Seller Central, налоговая анкета W-8BEN-E.</p>
+    </div></li>
+    <li><span class="num">5</span><div class="card">
+      <h3>Импорт и склад в США</h3>
+      <p class="small">Беспошлинный порог 800 $ отменён, каждая партия идёт через таможню: нужен импортёр, таможенный бонд и брокер. Ставка пошлины зависит от кода товара и страны происхождения. Налог с продаж в штатах собирает сам Amazon.</p>
+      <p class="out"><b>На выходе:</b> первая поставка на склад FBA, просчитанная себестоимость с пошлиной.</p>
+    </div></li>
+    <li><span class="num">6</span><div class="card">
+      <h3>Учёт и отчётность</h3>
+      <p class="small">В ОАЭ: учёт и декларация по корпоративному налогу каждый год, даже при ставке 0%. В России: уведомление об участии в течение 3 месяцев после регистрации компании, затем каждый год уведомление о КИК.</p>
+      <p class="out"><b>На выходе:</b> календарь сроков ниже на странице.</p>
+    </div></li>
+  </ol>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Четыре варианта структуры</h2>
+  </div>
+  <div class="grid2">
+    <div class="card opt">
+      <div class="opt-head"><h3>Компания в ОАЭ, живёт в России</h3><span class="pill good">Основной</span></div>
+      <dl>
+        <dt>Amazon</dt><dd>Принимает, но адрес владельца нужен не российский.</dd>
+        <dt>Банк</dt><dd>Реально, обычно с резидентской визой и Emirates ID. Деньги российского происхождения проверяют жёстко.</dd>
+        <dt>Налог компании</dt><dd>0% при выручке до 3 млн дирхамов (льгота до конца 2029). Выше: 9% с прибыли сверх 375 тыс. дирхамов. Ставка 0% свободной зоны на продажи физлицам не действует.</dd>
+        <dt>Дивиденды</dt><dd>В ОАЭ 0%, в России 13-15%.</dd>
+        <dt>КИК</dt><dd>Освобождение как активной компании, подтверждать каждый год.</dd>
+        <dt>Слабое место</dt><dd>Личный налог в России остаётся: 13-15% с дивидендов. Банк и Amazon ждут визу резидента и адрес в ОАЭ.</dd>
+      </dl>
+    </div>
+    <div class="card opt">
+      <div class="opt-head"><h3>Компания в ОАЭ и переезд</h3><span class="pill good">Максимум</span></div>
+      <dl>
+        <dt>Amazon</dt><dd>Принимает: компания, виза, адрес и банк в ОАЭ.</dd>
+        <dt>Банк</dt><dd>Стандартная процедура для резидента ОАЭ.</dd>
+        <dt>Налог компании</dt><dd>Те же 0% или 9%.</dd>
+        <dt>Дивиденды</dt><dd>0%. Подоходного налога в ОАЭ нет.</dd>
+        <dt>КИК</dt><dd>Нет, после выхода из налогового резидентства РФ.</dd>
+        <dt>Слабое место</dt><dd>Нужен настоящий переезд: меньше 183 дней в России и жизнь в ОАЭ.</dd>
+      </dl>
+    </div>
+    <div class="card opt">
+      <div class="opt-head"><h3>LLC в США, владелец живёт в ОАЭ</h3><span class="pill info">Крупным</span></div>
+      <dl>
+        <dt>Amazon</dt><dd>Принимает. Своя компания-импортёр в США упрощает таможню.</dd>
+        <dt>Банк</dt><dd>Реально при визе резидента и адресе в ОАЭ.</dd>
+        <dt>Налог компании</dt><dd>0% в США, только если нет «бизнеса в США». Склад FBA делает это спорным: при худшем прочтении 10-37% с прибыли.</dd>
+        <dt>Дивиденды</dt><dd>В ОАЭ 0%.</dd>
+        <dt>Отчётность</dt><dd>Форма 5472 каждый год, штраф 25 000 $.</dd>
+        <dt>Слабое место</dt><dd>«Ноль налогов» держится на письменном заключении американского консультанта. Имеет смысл после переезда и на крупном обороте.</dd>
+      </dl>
+    </div>
+    <div class="card opt">
+      <div class="opt-head"><h3>LLC в США, владелец живёт в России</h3><span class="pill bad">Закрыто, пока в России</span></div>
+      <dl>
+        <dt>Amazon</dt><dd>Принимает, удобно для импорта. Адрес владельца всё равно проверят.</dd>
+        <dt>Банк</dt><dd>Резидентам РФ счета не открывают.</dd>
+        <dt>Налог компании</dt><dd>0% в США, только если нет «бизнеса в США». Склад FBA делает это спорным: при худшем прочтении 10-37% с прибыли.</dd>
+        <dt>Дивиденды</dt><dd>В России 13-15%. Зачёта американского налога нет: договор приостановлен.</dd>
+        <dt>Отчётность</dt><dd>Форма 5472 каждый год, штраф 25 000 $.</dd>
+        <dt>Слабое место</dt><dd>Запрет на услуги регистрации для лиц в России. Вернуться к варианту можно после переезда, как к дочерней компании под импорт.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Ставки налогов по странам</h2>
+    <p class="muted">Что действует в 2026 году. Эти же ставки стоят в расчёте ниже.</p>
+  </div>
+  <div class="card">
+    <div class="tbl-wrap">
+      <table class="rates">
+        <thead><tr><th>Страна</th><th>Налог компании</th><th>Дивиденды</th><th>Личный налог владельца</th></tr></thead>
+        <tbody>
+          <tr><td><b>ОАЭ</b></td><td><b>0%</b> при выручке до 3 млн дирхамов в год (льгота до конца 2029).<span class="sub">Без льготы: 0% с первых 375 тыс. дирхамов прибыли, 9% с остального.</span></td><td><b>0%</b></td><td><b>0%</b>, подоходного налога нет</td></tr>
+          <tr><td><b>США</b></td><td><b>0%</b>, пока нет «бизнеса в США».<span class="sub">Если он есть: владелец LLC платит по шкале 10-37%, иностранная компания 21% и ещё 30% с остатка, до 44,7%.</span></td><td>У LLC с одним владельцем отдельного налога нет</td><td>Только с дохода от бизнеса в США, шкала <b>10-37%</b></td></tr>
+          <tr><td><b>Россия</b><span class="sub">где живёт владелец</span></td><td>Иностранная компания налог в России не платит.<span class="sub">Прибыль компании без освобождения от правил КИК: 13-22% у владельца.</span></td><td><b>13%</b> до 2,4 млн руб. в год, <b>15%</b> выше.</td><td>Тот же налог с дивидендов: 13-15%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Сколько налогов: посчитайте на своих цифрах</h2>
+    <p class="muted">Введите выручку и рентабельность. Расчёт показывает налог компании и налог владельца за год, под каждой суммой стоит применённая ставка.</p>
+  </div>
+  <div class="calc">
+    <div class="inputs">
+      <div class="field"><label for="rev">Выручка на Amazon, $ в год</label><input id="rev" type="number" min="0" step="10000" value="300000" inputmode="numeric"></div>
+      <div class="field"><label for="mar">Чистая прибыль, % от выручки</label><input id="mar" type="number" min="1" max="60" step="1" value="15" inputmode="numeric"></div>
+      <div class="field"><label for="pay">Выводит дивидендами, %</label><input id="pay" type="number" min="0" max="100" step="10" value="100" inputmode="numeric"></div>
+      <div class="field"><label for="rub">Курс, руб. за 1 $ (поставьте текущий)</label><input id="rub" type="number" min="1" step="1" value="80" inputmode="numeric"></div>
+    </div>
+    <p class="small">Прибыль до налогов: <b id="profit"></b></p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Вариант</th><th>Налог компании</th><th>Налог владельца</th><th>Всего налогов</th><th>Доля прибыли</th><th>Остаётся</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="legend"><span class="lc">налог компании</span><span class="lp">налог владельца</span></div>
+    <p class="note" id="verdict"></p>
+    <p class="note" id="eci"></p>
+    <p class="small muted">Что не входит в расчёт: комиссии Amazon и пошлины (они уже в себестоимости), налоги штатов, стоимость содержания компаний, зарплаты. Пороги ОАЭ пересчитаны по курсу 3,6725. Ставки США приблизительные, на 2026 год.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Риски, которые надо закрыть заранее</h2>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <span class="pill bad">Высокий</span>
+      <h3>Блокировка аккаунта Amazon</h3>
+      <p class="small">Причины: российский адрес владельца, входы в кабинет с российского адреса, расхождение имени или адреса в документах. При блокировке деньги на балансе замораживаются. Закрывается адресом и документами в ОАЭ и постоянным адресом входа в стране компании.</p>
+    </div>
+    <div class="card">
+      <span class="pill bad">Высокий</span>
+      <h3>Налог США на прибыль со склада FBA</h3>
+      <p class="small">Товар на складе в США и переход права собственности в США дают доход из американского источника. Единой позиции нет. Нужно письменное заключение американского консультанта и, как минимум, защитная декларация.</p>
+    </div>
+    <div class="card">
+      <span class="pill warn">Средний</span>
+      <h3>Компания признана российской</h3>
+      <p class="small">Если директор сидит в России и все решения принимаются оттуда, иностранную компанию могут признать налоговым резидентом РФ. Нужны местный директор или оформленное управление по месту регистрации.</p>
+    </div>
+    <div class="card">
+      <span class="pill warn">Средний</span>
+      <h3>Штрафы за уведомления в России</h3>
+      <p class="small">50 тыс. руб. за неподанное уведомление об участии, 500 тыс. руб. за уведомление о КИК, 500 тыс. руб. за неподанные документы на освобождение. Налога может не быть, а штраф будет.</p>
+    </div>
+    <div class="card">
+      <span class="pill warn">Средний</span>
+      <h3>Валютный статус</h3>
+      <p class="small">Гражданин России, который живёт в стране, остаётся валютным резидентом: уведомление о каждом зарубежном счёте и ежегодный отчёт о движении средств.</p>
+    </div>
+    <div class="card">
+      <span class="pill info">Контроль</span>
+      <h3>Пошлины США меняются</h3>
+      <p class="small">В 2025-2026 годах ставки пересматривали несколько раз. Себестоимость считать под конкретный товар и страну происхождения перед каждой крупной партией.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Календарь отчётности</h2>
+  </div>
+  <div class="cal">
+    <div class="k">Россия</div><div>Уведомление об участии: 3 месяца с даты регистрации компании. Уведомление о КИК и документы на освобождение: до 30 апреля каждый год. Декларация 3-НДФЛ по дивидендам: до 30 апреля, уплата до 15 июля.</div>
+    <div class="k">ОАЭ</div><div>Декларация по корпоративному налогу: в течение 9 месяцев после конца года. Льготу для малого бизнеса надо заявлять в каждой декларации заново. Учёт обязателен и при нулевом налоге.</div>
+    <div class="k">США</div><div>Для LLC с иностранным владельцем: форма 5472 с формой 1120 до 15 апреля. Продавцу-иностранцу Amazon выдаёт отчёт о продажах, расхождений с учётом быть не должно.</div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Что берёт на себя Mg</h2>
+    <p class="muted">Запуск и ежегодное сопровождение. Нам важно, чтобы компания годами работала без штрафов.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <span class="pill info">Запуск</span>
+      <h3>Компания в ОАЭ под Amazon</h3>
+      <ul class="small">
+        <li>Подбор свободной зоны и регистрация компании.</li>
+        <li>Виза резидента и Emirates ID владельцу.</li>
+        <li>Сопровождение открытия счёта в банке.</li>
+        <li>Регистрация по корпоративному налогу.</li>
+        <li>Документы компании и адреса для проверки Amazon.</li>
+      </ul>
+      <p class="price">Стоимость считаем под зону и число виз, называем после созвона.</p>
+    </div>
+    <div class="card">
+      <span class="pill good">Каждый год</span>
+      <h3>Учёт и отчётность</h3>
+      <ul class="small">
+        <li>Бухгалтерский учёт: он обязателен и при налоге 0%.</li>
+        <li>Декларация по корпоративному налогу, льготу 0% заявляем в ней каждый год.</li>
+        <li>Продление лицензии и визы.</li>
+        <li>Контроль сроков: без штрафов за пропуск.</li>
+      </ul>
+      <p class="price">Учёт: <b>от 300 $ в месяц</b>, зависит от числа операций.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Следующий шаг: созвон на 20 минут</h2>
+    <p class="muted">На созвоне понадобятся ответы на шесть вопросов, после него присылаем предложение с ценой и сроками.</p>
+  </div>
+  <ol class="q">
+    <li>Оборот сейчас и план по Amazon на первый год.</li>
+    <li>Гражданство и где живёте сейчас.</li>
+    <li>Готов ли переехать, и если да, то когда.</li>
+    <li>Что за товар и где его производят.</li>
+    <li>FBA или своя логистика.</li>
+    <li>Откуда деньги на первую закупку.</li>
+  </ol>
+  <div class="cta">
+    <p><b>Напишите нам в Telegram.</b> Ответим на вопросы и назначим созвон.</p>
+    <a class="btn" href="https://t.me/AI_Mg_Global_bot?start=amazon">Написать в Telegram</a>
+  </div>
+</section>
+
+<footer>
+  <div class="src">
+    <b>На что опирается расчёт</b>
+    <ul>
+      <li>Россия: статья 25.13-1 НК РФ (освобождение активной компании), статья 25.15 (порог 10 млн руб.). <a href="https://www.consultant.ru/document/cons_doc_LAW_19671/010fff91c612983a85012a44b728e1fa7c114178/">Текст статьи</a></li>
+      <li>ОАЭ: закон о корпоративном налоге № 47 и решение Минфина № 131 от 29.07.2026 о продлении льготы до 31.12.2029. <a href="https://mof.gov.ae/en/news/ministry-of-finance-announces-extension-of-small-business-relief-for-corporate-tax-purposes-until-31-december-2029/">Сообщение Минфина ОАЭ</a></li>
+      <li>Amazon: список принимаемых стран и порядок проверки. <a href="https://sell.amazon.com/sell/registration-guide">Руководство по регистрации</a></li>
+      <li>США: позиция налоговой службы по доходу, связанному с бизнесом в США. <a href="https://www.irs.gov/individuals/international-taxpayers/effectively-connected-income-eci">IRS</a></li>
+    </ul>
+  </div>
+  <p>Это предварительная карта, а не налоговое заключение. Перед регистрацией компании проверяем три вещи под каждого клиента: налог США со склада FBA, действующий перечень ФНС по обмену информацией и требования банка к происхождению средств.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var AED=3.6725, UAE_FREE=375000/AED, UAE_SBR=3000000/AED, AM_CAP=300000;
+  var $=function(id){return document.getElementById(id)};
+  function num(id,def){var v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:def}
+  function fmt(x){return Math.round(x).toLocaleString('ru-RU')+' $'}
+  function ruDiv(usd,rate){ // дивиденды: 13% до 2,4 млн руб., 15% выше
+    var r=usd*rate,lim=2400000;
+    return (Math.min(r,lim)*0.13+Math.max(r-lim,0)*0.15)/rate;
+  }
+  function usFed(p){ // шкала США 2026, одиночный плательщик, приблизительно
+    var b=[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]],t=0,prev=0;
+    for(var i=0;i<b.length;i++){if(p>prev){t+=(Math.min(p,b[i][0])-prev)*b[i][1]}prev=b[i][0]}
+    return t;
+  }
+  function calc(){
+    var R=num('rev',300000),m=Math.min(num('mar',15),100)/100,pay=Math.min(num('pay',100),100)/100,rate=Math.max(num('rub',80),1);
+    var P=R*m,costs=R-P,rows=[];
+    $('profit').textContent=fmt(P);
+    // Армения
+    var amTurn=R<=AM_CAP, amC=amTurn?Math.max(0.10*R-0.095*costs,0.01*R):0.18*P;
+    var RU='13% до 2,4 млн руб., 15% выше';
+    // ОАЭ
+    var sbr=R<=UAE_SBR, aeC=sbr?0:Math.max(P-UAE_FREE,0)*0.09, aeS=sbr?'льгота малого бизнеса':'общий режим', aeR=sbr?'0%: выручка до 3 млн дирхамов':'0% до 375 тыс. дирхамов прибыли, 9% выше';
+    rows.push({n:'ОАЭ, живёт в России',s:aeS,cr:aeR,pr:'Россия: '+RU,c:aeC,p:ruDiv((P-aeC)*pay,rate),pill:'good',pt:'основной'});
+    rows.push({n:'ОАЭ и переезд',s:aeS,cr:aeR,pr:'0%, подоходного налога в ОАЭ нет',c:aeC,p:0,pill:'good',pt:'максимум'});
+    // США
+    var us0=usFed(P);
+    rows.push({n:'LLC в США, владелец в ОАЭ',s:'жёсткое прочтение: склад FBA признан бизнесом',cr:'шкала США 10-37%, при мягком прочтении 0%',pr:'0%, подоходного налога в ОАЭ нет',c:us0,p:0,pill:'info',pt:'крупным'});
+    rows.push({n:'LLC в США, владелец в России, налога в США нет',s:'мягкое прочтение правил',cr:'0% в США',pr:'Россия: '+RU,c:0,p:ruDiv(P*pay,rate),pill:'bad',pt:'закрыто'});
+    var us=usFed(P);
+    rows.push({n:'LLC в США, владелец в России, склад FBA признан бизнесом',s:'жёсткое прочтение, без зачёта в России',cr:'шкала США 10-37%',pr:'Россия: '+RU,c:us,p:ruDiv((P-us)*pay,rate),pill:'bad',pt:'закрыто'});
+    var h='';
+    rows.forEach(function(r){
+      var t=r.c+r.p,share=P>0?t/P:0;
+      h+='<tr><td><b>'+r.n+'</b> <span class="pill '+r.pill+'">'+r.pt+'</span><span class="sub">'+r.s+'</span></td>'+
+         '<td>'+fmt(r.c)+'<span class="sub">'+r.cr+'</span></td><td>'+fmt(r.p)+'<span class="sub">'+r.pr+'</span></td><td class="total">'+fmt(t)+'</td>'+
+         '<td>'+(share*100).toFixed(1).replace('.',',')+'%<div class="bar"><i class="c" style="width:'+(P>0?Math.min(r.c/P,1)*100:0)+'%"></i><i class="p" style="width:'+(P>0?Math.min(r.p/P,1)*100:0)+'%"></i></div></td>'+
+         '<td>'+fmt(P-t)+'</td></tr>';
+    });
+    $('rows').innerHTML=h;
+    var own=ruDiv((P-aeC)*pay,rate), v=$('verdict');
+    v.className='note good';v.innerHTML='<b>Компания в ОАЭ при этих цифрах.</b> Налог компании: '+fmt(aeC)+'. Пока владелец живёт в России, он платит '+fmt(own)+' с дивидендов. После переезда в ОАЭ этот налог уходит, остаётся '+fmt(aeC)+'. Содержание компании в расчёт не входит: его считаем на созвоне.';
+    $('eci').innerHTML='<b>Худший сценарий для компании в ОАЭ.</b> Если налоговая США признает продажи со склада FBA бизнесом в США, иностранная компания платит 21% и ещё 30% с остатка: до 44,7% прибыли, то есть около '+fmt(P*0.447)+' при этих цифрах. Вероятность зависит от того, как выстроены поставки, поэтому вопрос закрывается заключением американского консультанта до первой партии.';
+  }
+  ['rev','mar','pay','rub'].forEach(function(id){$(id).addEventListener('input',calc)});
+  calc();
+})();
+</script>
+</body>
+</html>
