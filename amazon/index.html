@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://audit.maizongroup.com/amazon/">
 <meta property="og:title" content="Mg · С Wildberries и Ozon на Amazon США">
-<meta property="og:description" content="Компания в ОАЭ, виза резидента, счёт и учёт под ключ. Шаги, расчёт налогов, что берёт на себя Mg.">
+<meta property="og:description" content="Проверка товара, компания в ОАЭ, виза резидента, счёт и учёт. Расчёт окупаемости и налогов на своих цифрах.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <style>
@@ -142,12 +142,30 @@ details[open] summary::after{content:"-"}
 details p{padding:0 0 14px;font-size:15px;color:var(--muted)}
 .final{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:var(--hero-ink);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px}
 .final .btn{background:#fff;color:#141414;align-self:flex-start}
+.final .btn.ghost{background:transparent;color:var(--hero-ink)}
 .final ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;color:var(--hero-muted);font-size:15px}
 .final p{color:var(--hero-ink);max-width:62ch}
 ol.q{margin:0;padding-left:20px}
 .src{font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .src ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:8px}
+.hint{display:none;font-size:13px;color:var(--muted)}
+.field input.err{border-color:var(--bad);background:var(--bad-soft)}
+.errmsg{display:none;font-size:14px;color:var(--bad);font-weight:600}
+.errmsg.on{display:block}
+.inputs.u{grid-template-columns:repeat(4,1fr)}
+.path{gap:12px}
+.path .btn{align-self:flex-start;margin-top:auto}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.yes li::marker{color:var(--good)}
+.brk{display:grid;grid-template-columns:1fr auto;gap:6px 16px;font-size:14.5px;font-variant-numeric:tabular-nums;max-width:520px}
+.brk .t{font-weight:800;border-top:1px solid var(--line);padding-top:8px;font-size:16px}
+.brk .neg{color:var(--bad)}
+.who{display:grid;grid-template-columns:200px 170px 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);font-size:14.5px}
+.who div{padding:12px 14px;border-bottom:1px solid var(--line)}
+.who div:nth-last-child(-n+3){border-bottom:0}
+.who .k{font-weight:800}
+.hero .sub2{font-size:14.5px;color:var(--hero-muted);max-width:62ch}
 .sticky{display:none}
 @media (max-width:820px){
   .grid4{grid-template-columns:1fr 1fr}
@@ -156,7 +174,14 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:
 @media (max-width:760px){
   main{gap:48px;padding:40px 0 110px}
   .grid3,.grid2,.grid4{grid-template-columns:1fr}
-  .inputs{grid-template-columns:1fr 1fr}
+  .inputs,.inputs.u{grid-template-columns:1fr 1fr}
+  .hint{display:block}
+  .who{grid-template-columns:1fr}
+  .who div{border-bottom:0;padding:4px 14px}
+  .who .k{padding-top:14px}
+  .who div:nth-child(3n){border-bottom:1px solid var(--line);padding-bottom:14px}
+  .who div:last-child{border-bottom:0}
+  .path .btn{align-self:stretch}
   .cal{grid-template-columns:1fr}
   .cal .k{border-bottom:0;padding-bottom:4px}
   .opt dl{grid-template-columns:1fr;gap:2px}
@@ -178,11 +203,13 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:
       <a href="https://t.me/AI_Mg_Global_bot?start=amazon">Написать в Telegram</a>
     </div>
     <div class="kicker">ДЛЯ ПРОДАВЦОВ WILDBERRIES, OZON И ДРУГИХ МАРКЕТПЛЕЙСОВ</div>
-    <h1>С Wildberries и Ozon на Amazon США: компания, счёт и налоги под ключ</h1>
-    <p class="lead">Amazon не регистрирует продавцов из России. Mg открывает компанию в ОАЭ, оформляет визу резидента и счёт в банке, а потом ведёт учёт и сдаёт декларации. Вы занимаетесь товаром и продажами.</p>
+    <h1>С Wildberries и Ozon на Amazon США: от проверки товара до своей компании</h1>
+    <p class="lead">Amazon не регистрирует продавцов из России. Mg под ключ делает юридическую часть: компанию в ОАЭ, визу резидента, счёт в банке, учёт и декларации. Вы занимаетесь товаром и продажами.</p>
+    <p class="sub2">Не уверены, пойдёт ли ваш товар в США? Начните с расчёта на одну единицу ниже: компанию открываем только тем, у кого сходится экономика.</p>
     <div class="flow"><span>Wildberries, Ozon</span><i>→</i><span class="on">Компания в ОАЭ</span><i>→</i><span>Amazon.com</span></div>
     <div class="cta-row">
       <a class="btn" href="https://t.me/AI_Mg_Global_bot?start=amazon">Обсудить свой случай</a>
+      <a class="btn ghost" href="#unit">Проверить товар</a>
       <a class="btn ghost" href="#calc">Посчитать налоги</a>
     </div>
     <div class="stats">
@@ -196,6 +223,104 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:
 
 <div class="wrap">
 <main>
+
+<section id="why">
+  <div class="sec-head">
+    <div class="kicker">ЗАЧЕМ ЭТО ВАМ</div>
+    <h2>Что даёт Amazon тому, кто вырос на Wildberries и Ozon</h2>
+    <p class="muted">Вы уже умеете главное: находить товар, считать цену и продавать на маркетплейсе. Amazon добавляет к этому три вещи.</p>
+  </div>
+  <div class="grid3">
+    <div class="card"><span class="n">01</span><h3>Выручка в долларах</h3><p class="small">Вторая валюта в бизнесе: доход перестаёт зависеть от одного курса и одного рынка.</p></div>
+    <div class="card"><span class="n">02</span><h3>Вторая площадка</h3><p class="small">Правила, комиссии и штрафы одной площадки больше не решают судьбу всего бизнеса.</p></div>
+    <div class="card"><span class="n">03</span><h3>Компания и счёт за рубежом</h3><p class="small">Структура в ОАЭ остаётся с вами: под другие маркетплейсы, закупки у поставщиков и переезд, если решите.</p></div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="sec-head">
+    <div class="kicker">С ЧЕГО НАЧАТЬ</div>
+    <h2>Два входа: выберите свой</h2>
+    <p class="muted">Почти все начинают с одного вопроса: пойдёт ли мой товар в США. Структуру собирают после ответа на него.</p>
+  </div>
+  <div class="grid2">
+    <div class="card path pick">
+      <span class="pill warn">Ещё не решили</span>
+      <h3>Сначала проверить товар</h3>
+      <ul class="small">
+        <li>Прикиньте экономику одной единицы в расчёте ниже: это пять минут.</li>
+        <li>Если цифры сходятся, товар разбирает практик по Amazon: спрос, конкуренты, цена, пошлина, требования к сертификации.</li>
+        <li>Компанию до этого не открываем: платить за структуру под товар, который не пройдёт, незачем.</li>
+      </ul>
+      <a class="btn line" href="#unit">Посчитать товар</a>
+    </div>
+    <div class="card path pick">
+      <span class="pill good">Уже решили</span>
+      <h3>Собрать структуру</h3>
+      <ul class="small">
+        <li>Товар выбран, вы понимаете, что повезёте и кому.</li>
+        <li>Нужны компания, адрес и счёт, которые примет Amazon, и понятные налоги.</li>
+        <li>На созвоне за 20 минут разбираем ваш случай и после него присылаем предложение с ценой и сроками.</li>
+      </ul>
+      <a class="btn" href="https://t.me/AI_Mg_Global_bot?start=amazon">Обсудить структуру</a>
+    </div>
+  </div>
+</section>
+
+<section id="fit">
+  <div class="sec-head">
+    <div class="kicker">ДЛЯ КОГО</div>
+    <h2>Кому подходит, а кому рано</h2>
+  </div>
+  <div class="grid2">
+    <div class="card pick">
+      <span class="pill good">Подходит</span>
+      <ul class="small yes">
+        <li>Продажи на Wildberries или Ozon стабильны и растут, вы ищете следующий рынок.</li>
+        <li>Ведёте несколько кабинетов или товарных линеек и умеете считать экономику на единицу.</li>
+        <li>Есть свой товар или своя торговая марка: без зарегистрированной марки не попасть в реестр брендов Amazon.</li>
+        <li>Есть деньги на первую партию, рекламу и запуск, и их происхождение можно показать банку.</li>
+      </ul>
+    </div>
+    <div class="card limit">
+      <span class="pill bad">Пока рано</span>
+      <ul class="small">
+        <li>Товара ещё нет, а первая партия пойдёт на последние деньги.</li>
+        <li>Нет документов на товар: происхождение, состав, сертификаты там, где они обязательны.</li>
+        <li>Расчёт на то, чтобы продавать с российского ИП или ООО: так Amazon аккаунт не откроет.</li>
+        <li>Нужен результат за пару недель: компания, виза и счёт идут по очереди, и быстрее их не пройти.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="unit">
+  <div class="sec-head">
+    <div class="kicker">ПРОВЕРКА ТОВАРА</div>
+    <h2>Окупится ли товар: черновой расчёт на одну единицу</h2>
+    <p class="muted">В полях стоит пример. Замените его своими цифрами: цену возьмите у похожих товаров на Amazon, пошлину и сбор FBA уточняют под конкретный товар.</p>
+  </div>
+  <div class="calc">
+    <div class="inputs u">
+      <div class="field"><label for="u_price">Цена на Amazon, $</label><input id="u_price" type="number" min="0" step="1" value="30" inputmode="decimal"></div>
+      <div class="field"><label for="u_cost">Закупка, $ за штуку</label><input id="u_cost" type="number" min="0" step="0.5" value="6" inputmode="decimal"></div>
+      <div class="field"><label for="u_ship">Доставка до склада в США, $ за штуку</label><input id="u_ship" type="number" min="0" step="0.5" value="2" inputmode="decimal"></div>
+      <div class="field"><label for="u_duty">Пошлина США, % от закупки</label><input id="u_duty" type="number" min="0" step="1" value="10" inputmode="decimal"></div>
+      <div class="field"><label for="u_ref">Комиссия Amazon, % от цены</label><input id="u_ref" type="number" min="0" max="100" step="1" value="15" inputmode="decimal"></div>
+      <div class="field"><label for="u_fba">Сбор FBA, $ за штуку</label><input id="u_fba" type="number" min="0" step="0.5" value="5" inputmode="decimal"></div>
+      <div class="field"><label for="u_ads">Реклама, % от цены</label><input id="u_ads" type="number" min="0" max="100" step="1" value="15" inputmode="decimal"></div>
+      <div class="field"><label for="u_ret">Потери на возвратах, % от цены</label><input id="u_ret" type="number" min="0" max="100" step="1" value="5" inputmode="decimal"></div>
+    </div>
+    <p class="errmsg" id="u_err">В каждом поле должно стоять число не меньше нуля.</p>
+    <div class="brk" id="u_brk"></div>
+    <p class="note" id="u_verdict"></p>
+    <div class="cta-row">
+      <a class="btn line" href="#calc" id="u_push">Подставить эту маржу в расчёт налогов</a>
+      <a class="btn" href="https://t.me/AI_Mg_Global_bot?start=amazon_tovar">Отправить товар на разбор</a>
+    </div>
+    <p class="small muted">Это черновик. В нём нет постоянных расходов: содержания компании, хранения остатков, зарплат. Комиссия Amazon зависит от категории, сбор FBA от размера и веса, пошлина от кода товара и страны происхождения. Подробный разбор товара делает практик по Amazon, это отдельная платная услуга.</p>
+  </div>
+</section>
 
 <section>
   <div class="sec-head">
@@ -213,7 +338,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:
       <p class="small">С 07.06.2022 американским фирмам запрещено регистрировать компании и быть агентом для лиц, находящихся в России. Финтех-банки США резидентам России счета не открывают.</p>
     </div>
     <div class="card limit">
-      <h3>Россия облагает мировой доход</h3>
+      <h3>Россия облагает зарубежный доход</h3>
       <p class="small">Зарубежная компания резидента России становится контролируемой: уведомления каждый год и налог с дивидендов 13-15%. Ошибка в уведомлениях стоит до 500 тыс. руб. штрафа.</p>
     </div>
   </div>
@@ -254,7 +379,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:
         <li>Своя лицензия в Дубае (Meydan FZ) и статус официального партнёра IFZA.</li>
         <li>Компания, виза резидента, счёт и регистрация по налогу идут одним пакетом.</li>
         <li>Дальше ведём учёт и сдаём декларацию: льготу 0% нужно заявлять каждый год.</li>
-        <li>Зарабатываем на долгом сопровождении, а не на регистрации.</li>
+        <li>После регистрации не исчезаем: ведём учёт, сдаём декларации и следим за продлениями лицензии и визы.</li>
       </ul>
     </div>
   </div>
@@ -314,7 +439,9 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:
       <div class="field"><label for="pay">Выводите дивидендами, %</label><input id="pay" type="number" min="0" max="100" step="10" value="100" inputmode="numeric"></div>
       <div class="field"><label for="rub">Курс, руб. за 1 $ (поставьте текущий)</label><input id="rub" type="number" min="1" step="1" value="80" inputmode="numeric"></div>
     </div>
+    <p class="errmsg" id="t_err">В каждом поле должно стоять число не меньше нуля. Расчёт ниже показан по последним верным цифрам.</p>
     <p class="small">Прибыль до налогов: <b id="profit"></b></p>
+    <p class="hint">Таблицу можно листать вбок →</p>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Вариант</th><th>Налог компании</th><th>Налог владельца</th><th>Всего налогов</th><th>Доля прибыли</th><th>Остаётся</th></tr></thead>
@@ -328,6 +455,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:
   </div>
   <div class="card">
     <h3>Ставки, которые стоят в расчёте</h3>
+    <p class="hint">Таблицу можно листать вбок →</p>
     <div class="tbl-wrap">
       <table class="rates">
         <thead><tr><th>Страна</th><th>Налог компании</th><th>Дивиденды</th><th>Личный налог владельца</th></tr></thead>
@@ -458,6 +586,18 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:
       <p class="price">Учёт: <b>от 300 $ в месяц</b>, зависит от числа операций.</p>
     </div>
   </div>
+  <div class="sec-head">
+    <h3>Кто за что отвечает</h3>
+    <p class="muted small">Под ключ у Mg юридическая часть. Товар, аккаунт и логистика остаются за вами: так устроена ответственность перед Amazon.</p>
+  </div>
+  <div class="who">
+    <div class="k">Компания, виза, счёт</div><div><span class="pill good">Mg</span></div><div>Регистрация, виза резидента, сопровождение открытия счёта, регистрация по налогу.</div>
+    <div class="k">Учёт и декларации</div><div><span class="pill good">Mg</span></div><div>Каждый год: учёт, декларация, продления, контроль сроков.</div>
+    <div class="k">Анализ товара и ниши</div><div><span class="pill info">Практик по Amazon</span></div><div>Спрос, конкуренты, цена, карточка. Если своего нет, познакомим. Услуга платная, условия называет исполнитель.</div>
+    <div class="k">Аккаунт продавца</div><div><span class="pill info">Вы</span></div><div>Регистрируете сами: Amazon проверяет лично владельца. Документы компании и адреса готовит Mg.</div>
+    <div class="k">Доставка и таможня</div><div><span class="pill info">Вы и брокер</span></div><div>Форвардер, таможенный брокер и бонд в США. Пошлина считается под код товара.</div>
+    <div class="k">Сертификация товара</div><div><span class="pill info">Вы</span></div><div>Зависит от категории: требования проверяются при анализе товара, до первой партии.</div>
+  </div>
 </section>
 
 <section>
@@ -466,6 +606,9 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:
     <h2>Что спрашивают чаще всего</h2>
   </div>
   <div class="faq">
+    <details><summary>Как понять, окупится ли выход?</summary><p>Сначала экономика одной единицы: цена на Amazon минус закупка, доставка, пошлина, комиссия, сбор FBA, реклама и возвраты. Черновик считается в расчёте выше. Если единица в плюсе, к ней добавляются постоянные расходы: запуск и содержание компании, хранение, зарплаты. Точные цифры по товару даёт разбор у практика по Amazon.</p></details>
+    <details><summary>Какой нужен бюджет?</summary><p>Он складывается из трёх частей: первая партия с доставкой и пошлиной, реклама на старте и запуск компании с визой и счётом. Первые две зависят от товара. Стоимость запуска компании считаем под свободную зону и число виз и называем после созвона.</p></details>
+    <details><summary>С чего начать, если товар ещё не выбран?</summary><p>С товара, а не с компании. Посчитайте единицу в расчёте выше и отправьте товар на разбор. Компанию имеет смысл открывать, когда понятно, что и по какой цене вы повезёте.</p></details>
     <details><summary>Обязательно ли переезжать в ОАЭ?</summary><p>Нет. Компания и виза резидента оформляются без переезда. Чтобы виза оставалась действующей, в ОАЭ нужно въезжать не реже раза в 180 дней. Пока вы живёте в России, с дивидендов платите 13-15% в России. После переезда этот налог уходит.</p></details>
     <details><summary>Правда ли, что налог 0%?</summary><p>Налог компании 0% при выручке до 3 млн дирхамов в год, льгота действует до конца 2029. Выше порога 9% с прибыли сверх 375 тыс. дирхамов. Личный налог зависит от того, где вы живёте: в ОАЭ 0%, в России 13-15% с дивидендов.</p></details>
     <details><summary>Что будет с российской налоговой?</summary><p>О компании нужно уведомить в течение 3 месяцев после регистрации, дальше каждый год подаётся уведомление о КИК. Торговая компания с активным доходом освобождается от налога на нераспределённую прибыль, но освобождение надо подтверждать документами каждый год.</p></details>
@@ -487,7 +630,10 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:
       <li>FBA или своя логистика.</li>
       <li>Откуда деньги на первую закупку.</li>
     </ol>
-    <a class="btn" href="https://t.me/AI_Mg_Global_bot?start=amazon">Написать в Telegram</a>
+    <div class="cta-row">
+      <a class="btn" href="https://t.me/AI_Mg_Global_bot?start=amazon">Обсудить структуру</a>
+      <a class="btn ghost" href="https://t.me/AI_Mg_Global_bot?start=amazon_tovar">Сначала разобрать товар</a>
+    </div>
   </div>
 </section>
 
@@ -501,7 +647,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:
       <li>США: позиция налоговой службы по доходу, связанному с бизнесом в США. <a href="https://www.irs.gov/individuals/international-taxpayers/effectively-connected-income-eci">IRS</a></li>
     </ul>
   </div>
-  <p>Сверено 08.12.2026. Это общая информация, а не налоговое заключение. Перед регистрацией компании проверяем три вещи под каждого клиента: налог США со склада FBA, действующий перечень ФНС по обмену информацией и требования банка к происхождению средств.</p>
+  <p>Сверено 09.12.2026. Это общая информация, а не налоговое заключение. Перед регистрацией компании проверяем три вещи под каждого клиента: налог США со склада FBA, действующий перечень ФНС по обмену информацией и требования банка к происхождению средств.</p>
   <p>Mg, MAIZON GROUP L.L.C-FZ, Meydan Free Zone, Дубай.</p>
 </footer>
 
@@ -514,7 +660,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:
 (function(){
   var AED=3.6725, UAE_FREE=375000/AED, UAE_SBR=3000000/AED;
   var $=function(id){return document.getElementById(id)};
-  function num(id,def){var v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:def}
+  function rd(id){var e=$(id),v=parseFloat(String(e.value).replace(',','.'));var ok=e.value!==''&&isFinite(v)&&v>=0;e.classList.toggle('err',!ok);return ok?v:null}
   function fmt(x){return Math.round(x).toLocaleString('ru-RU')+' $'}
   function ruDiv(usd,rate){ // дивиденды: 13% до 2,4 млн руб., 15% выше
     var r=usd*rate,lim=2400000;
@@ -526,7 +672,11 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:
     return t;
   }
   function calc(){
-    var R=num('rev',300000),m=Math.min(num('mar',15),100)/100,pay=Math.min(num('pay',100),100)/100,rate=Math.max(num('rub',80),1);
+    var vR=rd('rev'),vm=rd('mar'),vp=rd('pay'),vr=rd('rub');
+    var bad=vR===null||vm===null||vp===null||vr===null;
+    $('t_err').classList.toggle('on',bad);
+    if(bad)return;
+    var R=vR,m=Math.min(vm,100)/100,pay=Math.min(vp,100)/100,rate=Math.max(vr,1);
     var P=R*m,rows=[],RU='13% до 2,4 млн руб., 15% выше';
     $('profit').textContent=fmt(P);
     var sbr=R<=UAE_SBR, aeC=sbr?0:Math.max(P-UAE_FREE,0)*0.09, aeS=sbr?'льгота малого бизнеса':'общий режим', aeR=sbr?'0%: выручка до 3 млн дирхамов':'0% до 375 тыс. дирхамов прибыли, 9% выше';
@@ -548,6 +698,34 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:
   }
   ['rev','mar','pay','rub'].forEach(function(id){$(id).addEventListener('input',calc)});
   calc();
+
+  // --- черновой расчёт на одну единицу товара ---
+  var UID=['u_price','u_cost','u_ship','u_duty','u_ref','u_fba','u_ads','u_ret'],lastMargin=null;
+  function f2(x){return (Math.round(x*100)/100).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' $'}
+  function unit(){
+    var v={},bad=false;
+    UID.forEach(function(id){v[id]=rd(id);if(v[id]===null)bad=true});
+    $('u_err').classList.toggle('on',bad);
+    if(bad)return;
+    var pr=v.u_price,duty=v.u_cost*v.u_duty/100,ref=pr*v.u_ref/100,ads=pr*v.u_ads/100,ret=pr*v.u_ret/100;
+    var profit=pr-v.u_cost-v.u_ship-duty-ref-v.u_fba-ads-ret,mg=pr>0?profit/pr*100:0;
+    lastMargin=mg;
+    var rows=[['Цена на Amazon',pr],['Закупка',-v.u_cost],['Доставка до склада',-v.u_ship],['Пошлина',-duty],['Комиссия Amazon',-ref],['Сбор FBA',-v.u_fba],['Реклама',-ads],['Возвраты',-ret]],h='';
+    rows.forEach(function(r){h+='<div>'+r[0]+'</div><div>'+(r[1]<0?'- '+f2(-r[1]):f2(r[1]))+'</div>'});
+    h+='<div class="t">Остаётся с единицы</div><div class="t'+(profit<0?' neg':'')+'">'+(profit<0?'- '+f2(-profit):f2(profit))+' ('+mg.toFixed(1).replace('.',',')+'% от цены)</div>';
+    $('u_brk').innerHTML=h;
+    var n=$('u_verdict');
+    if(profit<=0){n.className='note';n.innerHTML='<b>При этих цифрах единица в минус.</b> Компанию открывать рано: сначала нужна другая цена, другая себестоимость или другой товар. Это стоит разобрать с практиком по Amazon.'}
+    else{n.className='note good';n.innerHTML='<b>Единица в плюсе: '+f2(profit)+'.</b> Это до налогов и постоянных расходов. Подставьте маржу в расчёт налогов ниже и посмотрите, сколько останется вам при вашем обороте.'}
+    $('u_push').style.display=profit>0?'':'none';
+  }
+  UID.forEach(function(id){$(id).addEventListener('input',unit)});
+  $('u_push').addEventListener('click',function(){
+    if(lastMargin===null||lastMargin<=0)return;
+    $('mar').value=Math.max(1,Math.min(60,Math.round(lastMargin)));
+    calc();
+  });
+  unit();
 })();
 </script>
 </body>
