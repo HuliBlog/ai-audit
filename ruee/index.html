@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://audit.maizongroup.com/ruee/">
+<meta property="og:title" content="Mg · IT-компания в ОАЭ с управлением из Эмиратов">
+<meta property="og:description" content="Схема, налоги, стоимость, дорожная карта на 10 недель и оплата в USDT. 7 страниц, PDF внутри.">
+<meta property="og:locale" content="ru_RU">
+
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Mg · IT-компания в ОАЭ</title>
+<style>
+  :root{
+    --green:#10231d; --rose:#e2b9a9; --wine:#8c1f2c; --cream:#f8f6f1;
+    --ink:#16201c; --grey:#5f6763; --line:#e2ddd3; --head:#efeae2; --note:#f6e6e3;
+  }
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--cream);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);font-size:10.4pt;line-height:1.5}
+  .cover{height:297mm;background:var(--green);color:#f4efe6;padding:28mm 20mm 20mm;display:flex;flex-direction:column;break-after:page}
+  .cover .logo{font-size:19pt;font-weight:700;letter-spacing:-.01em}
+  .cover .logo span{color:var(--rose)}
+  .cover .kick{margin-top:38mm;font-size:8pt;letter-spacing:.24em;text-transform:uppercase;color:var(--rose);font-weight:700}
+  .cover h1{margin-top:5mm;font-size:33pt;line-height:1.12;font-weight:700;letter-spacing:-.015em;max-width:150mm}
+  .cover h1 span{color:var(--rose)}
+  .cover .sub{margin-top:8mm;font-size:11.5pt;line-height:1.6;color:#d5d9d3;max-width:128mm}
+  .cover .bar{width:14mm;height:.8mm;background:var(--wine);margin-top:9mm}
+  .cover .stats{margin-top:auto;border-top:.3mm solid #3a4a44;padding-top:8mm;display:grid;grid-template-columns:repeat(4,1fr);gap:7mm}
+  .cover .stats b{display:block;font-size:15pt;color:#fff;margin-bottom:1.5mm}
+  .cover .stats span{font-size:8pt;line-height:1.45;color:#b9c1bb;display:block}
+  .cover .foot{margin-top:8mm;font-size:7.6pt;letter-spacing:.16em;text-transform:uppercase;color:#aab3ad}
+
+  section{padding:15mm 18mm 0;height:297mm;break-after:page;overflow:hidden}
+  section:last-of-type{break-after:auto}
+  .num{font-size:7.6pt;letter-spacing:.22em;text-transform:uppercase;color:var(--wine);font-weight:700}
+  h2{font-size:20pt;line-height:1.15;letter-spacing:-.01em;margin:1.5mm 0 3mm}
+  h3{font-size:12.5pt;margin:7mm 0 3mm;break-after:avoid}
+  p.lead{color:#3c4541;max-width:150mm;margin-bottom:4mm}
+  ol.main{list-style:none;counter-reset:n}
+  ol.main li{counter-increment:n;position:relative;padding-left:9mm;margin-bottom:3.2mm;break-inside:avoid}
+  ol.main li::before{content:counter(n) ".";position:absolute;left:0;top:0;color:var(--wine);font-weight:700}
+  table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:.3mm solid var(--line);border-radius:3mm;overflow:hidden;font-size:9.6pt;break-inside:avoid}
+  th{background:var(--head);text-align:left;font-size:7.4pt;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);padding:2.6mm 4mm;font-weight:700}
+  td{padding:2.3mm 4mm;border-top:.3mm solid var(--line);vertical-align:top}
+  td small,li small{display:block;color:var(--grey);font-size:8.4pt;line-height:1.4;margin-top:.8mm}
+  td.p,th.p{text-align:right;white-space:nowrap}
+  td.p{color:var(--wine);font-weight:700}
+  tr.grp td{background:#f7f3ec;font-size:7.4pt;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);font-weight:700;padding:2.4mm 4mm}
+  tr.sum td{background:var(--green);color:#f4efe6;font-weight:700;border-top:none}
+  tr.sum td.p{color:var(--rose)}
+  tr.tot td{background:#0a1713;color:#fff;font-weight:700;font-size:10.6pt;border-top:none}
+  tr.tot td.p{color:var(--rose)}
+  .note{background:var(--note);border-radius:3mm;padding:4mm 5mm;font-size:9.2pt;color:#4a3d3b;margin-top:4mm;break-inside:avoid}
+  .note b{color:#3a2c2a}
+  .note ul{margin:1.5mm 0 0 4.5mm}
+  .note li{margin-bottom:1.2mm}
+  ul.chk{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2mm 8mm}
+  ul.chk li{position:relative;padding-left:6mm;break-inside:avoid}
+  ul.chk li::before{content:"✓";position:absolute;left:0;color:var(--wine);font-weight:700}
+  ul.chk.one{grid-template-columns:1fr}
+
+  .scheme{display:grid;grid-template-columns:1fr 9mm 1.15fr 9mm 1fr;align-items:stretch;margin-top:2mm;break-inside:avoid}
+  .col{display:flex;flex-direction:column;gap:3mm;justify-content:center}
+  .box{background:#fff;border:.3mm solid var(--line);border-radius:3mm;padding:3mm 3.5mm;font-size:8.8pt;line-height:1.4}
+  .box b{display:block;font-size:9.6pt}
+  .box.core{background:var(--green);color:#e9ece7;border:none;padding:5mm 4.5mm}
+  .box.core b{color:#fff;font-size:12pt;margin-bottom:1.5mm}
+  .box.core i{font-style:normal;color:var(--rose);font-weight:700}
+  .box.me{background:#fbf3ef;border-color:#ecd3c8}
+  .arr{display:flex;align-items:center;justify-content:center;color:var(--wine);font-size:13pt;font-weight:700}
+  .cap{font-size:7.4pt;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:700;margin-bottom:1mm}
+
+  .steps{border-left:.5mm solid var(--line);margin-left:1.5mm;padding-left:6mm}
+  .step{position:relative;margin-bottom:4.5mm;break-inside:avoid}
+  .step::before{content:"";position:absolute;left:-7.5mm;top:1mm;width:2.6mm;height:2.6mm;border-radius:50%;background:var(--wine)}
+  .step .t{font-size:7.4pt;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);font-weight:700}
+  .step b.h{display:block;font-size:11pt;margin:.6mm 0 1mm}
+  .cta{background:var(--green);color:#e9ece7;border-radius:4mm;padding:7mm 8mm;margin-top:7mm;break-inside:avoid}
+  .cta .t{font-size:7.4pt;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);font-weight:700}
+  .cta h3{color:#fff;font-size:15pt;margin:2mm 0 2mm}
+  .cta .c{display:flex;gap:14mm;border-top:.3mm solid #3a4a44;margin-top:5mm;padding-top:4mm;font-size:9.4pt}
+  .cta .c span{display:block;font-size:7pt;letter-spacing:.16em;text-transform:uppercase;color:#aab3ad;margin-bottom:1mm}
+  .fine{margin-top:5mm;font-size:7.4pt;color:var(--grey);text-align:center;line-height:1.5}
+
+  table.cmp{font-size:8.9pt}
+  table.cmp th:nth-child(2),table.cmp td:nth-child(2){background:#fbf3ef}
+  table.cmp th:nth-child(2){color:var(--wine)}
+  table.cmp td{padding:2mm 3.2mm}
+  .tag{display:inline-block;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border-radius:1.2mm;padding:.6mm 1.8mm;margin-bottom:1mm}
+  .tag.ok{background:#dfeee4;color:#1f5a37}
+  .tag.risk{background:#f6dcd6;color:#8c1f2c}
+  .tag.pick{background:#f1e4c9;color:#6b4a12}
+  .flow{display:grid;grid-template-columns:1fr 8mm 1fr 8mm 1fr;align-items:stretch;margin-top:2mm}
+  .flow .box{padding:4mm}
+  .flow .box.core b{font-size:10.4pt}
+  section p{max-width:172mm}
+</style>
+<style>
+  :root{color-scheme:light only}
+  #deck{width:210mm;margin:0 auto;zoom:var(--fit,1)}
+  .dl{position:fixed;right:20px;bottom:20px;z-index:999;display:inline-flex;align-items:center;gap:9px;
+    background:#10241e;color:#fff;text-decoration:none;padding:13px 22px;border-radius:999px;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:15px;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+  .dl:hover{background:#000}
+  .dl svg{width:16px;height:16px;flex:none}
+  @media (max-width:700px){.dl{right:12px;bottom:12px;padding:11px 18px;font-size:14px}}
+  @media print{.dl{display:none !important}#deck{zoom:1 !important}}
+</style>
+</head>
+<body>
+<div id="deck">
+<div class="cover">
+  <div class="logo">Mg <span>Accounting</span></div>
+  <div class="kick">Коммерческое предложение и дорожная карта</div>
+  <h1>IT-компания в ОАЭ с управлением из Эмиратов: <span>схема под ключ</span></h1>
+  <p class="sub">Компания в Дубае получает оплату от ваших клиентов в ЕС и ОАЭ. Вы её владелец и директор с резидентской визой ОАЭ, решения по компании принимаются в Эмиратах. Регистрация, виза, счёт и учёт у одного ответственного.</p>
+  <div class="bar"></div>
+  <div class="stats">
+    <div><b>0%</b><span>налог на прибыль в ОАЭ при выручке до 3 млн AED в год</span></div>
+    <div><b>0%</b><span>налог на дивиденды в ОАЭ</span></div>
+    <div><b>5-7 дней</b><span>лицензия компании, без вашего приезда</span></div>
+    <div><b>от 20 950 $</b><span>первый год: компания, виза, счёт, учёт, аудит</span></div>
+  </div>
+  <div class="foot">Подготовлено для Ruee · 14 декабря 2026 · Предложение действительно до 13 января 2027</div>
+</div>
+
+<section>
+  <div class="num">Раздел 01</div>
+  <h2>Коротко и по существу</h2>
+  <p class="lead">Вы спросили, как выстроить компанию так, чтобы место управления было за пределами Нидерландов, и сколько это стоит. Ниже схема, по которой работают многие граждане ЕС: компания в ОАЭ, вы резидент ОАЭ, управление из Эмиратов.</p>
+
+  <ol class="main">
+    <li><b>Компания в ОАЭ, свободная зона IFZA.</b> Лицензия на IT-консалтинг и digital-маркетинг. Вы владелец и директор. Клиенты платят компании по договорам и инвойсам.</li>
+    <li><b>Вы резидент ОАЭ.</b> Резидентская виза на 2 года и Emirates ID. Регулярные поездки в Дубай, у компании адрес в зоне.</li>
+    <li><b>Управление компанией в ОАЭ.</b> Договоры подписываете и ключевые решения принимаете, когда вы в Эмиратах, решения оформляем протоколами. Так место управления совпадает со страной регистрации, и это видно по документам.</li>
+    <li><b>Номинальный директор не нужен.</b> Директор вы, резидент ОАЭ. Налоговые смотрят, кто на самом деле принимает решения, поэтому формальный директор ничего не добавляет, а лишняя строка расходов уходит.</li>
+    <li><b>Клиенты из ОАЭ усиливают структуру.</b> Компания с договорами и в ЕС, и в Эмиратах выглядит для банков и налоговых как действующий бизнес в ОАЭ, а не как платёжный адрес.</li>
+    <li><b>Счёт под EUR и USD.</b> Подбираем банк ОАЭ под приём оплаты от ваших клиентов из ЕС и других стран, комплаенс проходим вместе с вами.</li>
+  </ol>
+
+  <h3>Вводные, на которых построено предложение</h3>
+  <table>
+    <tr><th style="width:38mm">Параметр</th><th>Данные</th></tr>
+    <tr><td><b>Гражданство</b></td><td>Нидерланды</td></tr>
+    <tr><td><b>Сейчас</b></td><td>Работаете как фрилансер, компании нет</td></tr>
+    <tr><td><b>Деятельность</b></td><td>IT-консалтинг и B2B digital-маркетинг, работа удалённая, вы единственный учредитель и директор</td></tr>
+    <tr><td><b>Клиенты</b></td><td>Преимущественно ЕС, есть и за его пределами</td></tr>
+    <tr><td><b>Оборот</b></td><td>100 000-150 000 € в год</td></tr>
+    <tr><td><b>Счёт</b></td><td>Приём EUR и USD</td></tr>
+    <tr><td><b>Готовы</b></td><td>Получить резидентство ОАЭ, прилетать и держать адрес, чтобы управление было в ОАЭ</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="num">Раздел 02</div>
+  <h2>Как устроена схема</h2>
+  <p class="lead" style="margin-bottom:2mm">Одна компания, одна страна, понятный банку и налоговой путь денег.</p>
+  <div class="flow">
+    <div class="box"><b>Клиенты в ЕС и ОАЭ</b>Платят компании по договорам и инвойсам в EUR и USD</div>
+    <div class="arr">→</div>
+    <div class="box core"><b>Компания в ОАЭ, IFZA</b>Лицензия, договоры, счёт. Налог на прибыль 0% при выручке до 3 млн AED</div>
+    <div class="arr">→</div>
+    <div class="box core"><b>Вы, резидент ОАЭ</b>Владелец и директор. Дивиденды из компании, налога на дивиденды в ОАЭ нет</div>
+  </div>
+
+  <h3>Роли и налоги</h3>
+  <table>
+    <tr><th style="width:34mm">Кто</th><th>Роль</th><th>Налоги</th></tr>
+    <tr><td><b>Компания в ОАЭ</b></td><td>Оказывает IT- и маркетинговые услуги клиентам, получает выручку, платит вам дивиденды</td><td>Налог на прибыль 0% при выручке до 3 млн AED в год: льгота для малого бизнеса, действует до конца 2029 года. Выше порога 9% с прибыли сверх 375 000 AED. Налога на дивиденды нет</td></tr>
+    <tr><td><b>Вы</b></td><td>Владелец и директор, резидентская виза ОАЭ на 2 года, Emirates ID</td><td>Подоходного налога и налога на дивиденды в ОАЭ нет. Налоги в стране, где вы живёте, считаем по вашим данным до первой выплаты</td></tr>
+  </table>
+  <p style="margin-top:2mm;font-size:9pt;color:#5f6763">НДС. При выручке выше 375 000 AED в год компания регистрируется по НДС в ОАЭ. Услуги клиентам за пределами ОАЭ облагаются по ставке 0%, клиентам в ОАЭ 5%.</p>
+
+  <h3>Налог компании на вашем обороте</h3>
+  <table>
+    <tr><th>Статья</th><th class="p">100 000 €</th><th class="p">150 000 €</th></tr>
+    <tr><td><b>Налог на прибыль в ОАЭ</b><small>Льгота для малого бизнеса, выручка до 3 млн AED</small></td><td class="p">0</td><td class="p">0</td></tr>
+    <tr><td><b>Налог на дивиденды в ОАЭ</b></td><td class="p">0</td><td class="p">0</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="num">Раздел 03</div>
+  <h2>Стоимость</h2>
+  <p class="lead" style="margin-bottom:2mm">В долларах США. Мы зарабатываем на долгом сопровождении, а не на регистрации, поэтому вход держим в рынке.</p>
+
+  <table>
+    <tr><th>ОАЭ, свободная зона IFZA</th><th class="p">Стоимость, USD</th></tr>
+    <tr><td><b>Компания с резидентской визой</b><small>Лицензия на год, до трёх видов деятельности, establishment card, flexi desk и юридический адрес, учредительные документы, виза на 2 года с медосмотром и Emirates ID</small></td><td class="p">9 700</td></tr>
+    <tr><td><b>Счёт в банке ОАЭ под ключ</b><small>Подбор банка под приём EUR и USD от ваших клиентов, бизнес-профиль, пакет документов, сопровождение комплаенса до активации</small></td><td class="p">6 000</td></tr>
+    <tr><td><b>Приём на обслуживание</b><small>План счетов, программа, налоговый календарь. Равен месячному тарифу</small></td><td class="p">300</td></tr>
+    <tr><td><b>Бухгалтерия, до 30 операций в месяц</b><small>300 $ в месяц. Учёт по IFRS, сверка выписок, постановка на учёт и годовая декларация по налогу на прибыль</small></td><td class="p">3 600 в год</td></tr>
+    <tr><td><b>Аудит за год</b><small>Аудированная отчётность для зоны и банка</small></td><td class="p">от 1 350</td></tr>
+    <tr class="sum"><td>Первый год</td><td class="p">от 20 950</td></tr>
+  </table>
+  <p style="margin-top:2mm;font-size:9pt;color:#5f6763">Со второго года: продление лицензии от 5 600 $, бухгалтерия 3 600 $, аудит от 1 350 $, всего от 10 550 $ в год. Продление визы раз в 2 года и регистрация и декларации по НДС считаются отдельными строками, цену называем до договора.</p>
+  <p style="margin-top:2mm;font-size:9pt;color:#5f6763">Гарантия: штраф налоговой за пропуск срока по нашей вине платим мы. Условия: документы и выписки до 10 числа следующего месяца, ответ на наши запросы за 3 рабочих дня. Бухгалтерия оплачивается вперёд за месяц, при оплате за год вперёд платите за 10 месяцев вместо 12. Если операций станет больше, переводим на тариф выше со следующего месяца: до 50 операций 400 $, до 100 операций 700 $.</p>
+</section>
+
+<section>
+  <div class="num">Раздел 04</div>
+  <h2>Дорожная карта</h2>
+  <p class="lead" style="margin-bottom:2mm">Запуск занимает около 10 недель. Компания и документы готовы за неделю без вашего приезда, виза и банк укладываются в один приезд в Дубай.</p>
+  <div class="steps">
+    <div class="step"><div class="t">Неделя 0</div><b class="h">Договор и старт</b>Подписываем договор, вы оплачиваете первый этап, присылаете документы. Подбираем виды деятельности под IT-консалтинг и маркетинг.</div>
+    <div class="step"><div class="t">Неделя 1</div><b class="h">Название и подписание</b>Бронь названия и видов деятельности в зоне 1-2 дня без вашего участия, подписание документов онлайн 1-2 дня.</div>
+    <div class="step"><div class="t">Недели 1-2</div><b class="h">Лицензия компании</b>Лицензия, учредительные документы, flexi desk, карта компании: 5-7 рабочих дней, без вашего приезда.</div>
+    <div class="step"><div class="t">Недели 2-4</div><b class="h">Виза и приезд в Дубай</b>Удалённая часть до 2 недель, затем 3-5 дней в Дубае: медосмотр, биометрия, Emirates ID. В тот же приезд подписание в банке.</div>
+    <div class="step"><div class="t">Недели 3-10</div><b class="h">Счёт в банке ОАЭ</b>Подаём сразу после лицензии, чтобы к вашему приезду пройти комплаенс. Срок от 20 дней после визы и Emirates ID.</div>
+    <div class="step"><div class="t">До 3 месяцев от лицензии</div><b class="h">Налог на прибыль</b>Регистрируем компанию в налоговой службе ОАЭ. По НДС регистрируем, когда выручка подходит к 375 000 AED.</div>
+    <div class="step"><div class="t">После открытия счёта</div><b class="h">Договоры с клиентами на компанию</b>Клиенты в ЕС и ОАЭ заключают договоры с компанией в ОАЭ и платят ей. Шаблоны договоров и инвойсов даём мы.</div>
+    <div class="step"><div class="t">Каждый год</div><b class="h">Управление, учёт, аудит</b>Поездки в ОАЭ, решения по компании в протоколах, учёт, декларация и аудит у одного ответственного. О сроках вы узнаёте от нас заранее.</div>
+  </div>
+</section>
+
+<section>
+  <div class="num">Раздел 05</div>
+  <h2>Оплата в USDT</h2>
+  <p class="lead" style="margin-bottom:2mm">Принимаем оплату в USDT. Работы каждого этапа оплачиваются до начала этапа.</p>
+  <table>
+    <tr><th>Этап</th><th class="p">USD</th><th class="p">USDT</th></tr>
+    <tr><td><b>Этап 1. Компания с резидентской визой</b><small>Оплата при подписании договора</small></td><td class="p">9 700</td><td class="p">9 894</td></tr>
+    <tr><td><b>Этап 2. Счёт в банке ОАЭ и приём на обслуживание</b><small>Оплата после выпуска лицензии</small></td><td class="p">6 300</td><td class="p">6 426</td></tr>
+    <tr><td><b>Бухгалтерия</b><small>Вперёд за месяц или за 10 месяцев на год</small></td><td class="p">300 в месяц</td><td class="p">306 в месяц</td></tr>
+  </table>
+  <p style="margin-top:2mm;font-size:9pt;color:#5f6763">Курс 1 USDT = 1 USD, сеть TRC20, к сумме добавляется 2% за обработку криптоплатежа.</p>
+
+  <h3>Как проходит оплата</h3>
+  <ul class="chk one">
+    <li>Вы присылаете адрес кошелька, с которого будете платить</li>
+    <li>Мы проверяем кошелёк на AML. Это стандарт для нас и для банков, с которыми работает ваша компания</li>
+    <li>После проверки присылаем счёт и адрес кошелька Mg</li>
+    <li>Вы переводите сумму и присылаете хеш транзакции</li>
+    <li>Подтверждаем поступление и стартуем этап</li>
+  </ul>
+</section>
+
+<section>
+  <div class="num">Раздел 06</div>
+  <h2>Что нужно от вас</h2>
+  <ul class="chk">
+    <li>Паспорт гражданина Нидерландов, действителен 6+ месяцев</li>
+    <li>Подтверждение адреса не старше 3 месяцев</li>
+    <li>CV и фото на белом фоне</li>
+    <li>3-5 вариантов названия компании</li>
+    <li>Коротко о бизнесе: какие услуги, кому продаёте, из каких стран клиенты. По этому описанию подбираем виды деятельности и готовим бизнес-профиль для банка</li>
+    <li>Адрес USDT-кошелька для проверки, если платите в USDT</li>
+  </ul>
+
+  <div class="cta">
+    <div class="t">Следующий шаг</div>
+    <h3>Подтвердите в чате, и мы направим договор</h3>
+    <p>Вместе с договором пришлём список документов в одном файле. Если удобнее, обсудим всё голосом или в Zoom в удобное вам время.</p>
+    <div class="c">
+      <div><span>Сайт</span>maizongroup.com</div>
+      <div><span>Email</span>info@maizongroup.com</div>
+      <div><span>Телефон</span>+971 50 693 0343 · +357 959 03 806</div>
+    </div>
+  </div>
+  <div class="note">Ставки по законодательству ОАЭ на декабрь 2026 года. Тариф зоны IFZA и госсборы подтверждаем котировкой до старта. Решение об открытии счёта принимает банк, Mg готовит документы и сопровождает каждый шаг. Материал не является публичной офертой, окончательные условия фиксируются договором.</div>
+  <p class="fine">Mg Accounting · 14 декабря 2026 года для Ruee · Штраф налоговой за пропуск срока по нашей вине платим мы · Не является публичной офертой</p>
+</section>
+
+</div>
+
+<a class="dl" href="Mg-IT-kompaniya-OAE.pdf" download>
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5v8.5M4.5 7L8 10.5 11.5 7M2 13.5h12"/></svg>
+  Скачать PDF
+</a>
+
+<script>
+(function(){
+  var PW=794, tries=0;
+  function measure(){return document.documentElement.clientWidth||window.innerWidth||0}
+  function fit(){
+    var deck=document.getElementById('deck'); if(!deck) return;
+    var w=measure();
+    if(!w){deck.style.setProperty('--fit',1); if(tries++<30) requestAnimationFrame(fit); return}
+    tries=0; var s=Math.min(1,w/PW); if(!(s>0)) s=1;
+    deck.style.setProperty('--fit',s);
+  }
+  ['resize','orientationchange','pageshow','load','DOMContentLoaded'].forEach(function(ev){window.addEventListener(ev,fit)});
+  if(window.ResizeObserver){var ro=new ResizeObserver(fit); ro.observe(document.documentElement); if(document.body) ro.observe(document.body)}
+  fit();
+})();
+</script>
+</body>
+</html>
