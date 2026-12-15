@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ответьте на вопросы за 3 минуты и получите план: какие задачи отдать ИИ, что проверять самому, с чего начать. И промокод на 20% скидки на курс «ИИ для бухгалтера».">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://audit.maizongroup.com/karta-ii/">
+<meta property="og:title" content="Персональный план внедрения ИИ">
+<meta property="og:description" content="3 минуты вопросов: план для бизнеса или для вашей работы, готовые запросы и промокод на курс ИИ для бухгалтеров.">
+<meta property="og:image" content="https://audit.maizongroup.com/karta-ii/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<title>Персональный план внедрения ИИ</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* Лидмагнит (#760): анкета и персональный план внедрения ИИ для бизнеса или для своей работы; для бизнеса ещё карта финучёта группы. План строит код по правилам, без модели. */
+:root{--nav:#0d2b22;--nav3:#1f4539;--navink:#f2f6f3;--navmute:#a8bab2;--mint:#7ee2a8;--ground:#f4f3ee;--card:#fff;
+--line:#e6e3dc;--line2:#c8c4ba;--ink:#15191c;--ink2:#4b5157;--ink3:#646a70;--action:#0e6b43;--warn:#a3420b;--warnbg:#fcede2;
+--ok:#0e6b43;--okbg:#e3f4ea;--ref:#1d55c0;--refbg:#e9f0fc;--amber:#8a6a00;--amberbg:#fff4cf;--r:14px;
+--font:"IBM Plex Sans","Segoe UI","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 var(--font)}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ref);outline-offset:3px}
+.wrap{width:min(100% - 2rem,980px);margin-inline:auto}
+.top{background:var(--nav);color:var(--navink)}
+.top-in{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;color:inherit}
+.brand img{height:26px}
+.lang{display:flex;gap:4px}
+.lang button{border:0;background:transparent;color:var(--navmute);padding:8px 12px;border-radius:8px;cursor:pointer;min-height:40px}
+.lang button.on{background:var(--nav3);color:var(--navink)}
+.hero{background:var(--nav);color:var(--navink);padding:24px 0 96px}
+.eyebrow{color:var(--mint);font-size:13px;letter-spacing:.6px;text-transform:uppercase;font-weight:500}
+.hero h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;font-weight:600;margin:10px 0 12px;max-width:760px}
+.hero p{color:var(--navmute);max-width:680px;font-size:18px}
+.steps{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:var(--navink);font-size:15px}
+.steps span{display:flex;gap:8px;align-items:center}
+.steps b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--nav3);color:var(--mint);font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;margin-top:-70px;box-shadow:0 10px 30px rgba(13,43,34,.08)}
+.q{padding:22px 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:0;padding-top:0}
+.q h2{font-size:19px;font-weight:600;margin-bottom:4px}
+.q .hint{color:var(--ink3);font-size:14px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:9px 15px;cursor:pointer;min-height:42px}
+.chip.on{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:500}
+.co{display:grid;grid-template-columns:1.2fr 1fr 1fr 40px;gap:8px;margin-bottom:8px;align-items:center}
+.co select{width:100%;border:1px solid var(--line2);border-radius:10px;padding:10px 44px 10px 14px;min-height:44px;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230e6b43' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;cursor:pointer}
+.co .x{border:0;background:transparent;color:var(--ink3);font-size:22px;cursor:pointer;min-height:44px}
+.cohead{display:grid;grid-template-columns:1.2fr 1fr 1fr 40px;gap:8px;color:var(--ink3);font-size:13px;margin-bottom:6px}
+.add{border:1px dashed var(--line2);background:transparent;border-radius:10px;padding:10px 14px;cursor:pointer;color:var(--action);font-weight:500}
+.contact{display:flex;gap:10px;flex-wrap:wrap}
+.contact input{flex:1 1 280px;border:1px solid var(--line2);border-radius:10px;padding:12px;min-height:48px}
+.go{border:0;background:var(--action);color:#fff;border-radius:10px;padding:12px 22px;font-weight:600;cursor:pointer;min-height:48px}
+.go:disabled{opacity:.6;cursor:default}
+.ghost{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:11px 18px;cursor:pointer;min-height:46px}
+.msg{margin-top:10px;font-size:14px;color:var(--warn);min-height:20px}
+.small{font-size:13px;color:var(--ink3);margin-top:10px}
+/* карта */
+#map{display:none;margin:28px auto 60px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px}
+.mhead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}
+.mhead h2{font-size:28px;font-weight:600;line-height:1.2}
+.mhead .meta{color:var(--ink3);font-size:14px;margin-top:6px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.kpi{background:var(--ground);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:28px;font-weight:600;line-height:1.1}
+.kpi span{color:var(--ink2);font-size:13px}
+.sec{margin-top:28px}
+.sec h3{font-size:20px;font-weight:600;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.sheet{counter-reset:sec}
+.sec h3::before{counter-increment:sec;content:counter(sec);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--nav);color:var(--mint);font-size:14px}
+.group{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gco{border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-left:4px solid var(--ok)}
+.gco.risk{border-left-color:var(--warn)}
+.gco b{display:block}
+.gco span{display:block;color:var(--ink2);font-size:14px}
+.gco em{display:block;font-style:normal;color:var(--warn);font-size:13px;margin-top:4px}
+.find{display:grid;gap:10px}
+.fi{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:14px;border-radius:12px;background:var(--warnbg)}
+.fi.mid{background:var(--amberbg)}
+.fi .dot{width:10px;height:10px;border-radius:50%;background:var(--warn);margin-top:8px}
+.fi.mid .dot{background:var(--amber)}
+.fi b{display:block}
+.fi span{color:var(--ink2);font-size:15px}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.st{border:1px solid var(--line);border-radius:12px;padding:16px}
+.st .when{color:var(--action);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.st h4{margin:6px 0 10px;font-size:17px}
+.st ul{margin:0;padding-left:18px;color:var(--ink2);font-size:15px}
+.st li{margin-bottom:6px}
+.dl{width:100%;border-collapse:collapse;font-size:15px}
+.dl td{border-top:1px solid var(--line);padding:9px 6px;vertical-align:top}
+.dl td:first-child{white-space:nowrap;font-weight:500;width:120px}
+.dl .c{color:var(--ink3);white-space:nowrap;width:70px}
+.tasks{display:grid;gap:12px}
+.tk{border:1px solid var(--line);border-radius:12px;padding:16px;border-left:4px solid var(--ok)}
+.tk h4{margin:0 0 8px;font-size:17px}
+.tk p{color:var(--ink2);font-size:15px;margin-top:4px}
+.tk p b{color:var(--ink);font-weight:600}
+.pr{margin-top:12px;background:var(--ground);border-radius:10px;padding:12px 14px;font-size:15px}
+.pr .lbl{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--ink3);font-size:13px}
+.copy{border:0;background:transparent;color:var(--action);font-weight:500;cursor:pointer;min-height:40px;padding:0 6px}
+.stop{border:1px solid var(--line);border-radius:12px;padding:14px}
+.stop b{display:block}
+.stop span{color:var(--ink2);font-size:15px}
+.promo{margin-top:28px;background:var(--nav);color:var(--navink);border-radius:var(--r);padding:24px}
+.promo h3{font-size:22px;font-weight:600;line-height:1.25}
+.promo p{color:var(--navmute);margin-top:8px;max-width:680px}
+.promo .code{display:inline-block;margin-top:14px;border:1px dashed var(--mint);color:var(--mint);border-radius:10px;padding:8px 18px;font-size:22px;font-weight:600;letter-spacing:2px}
+.promo .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.promo a{display:inline-flex;align-items:center;border-radius:10px;padding:11px 18px;min-height:46px;text-decoration:none;font-weight:600}
+.promo a.main{background:var(--mint);color:var(--nav)}
+.promo a.sub{border:1px solid var(--navmute);color:var(--navink)}
+.off{display:none!important}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px}
+.nums label{font-size:13px;color:var(--ink3)}
+.nums select,.nums input{display:block;width:100%;margin-top:4px;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;min-height:46px;background:#fff;color:var(--ink)}
+.nums select{appearance:none;-webkit-appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230e6b43' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;cursor:pointer}
+#deep{display:none;margin:28px auto 0}
+.gr{font-size:13px;color:var(--action);font-weight:600;margin:26px 0 0}
+.gr+.q{border-top:0;padding-top:8px}
+.verdict{margin-top:20px;font-size:18px;line-height:1.55;max-width:760px}
+.more{margin-top:8px;background:var(--refbg);border-radius:12px;padding:18px;display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.more div{flex:1 1 340px}
+.more b{display:block;font-size:17px}
+.more span{color:var(--ink2);font-size:15px}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:210px 1fr 150px;gap:14px;align-items:center}
+.bar .tr{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--ok);border-radius:6px}
+.bar.low .tr i{background:var(--warn)}
+.bar.mid .tr i{background:var(--amber)}
+.bar .st2{font-size:14px;color:var(--ink2)}
+.fi .fix{display:block;margin-top:6px;color:var(--ink);font-size:15px}
+.fi .fix em{font-style:normal;font-weight:600}
+.sol{display:grid;gap:14px}
+.so{border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;grid-template-columns:1fr 240px;gap:24px}
+.so h4{margin:0 0 6px;font-size:20px;line-height:1.25}
+.so p{color:var(--ink2);font-size:15px}
+.so ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.so li{margin-bottom:4px}
+.so .why{margin-top:12px;font-size:14px;color:var(--ink2)}
+.so .side{background:var(--ground);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--ink2)}
+.so .side b{display:block;color:var(--ink);font-size:18px;font-weight:600}
+.so .side button{margin-top:auto}
+.done{color:var(--ok);font-size:14px;font-weight:500}
+.also{width:100%;border-collapse:collapse;font-size:15px}
+.also td{border-top:1px solid var(--line);padding:12px 8px 12px 0;vertical-align:top}
+.also td b{display:block}
+.also td span{color:var(--ink2)}
+.also td:last-child{white-space:nowrap;text-align:right;padding-right:0}
+.sub{font-size:17px;font-weight:600;margin:24px 0 8px}
+.tars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.tar{background:var(--nav3);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.tar h4{margin:0;font-size:17px}
+.tar .pc{font-size:26px;font-weight:600;line-height:1.1}
+.tar .pc s{font-size:16px;color:var(--navmute);font-weight:400;margin-left:8px}
+.tar span{color:var(--navink);font-size:14px}
+.tar a{margin-top:auto;justify-content:center}
+.tar .rec{color:var(--mint);font-size:13px;font-weight:600}
+.ppl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pp{border-top:3px solid var(--ok);padding-top:12px}
+.pp b{display:block;font-size:17px}
+.pp span{color:var(--ink2);font-size:15px}
+.cta{margin-top:28px;border:2px solid var(--action);border-radius:var(--r);padding:24px}
+.cta h3{font-size:22px;font-weight:600}
+.cta p{color:var(--ink2);margin:8px 0 16px;max-width:680px}
+.cta a,.actions a{display:inline-flex;align-items:center;text-decoration:none}
+@media (max-width:720px){.so{grid-template-columns:1fr}.tars,.ppl,.nums{grid-template-columns:1fr}.bar{grid-template-columns:1fr auto}.bar .tr{grid-column:1/-1;grid-row:2}.also td{display:block;border-top:0;padding:0}.also tr{display:block;border-top:1px solid var(--line);padding:12px 0}.also td:last-child{text-align:left;font-weight:600;margin-top:4px}}
+.foot{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink3);font-size:13px}
+@media (max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}.road{grid-template-columns:1fr}.co,.cohead{grid-template-columns:1fr 1fr}.co .x{grid-column:2;justify-self:end}.cohead span:nth-child(n+3){display:none}.panel,.sheet{padding:20px}}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:12px}
+  .top,.hero,#quiz,.actions,#deep,.more,.so button,.done,.copy,.tar a{display:none!important}
+  #map{display:block!important;margin:0;width:100%}
+  .sheet{border:0;padding:0}
+  .sec h3,.sec h3+.small,.sub{break-after:avoid}
+  .fi,.dl tr{break-inside:avoid}
+  .fi,.kpi,.promo,.pr,.tar,.bar .tr,.bar .tr i,.so .side{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .st,.so,.gco,.tk,.stop,.promo,.bar,.pp,.cta,.also tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="https://digitai.maizongroup.com/"><img src="mark.svg" alt=""><span>Mg DigitAI</span></a>
+  <div class="lang" id="lang"><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="eyebrow" data-t="eyebrow"></div>
+  <h1 data-t="h1"></h1>
+  <p id="leadText"></p>
+  <div class="steps"><span><b>1</b><i data-t="s1"></i></span><span><b>2</b><i data-t="s2"></i></span><span><b>3</b><i data-t="s3"></i></span></div>
+</div></section>
+
+<main class="wrap">
+<form class="panel" id="quiz" novalidate>
+  <div class="q"><h2 data-t="qPath"></h2><div class="chips" id="paths"></div></div>
+  <div class="q"><h2 data-t="qRole"></h2><p class="hint" data-t="hRole"></p><div class="chips" id="roles"></div></div>
+  <div class="q"><h2 data-t="qTasks"></h2><p class="hint" data-t="hTasks"></p><div class="chips" id="tasks"></div></div>
+  <div class="q"><h2 data-t="qLevel"></h2><div class="chips" id="levels"></div></div>
+  <div class="q"><h2 data-t="qStops"></h2><p class="hint" data-t="hPains"></p><div class="chips" id="stops"></div></div>
+  <div class="q"><h2 data-t="qHours"></h2><p class="hint" data-t="hHours"></p><div class="nums">
+    <label><span data-t="lHours"></span><input id="hrs" type="number" min="0" max="2000" inputmode="decimal"></label>
+    <label><span data-t="lRate"></span><input id="rate" type="number" min="0" max="10000" inputmode="decimal"></label>
+    <label><span data-t="lCur"></span><select id="cur"><option>EUR</option><option>USD</option><option>AED</option><option>RUB</option></select></label></div></div>
+  <div class="q"><h2 data-t="qContact"></h2><p class="hint" data-t="hContact"></p>
+    <div class="contact"><input id="contact" autocomplete="email" data-ph="phContact"><input id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <button class="go" id="go" type="submit" data-t="build"></button></div>
+    <div class="msg" id="msg" role="status"></div>
+    <p class="small" data-t="privacy"></p>
+  </div>
+</form>
+
+<form class="panel" id="deep" novalidate>
+  <h2 class="sub" style="margin-top:0" data-t="deepTitle"></h2><p class="small" style="margin-top:0" data-t="deepHint"></p>
+  <div id="dq"></div>
+  <div id="fin"><div class="gr" data-t="grFin2"></div>
+  <div class="q"><h2 data-t="qCos"></h2><p class="hint" data-t="hCos"></p>
+    <div class="cohead" id="cohead"><span data-t="cCountry"></span><span data-t="cSystem"></span><span data-t="cKeeper"></span><span></span></div>
+    <div id="cos"></div>
+    <button type="button" class="add" id="add" data-t="addCo"></button></div>
+  <div class="q"><h2 data-t="qPains"></h2><p class="hint" data-t="hPains"></p><div class="chips" id="pains"></div></div>
+  <div class="q"><h2 data-t="qOps"></h2><div class="chips" id="ops"></div></div></div>
+  <div class="q"><button class="go" id="goDeep" type="submit" data-t="buildDeep"></button><div class="msg" id="msg2" role="status"></div></div>
+</form>
+
+<article id="map" aria-live="polite"><div class="sheet">
+  <div class="mhead"><div><div class="eyebrow" style="color:var(--action);text-transform:none" data-t="mapEyebrow"></div><h2 id="mTitle"></h2><div class="meta" id="mMeta"></div></div>
+    <div class="actions"><a class="go call" target="_blank" rel="noopener" data-t="callShort"></a><button class="ghost" type="button" id="pdf" data-t="pdf"></button><button class="ghost" type="button" id="edit" data-t="edit"></button></div></div>
+  <p class="verdict" id="verdict"></p>
+  <div class="kpis" id="kpis"></div><p class="small" id="hNote" data-t="hoursNote"></p>
+  <div class="more" id="more"><div><b data-t="moreT"></b><span id="moreX"></span></div><button class="go" type="button" id="goMore" data-t="moreB"></button></div>
+  <section class="sec" id="readySec"><h3><span data-t="secReady"></span></h3><div class="bars" id="bars"></div><p class="small" data-t="readyNote"></p></section>
+  <section class="sec" id="fdSec"><h3><span data-t="secFd"></span></h3><div class="find" id="fd"></div></section>
+  <section class="sec"><h3><span data-t="secTasks"></span></h3><p class="small" style="margin:0 0 12px" data-t="tasksNote"></p><div class="tasks" id="plan"></div></section>
+  <section class="sec" id="stopSec"><h3><span data-t="secStops"></span></h3><div class="find" id="stopList"></div></section>
+  <section class="sec fx" id="groupSec"><h3><span data-t="secGroup"></span></h3><div class="group" id="group"></div></section>
+  <section class="sec fx" id="findSec"><h3><span data-t="secFind"></span></h3><div class="find" id="find"></div></section>
+  <section class="sec fx"><h3><span data-t="secRoad"></span></h3><div class="road" id="road"></div></section>
+  <section class="sec fx" id="dlSec"><h3><span data-t="secDl"></span></h3><table class="dl"><tbody id="dl"></tbody></table><p class="small" data-t="dlNote"></p></section>
+  <section class="sec"><h3><span data-t="secAiRoad"></span></h3><div class="road" id="aiRoad"></div></section>
+  <section class="sec"><h3><span data-t="secSvc"></span></h3><div class="sol" id="svc"></div><h4 class="sub" data-t="alsoT"></h4><table class="also"><tbody id="also"></tbody></table></section>
+  <section class="promo" id="promo"><h3 id="prTitle"></h3><p data-t="prText"></p><div id="prCode"><div class="code">TAXERA</div><p data-t="prHow"></p></div><div class="tars" id="tars"></div></section>
+  <section class="sec"><h3><span data-t="secPpl"></span></h3><div class="ppl" id="ppl"></div></section>
+  <section class="cta"><h3 data-t="ctaT"></h3><p data-t="ctaX"></p><a class="go call" target="_blank" rel="noopener" data-t="ctaB"></a><p class="small" style="margin:12px 0 0" data-t="ctaS"></p></section>
+  <div class="foot" data-t="foot"></div>
+</div></article>
+</main>
+
+<script src="calendar-data.js"></script>
+<script>
+var D=window.FV_DEADLINES;
+/* Юрисдикции, которых нет в календаре сроков, но где работает Mg Global: в анкете есть, сроков по ним не считаем. */
+var EXTRA={SC:{ru:"Сейшелы",en:"Seychelles"},SG:{ru:"Сингапур",en:"Singapore"},ID:{ru:"Индонезия",en:"Indonesia"},
+  QA:{ru:"Катар",en:"Qatar"},OM:{ru:"Оман",en:"Oman"},XX:{ru:"Другая страна",en:"Another country"}};
+/* Углублённые вопросы по разделам; баллы 0-2, вопрос без баллов в оценку не идёт, пропущенный тоже. */
+var DEEP={biz:[["co",["ind","size","goal"]],["sales",["leads","crm","speed","calls"]],["ops",["rules","files"]],["team",["use","learn","policy","accts","resp"]],["fin",["docs"]]],
+  work:[["me",["clients","wgoal"]],["ai",["tool","tpl","chk","cdata","fmt"]]]};
+var SCORE={crm:{no:0,part:1,yes:2},speed:{day:0,hour:1,min:2},calls:{no:0,some:1,all:2},docs:{chat:0,mail:1,sys:2},rules:{head:0,part:1,full:2},files:{mess:0,disk:1,sys:2},
+  use:{no:0,some:1,most:2},learn:{no:0,once:1,reg:2},policy:{no:0,oral:1,full:2},accts:{own:0,corp:2},resp:{no:0,part:1,yes:2},
+  tool:{no:0,free:1,paid:2},tpl:{no:0,some:1,lib:2},chk:{eye:0,doc:1,list:2},cdata:{no:0,mask:1,agree:2}};
+var AREAS={biz:{sales:["crm","speed","calls"],fin:["docs"],ops:["rules","files"],team:["use","learn"],data:["policy","accts"],mgmt:["resp"]},work:{tool:["tool"],tpl:["tpl"],chk:["chk"],cdata:["cdata"]}};
+/* Какое решение закрывает находку, задачу, помеху и цель. */
+var FD_SOL={crm:"agents",speed:"agents",calls:"sales",docs:"fin",rules:"personal",files:"personal",use:"team",learn:"team",policy:"team",accts:"team",tool:"course",tpl:"course",chk:"course",cdata:"course"};
+var TASK_SOL={doc:"fin",mail:"personal",meet:"personal",plan:"personal",know:"personal",report:"fv",bank:"fin",contract:"agents",sales:"agents",call:"sales",audit:"out",tax:"out",close:"fin"};
+var WORK_COURSE=["doc","report","bank","audit","tax","close"];
+var SOLS=["fin","sales","agents","personal","team","course","fv","out"];
+var TARS=[["self",550],["group",1200],["pers",2500]];  /* USD; цены дал Станислав 15.12.2026 */
+var PROMO_LAST="2026-12-31",WEEKS=48;
+var MG_JUR=["SC","HK","ID","SG","CY","AE","QA","OM","RU"];
+var ORDER=["CY","AE","HK","KZ","RU","SG","SC","ID","QA","OM","GB","US","EE","DE","NL","PL","CZ","GR","RS","CN","AM","XX"];
+var SYSTEMS=["qbo","zoho","1c","xero","excel","other","none"];
+var KEEPERS=["own","out","none"];
+var PATHS=["biz","work"];
+var ROLES={biz:["owner","cfo","acc","cons"],work:["book","acc","cfo","cons","other"]};
+/* Порядок задач это порядок внедрения: первыми идут те, где ошибку легко заметить и исправить. */
+var TASKS=["doc","mail","meet","plan","know","report","bank","contract","sales","call","audit","tax","close"];
+var LEVELS=["no","try","use"];
+var STOPS=["start","data","err","time","team"];
+var PAINS=["consol","close","deadlines","cash","ic","countries","late"];
+var OPS=["s","m","l"];
+var I={
+ru:{
+deepTitle:"Углубить анализ",deepHint:"Отвечайте на то, что к вам относится: пропущенные вопросы в оценку не входят.",buildDeep:"Собрать полную карту",errDeep:"Ответьте хотя бы на один вопрос.",
+qHours:"Сколько времени уходит на эти задачи",hHours:"Можно примерно. По этим цифрам карта посчитает, во что обходится рутина за год.",lHours:"Часов в неделю, всего",lRate:"Стоимость часа",lCur:"Валюта",
+gr:{co:"О компании",sales:"Продажи",fin:"Первичка",ops:"Порядок и знания",team:"Команда и ИИ",me:"О вашей работе",ai:"Ваша работа с ИИ"},grFin2:"Финансы и учёт",
+q:{ind:["Чем занимается компания",{acc:"Бухгалтерия и консалтинг",serv:"Услуги",trade:"Торговля",horeca:"Рестораны и кафе",build:"Стройка и недвижимость",it:"ИТ",prod:"Производство",etc:"Другое"}],
+size:["Сколько человек в команде",{a:"1-5",b:"6-20",c:"21-50",d:"Больше 50"}],
+goal:["Чего хотите за полгода",{time:"Освободить своё время",sales:"Больше продаж без найма",fin:"Порядок в финансах",team:"Чтобы команда работала быстрее"}],
+leads:["Сколько заявок приходит в месяц",{a:"До 30",b:"30-100",c:"Больше 100"}],
+crm:["Где живут заявки",{no:"В чатах и таблицах",part:"CRM есть, ведём не всё",yes:"Всё в CRM"}],
+speed:["Как быстро отвечаете на заявку",{day:"По-разному, бывает и день",hour:"В течение часа",min:"За 15 минут"}],
+calls:["Кто слушает звонки продавцов",{no:"Никто",some:"Руководитель, выборочно",all:"Оцениваем все",na:"Звонков нет"}],
+docs:["Как приходит первичка",{chat:"Бумага, фото в чатах",mail:"Почта и папки",sys:"Сразу в систему"}],
+rules:["Где записаны правила работы",{head:"В головах",part:"Частично записаны",full:"Записаны и обновляются"}],
+files:["Где лежат файлы компании",{mess:"У каждого своё место",disk:"Общий диск",sys:"Единая система с доступами"}],
+use:["Сколько людей в команде работают с ИИ",{no:"Никто",some:"Несколько человек",most:"Большинство"}],
+learn:["Учили ли команду работать с ИИ",{no:"Нет",once:"Один раз",reg:"Регулярно"}],
+policy:["Есть ли правила, какие данные можно передавать ИИ",{no:"Нет",oral:"На словах",full:"Записаны"}],
+accts:["Через какие аккаунты команда работает с ИИ",{own:"Через личные",corp:"Через корпоративные",na:"Пока не работаем"}],
+resp:["Есть ли ответственный за ИИ",{no:"Нет",part:"Занимается между делом",yes:"Да, это его задача"}],
+clients:["Сколько компаний или клиентов вы ведёте",{a:"Одну",b:"2-5",c:"6 и больше"}],
+wgoal:["Чего хотите за полгода",{time:"Освободить время",more:"Вести больше клиентов",money:"Зарабатывать больше",keep:"Не отстать от профессии"}],
+tool:["Чем пользуетесь",{no:"Ничем",free:"Бесплатной версией",paid:"Платной подпиской"}],
+tpl:["Есть ли у вас свои шаблоны запросов",{no:"Каждый раз пишу заново",some:"Несколько",lib:"Собрана библиотека"}],
+chk:["Как проверяете ответ ИИ",{eye:"На глаз",doc:"Сверяю с документом",list:"По списку проверок"}],
+cdata:["Что делаете с данными клиентов",{no:"Загружаю как есть",mask:"Убираю имена и реквизиты",agree:"Правила согласованы с клиентом"}],
+fmt:["Как вам удобнее учиться",{self:"Самостоятельно",group:"В группе, с вебинарами",pers:"С личной настройкой под мои задачи"}]},
+areas:{sales:"Продажи",fin:"Финансы и учёт",ops:"Порядок и знания",team:"Навыки команды",data:"Безопасность данных",mgmt:"Управление внедрением",tool:"Инструмент",tpl:"Шаблоны",chk:"Проверка результата",cdata:"Данные клиентов"},
+stage:["Начало пути","Есть основа","Можно внедрять"],
+fd:{crm:["Заявки живут в чатах и таблицах","Не видно, сколько заявок пришло и сколько потеряно. ИИ не на чем учиться.","Собрать заявки из всех каналов в одном месте."],
+speed:["Клиент может ждать ответа целый день","Пока заявка ждёт, человек пишет другим.","Поставить ИИ-агента на первый ответ: он собирает вводные и передаёт менеджеру."],
+calls:["Звонки никто не слушает","Причины отказов остаются в разговорах, руководитель о них не знает.","Разобрать 50 звонков по вашему чек-листу."],
+docs:["Первичка приходит на бумаге и в чатах","Документы теряются и вводятся руками, месяц закрывается позже.","Принимать всё в один канал: ИИ распознаёт документ и ищет дубли, бухгалтер проверяет."],
+rules:["Правила работы держатся в головах","Новички спрашивают, ответы расходятся, ИИ не может опереться на ваши правила.","Записать пять самых частых процедур и дать их ассистенту команды."],
+files:["У каждого сотрудника своё место для файлов","Поиск документа зависит от того, кто сегодня на связи.","Собрать общую базу: прайсы, бланки, регламенты, примеры."],
+use:["Команда не работает с ИИ","Рутина остаётся ручной, даже если собственник уже пользуется ИИ.","Обучить команду на её собственных задачах."],
+learn:["Команду не учили работать с ИИ","Каждый пробует сам, удачные приёмы не передаются дальше.","Пройти практикум, где каждый собирает ассистента для своей роли."],
+policy:["Нет правил, какие данные можно передавать ИИ","Сотрудник решает сам, и вы узнаёте об этом последним.","Записать правила на одной странице: что можно, что без имён, что нельзя."],
+accts:["Рабочие данные в личных аккаунтах","Уходит сотрудник, с ним уходят переписка с ИИ и данные.","Перевести команду на корпоративные доступы."],
+resp:["За ИИ никто не отвечает","Пробы есть, а до результата их никто не доводит.","Назначить одного человека, одну метрику и дату проверки."],
+tool:["Вы ещё не выбрали инструмент","Без постоянного инструмента каждый раз начинаете с нуля.","Выбрать один сервис и настроить его под свою работу."],
+tpl:["Запросы пишутся каждый раз заново","Результат скачет: сегодня хорошо, завтра нет.","Сохранить запросы, которые сработали, и уточнять их."],
+chk:["Ответ ИИ проверяется на глаз","Уверенная ошибка в сумме или дате проходит незамеченной.","Завести короткий список проверок по каждому типу задач."],
+cdata:["Данные клиентов загружаются как есть","Это риск для вас и для клиента.","Убирать имена и реквизиты, согласовать правила с клиентом."]},
+fixL:"Что сделать:",solL:"Решение Mg:",
+secReady:"Готовность к ИИ по зонам",readyNote:"Оценка считается по вашим ответам: каждый ответ даёт от 0 до 2 баллов, зона показывает долю от максимума.",
+secFd:"Что мы нашли",
+verdict:{no:"Вы в начале пути, и это удобная точка: можно сразу строить правильно.",try:"Вы уже пробуете ИИ. Следующий шаг: превратить пробы в постоянный процесс.",use:"У вас есть рабочие сценарии. Следующий шаг: передать их команде и соединить в систему."},
+vTop:" Время забирают прежде всего: {t}. Начните с первой задачи списка.",vWeak:" Слабее всего сейчас: {a}. С этого стоит начать разговор на разборе.",
+kHours:"часов рутины в год",kCost:"стоит эта рутина в год",kReady:"готовность к ИИ",
+hoursNote:"Расчёт по вашим цифрам: часы в неделю × 48 рабочих недель × стоимость часа. Это вся рутина по отмеченным задачам, а не обещанная экономия.",
+moreT:"Это первая часть карты. Сделайте её полной",moreX:{biz:"Ещё 5-7 минут: продажи, финансы, команда, безопасность данных. Добавятся оценка готовности по шести зонам, находки с решениями и налоговые сроки по вашим странам.",work:"Ещё 2 минуты: инструмент, шаблоны, проверка, данные клиентов. Добавятся оценка готовности, находки и подходящий тариф курса."},moreB:"Углубить анализ",
+alsoT:"Что ещё мы делаем",whyL:"Почему вам:",order:"Обсудить",
+sol:{
+fin:{n:"ИИ в финансовом учёте",x:"Рутину с первичкой делает ИИ, бухгалтер проверяет исключения.",l:["Приём и распознавание документов","Поиск дублей и сверка с выпиской","Кабинет бухгалтера и проводки в QuickBooks"],f:"Пилот на ваших реальных документах",p:"После разбора"},
+sales:{n:"ИИ в продажах",x:"Каждый звонок оценивается по вашему чек-листу, с цитатой и временем в записи.",l:["Заявки под угрозой и причины отказов","Динамика по каждому менеджеру","План на неделю: кто, что, к какому сроку"],f:"Начинаем с разбора 50 звонков",p:"Первый разбор бесплатно"},
+agents:{n:"ИИ-агенты под ваш процесс",x:"Соединяем данные и автоматизируем один процесс с понятной метрикой.",l:["Ответы на заявки и сбор вводных","Черновики предложений по вашему прайсу","Сводки из CRM и учётной системы"],f:"Первый рабочий контур: ориентир 6-8 недель",p:"После разбора"},
+personal:{n:"Личный ИИ-ассистент Гермес",x:"Живёт в Telegram, помнит ваши проекты и договорённости, понимает голосовые.",l:["Утром план дня, вечером что сделано и что висит","Протоколы встреч и черновики ответов","Версия для команды: ассистент каждому, до 5 человек, и общая база знаний"],f:"Личный: запуск за 3-5 дней. Для команды: 7-10 дней. Подписка на модель и сервер отдельно",p:"490 € личный, 990 € для команды"},
+team:{n:"Обучение команды: «Цифровая команда»",x:"Сотрудники собирают ИИ-ассистентов на данных компании и встраивают их в ежедневную работу.",l:["Инструкции и рабочий контекст под каждую роль","Регламенты и наработки компании как основа ответов","Материалы и план развития после курса"],f:"6 онлайн-встреч по 2-3 часа, до 10 человек",p:"5 555 €"},
+course:{n:"Обучение бухгалтеров: «ИИ для бухгалтера»",x:"Месяц учёта группы компаний с ИИ: от первого счёта до отчёта собственнику.",l:["18 уроков и файлы для практики","Реестры, сверки, отчёты, ответы аудитору","Правила проверки и работы с данными"],f:"Старт 8 января, три тарифа",p:"от 550 $"},
+fv:{n:"Mg FinView",x:"Один отчёт по группе поверх ваших учётных систем.",l:["Сводная отчётность и денежный поток","Проверки: дубли, расчёты внутри группы, налоги","Календарь сроков с напоминаниями"],f:"Работает с QuickBooks, Zoho, 1С, Excel",p:"от 500 USD в месяц"},
+out:{n:"Бухгалтер на аутсорсе: одно окно",x:"Учёт, налоги и отчётность ведёт Mg Accounting. У вас один контакт на все компании.",l:["Учёт и сроки по каждой компании","Связь с аудитором и банком по документам","Отчёт собственнику понятным языком"],f:"Подключаем после проверки текущего учёта",p:"После разбора"}},
+pilot:"Запустить пилот: {s}",second:"Подключить следующее решение: {s}",callStep:"Пройти бесплатный разбор карты и выбрать один процесс для пилота",
+prOff:"Курс «ИИ для бухгалтера»: три тарифа",tarRec:"Подходит вам",tarB:"Выбрать",
+tar:{self:["Самостоятельный","Все материалы курса"],group:["Базовый","Все материалы курса, чат участников, 4 вебинара с разбором и ответами на вопросы"],pers:["Премиум","Всё из Базового и 2 личные сессии: настраиваем ваш ИИ под ваши задачи"]},
+secPpl:"Кто с вами работает",ppl:[["Стас Жуковец","Основатель Mg Accounting. Проводит разбор карты, отвечает за задачи бизнеса и обучение."],["Михаил Зеленин","ИТ-предприниматель. Разработка и внедрение систем, Mg FinView."],["Галина Дубова","Операционный директор Mg, международный бухгалтер, опыт более 15 лет. Ведёт вебинары курса."]],
+ctaT:"Разберём вашу карту вместе: 30 минут, бесплатно",ctaX:"Стас пройдёт с вами по карте и поможет выбрать один процесс для старта. Вы уйдёте с понятным первым шагом.",ctaB:"Записаться на разбор в Telegram",ctaS:"Откроется чат с @stanistar888, краткие итоги карты уже будут в сообщении.",callShort:"Разобрать карту со Стасом",
+callMsg:"Здравствуйте, Стас! У меня готова карта внедрения ИИ, хочу бесплатный разбор на 30 минут.",mRole:"Кто я",mTasks:"Задачи",mHours:"Часов в неделю",mWeak:"Слабые зоны",
+eyebrow:"Бесплатно · 3 минуты",h1:"Персональный план внедрения ИИ",
+lead:"Для вашего бизнеса или для вашей работы. Отметьте, что отнимает время. План покажет, какие задачи отдать ИИ, что проверять самому и в каком порядке идти. ",
+leadPromo:" После анкеты вы получите промокод на 20% скидки на курс ИИ для бухгалтеров.",
+s1:"Ответы на вопросы",s2:"План и готовые запросы",s3:"Бесплатный разбор",
+qPath:"Для чего нужен план",paths:{biz:"Для бизнеса",work:"Для моей работы"},
+qTasks:"Какие задачи отнимают больше всего времени",hTasks:"Отметьте три-пять главных. По каждой в плане будет готовый запрос для ИИ.",
+qLevel:"Как вы пользуетесь ИИ сейчас",levels:{no:"Пока не пользуюсь",try:"Пробую в чате",use:"Есть рабочие сценарии"},
+qStops:"Что мешает использовать ИИ",stops:{start:"Непонятно, с чего начать",data:"Страшно за данные",err:"ИИ ошибается",time:"Нет времени разбираться",team:"Команда не умеет или не хочет"},
+tasks:{doc:"Первичка: счета, чеки, акты",mail:"Переписка с клиентами и поставщиками",meet:"Встречи, протоколы, поручения",plan:"Планы, задачи, напоминания",know:"Вопросы сотрудников, поиск документов",call:"Контроль звонков и качества продаж",report:"Отчёты собственнику и руководителям",bank:"Сверка банка и платежей",contract:"Договоры",sales:"Заявки и коммерческие предложения",audit:"Запросы аудитора и банка",tax:"Вопросы по налогам и срокам",close:"Закрытие месяца"},
+plan:{
+doc:["Собирает счета и чеки в одну таблицу: дата, номер, поставщик, валюта, сумма к оплате, имя файла.","Сумму и получателя по исходному документу, особенно авансы и похожие названия компаний.","Собери реестр по приложенным счетам: дата, номер, поставщик, покупатель, валюта, сумма к оплате, имя файла. Если данных нет или они читаются неоднозначно, не угадывай: напиши «проверить» и объясни почему."],
+mail:["Готовит черновики ответов и напоминаний о документах и оплате.","Имена, суммы, сроки и обещания. Отправляете вы сами.","Напиши короткий вежливый ответ на это письмо. Используй только факты из письма и моих заметок ниже. Чего не хватает для ответа, вынеси отдельным списком вопросов ко мне."],
+meet:["Превращает запись или заметки встречи в протокол и список поручений.","Кто за что отвечает и сроки: договорённость должна прозвучать на встрече.","Сделай из этих заметок протокол: решения, поручения (кто, что, к какому сроку), открытые вопросы. Если срок или ответственный не назван, так и напиши."],
+plan:["Собирает задачи из переписки и заметок в план дня и напоминает о сроках.","Что важно сегодня и что можно отложить: приоритеты ставите вы.","Вот мои заметки и сообщения за день. Собери список задач: что сделать, для кого, к какому сроку. Отдельно покажи, что я обещал другим и что обещали мне. Если срок не назван, так и напиши."],
+know:["Отвечает на вопросы сотрудников по вашим регламентам, прайсам и образцам.","Что ответ взят из действующего документа, а не из старой версии.","Ответь на вопрос только по приложенным документам. Укажи файл и раздел, откуда взят ответ. Если ответа в документах нет, напиши «в документах нет» и подскажи, у кого уточнить."],
+call:["Оценивает разговор по чек-листу и показывает цитату к каждому пункту.","Спорные оценки: послушайте этот отрывок сами, прежде чем говорить с менеджером.","Оцени расшифровку звонка по чек-листу ниже. По каждому пункту: выполнен или нет, цитата, время в записи. В конце напиши, почему клиент не купил, только по его словам."],
+report:["Объясняет цифры словами: что изменилось к прошлому месяцу и на какие строки смотреть.","Каждую цифру в тексте по самому отчёту. Считает таблица, ИИ объясняет.","Сравни два отчёта за два месяца. Назови пять самых больших изменений, по каждому дай строку отчёта и обе цифры. Причину не придумывай: если её нет в данных, сформулируй вопрос бухгалтеру."],
+bank:["Предлагает, какой платёж закрывает какой счёт, и выделяет непонятные строки.","Частичные оплаты, один платёж за несколько счетов, курсовые разницы и комиссии.","Сопоставь выписку со списком открытых счетов. Сделай таблицу: платёж, счёт, сумма, уверенность. Спорные строки вынеси отдельно и напиши, какой документ нужен, чтобы их закрыть."],
+contract:["Находит в договоре сроки, суммы, штрафы, автопродление и условия выхода.","Пункты, на которые ИИ сослался. Решение о подписании за вами и юристом.","Выпиши из договора: стороны, предмет, сумму и порядок оплаты, сроки, штрафы, автопродление, условия расторжения. По каждой строке укажи номер пункта и цитату. Чего в договоре нет, отметь."],
+sales:["Разбирает входящие заявки и готовит черновик предложения по вашему образцу.","Цены, сроки и состав работ: их берёт из вашего прайса, не придумывает.","Вот заявка клиента, мой прайс и образец предложения. Подготовь черновик по образцу. Цены и сроки бери только из прайса. Чего не хватает, вынеси вопросами к клиенту."],
+audit:["Раскладывает запрос на пункты и подсказывает, какие документы приложить к каждому.","Что ответ подтверждён документом и не раскрывает лишнего.","Разбей этот запрос на пункты. По каждому: что просят, какие документы из моего списка подходят, чего не хватает. Затем подготовь черновик ответа со ссылками на документы."],
+tax:["Ищет первоисточники: закон, разъяснение налоговой, официальный календарь.","Дату и страну документа, и что правило относится к вашей ситуации.","Найди официальный источник по вопросу ниже. Дай ссылку, дату, цитату и страну. Отдельно напиши, при каких условиях правило не действует. Если официального источника нет, так и скажи."],
+close:["Ведёт список шагов закрытия, собирает, чего не хватает, и готовит письма о недостающих документах.","Итоги сверок и право закрыть период: это решаете вы.","Составь список шагов закрытия месяца для моей компании по описанию ниже: шаг, ответственный, документ, срок. Затем сравни с тем, что уже готово, и покажи, что держит закрытие."]},
+does:"ИИ делает:",checks:"Проверяете вы:",prompt:"Готовый запрос",copy:"Скопировать",copied:"Скопировано",
+secTasks:"Какие задачи отдать ИИ",tasksNote:"Начните с первой. Дальше идите по порядку: сначала задачи, где ошибку легко заметить и исправить.",
+secStops:"Что мешает и как это решить",
+stopFix:{start:"Возьмите одну задачу из плана и один готовый запрос. Вторую добавляйте, когда первая даёт нужный результат.",
+data:"Составьте список: что можно передавать ИИ, что только без имён и реквизитов, что нельзя совсем. Проверьте в настройках сервиса, используются ли ваши данные для обучения модели.",
+err:"Просите ИИ показывать источник каждой цифры и отмечать спорное. Итоги считайте в таблице, а ответ сверяйте с документом.",
+time:"Выделите полчаса в неделю на одну задачу, которую всё равно делаете. Её и поручите ИИ.",
+team:"Начните с одного человека, которому это интересно, и с его реальной задачи. Готовый пример убеждает команду лучше приказа."},
+secAiRoad:"План внедрения по шагам",aiWhen:["Первые 30 дней","1-3 месяца","3-6 месяцев"],aiHead:["Одна задача работает","ИИ в ежедневной работе","Система, а не проба"],
+a:{no:["Выбрать один ИИ-сервис и рассказать ему о вашей работе: чем занимаетесь и что делать только с вашим подтверждением"],try:["Превратить разовые чаты в один постоянный сценарий: одна инструкция и один образец результата"],use:["Записать сценарии, которые уже работают, чтобы их мог повторить другой человек"],
+first:"Поручить ИИ первую задачу: {t}",check:"Первые недели сверять каждый результат с исходником и записывать ошибки",data:"Решить, какие документы можно передавать ИИ",
+next:"Добавить задачи: {t}",nextNone:"Выбрать вторую задачу и пройти тот же путь",tpl:"Сохранить удачные запросы как шаблоны",
+owner:"Назначить ответственного за ИИ и записать правила: какие данные передаём, кто проверяет",measure:"Сравнить время до и после, оставить то, что экономит",
+rest:"Подключить остальное: {t}",team:"Обучить команду на её собственных задачах",share:"Собрать свой набор шаблонов для новых клиентов и проектов"},
+prTitle:"Ваш промокод: 20% скидки на курс «ИИ для бухгалтера»",
+prText:"18 уроков и файлы для практики: первичка, сверки, закрытие месяца, отчёт собственнику, ответы аудитору. Старт 8 января.",
+prHow:"Действует до 31 декабря 2026 года включительно. Выберите тариф и назовите промокод в Telegram: @stanistar888.",
+prMsg:"Здравствуйте! Хочу на курс «ИИ для бухгалтера», тариф {n}.",
+qRole:"Кто вы",hRole:"От этого зависит, на чём сделать акцент в плане.",
+qCos:"Ваши компании",hCos:"По строке на каждую компанию: страна, где ведётся учёт и кто его ведёт.",
+cCountry:"Страна",cSystem:"Учётная система",cKeeper:"Кто ведёт учёт",addCo:"+ Добавить компанию",
+qPains:"Что мешает в финансах группы",hPains:"Отметьте всё, что знакомо.",qOps:"Сколько операций в месяц по всей группе",
+qContact:"Как с вами связаться",hContact:"Почта или Telegram. Карта откроется сразу на этой странице, её можно скачать в PDF.",
+phContact:"name@company.com или @telegram",build:"Получить карту",
+privacy:"План собирается из ваших ответов по правилам, которые составила команда Mg. Ответы видит только команда Mg.",
+errContact:"Укажите почту или Telegram.",errTasks:"Отметьте хотя бы одну задачу.",errSend:"Карта готова, но заявку отправить не удалось. Скачайте PDF или напишите нам.",
+mapEyebrow:"Mg DigitAI",pdf:"Скачать PDF",edit:"Изменить ответы",
+secGroup:"Ваша группа сегодня",secFind:"Где финансы группы теряют деньги и время",secRoad:"Порядок в финансах: основа для ИИ",secDl:"Ближайшие сроки по вашим юрисдикциям",secSvc:"Решения Mg под вашу карту",
+dlNote:"Сроки рассчитаны по календарю Mg FinView для финансового года по 31 декабря. Перед подачей проверьте у бухгалтера. Полный календарь: finview.greennovation.co/calendar",
+foot:"Mg DigitAI и Mg Accounting. Карта построена по ответам анкеты и носит рекомендательный характер.",
+title:"Карта внедрения ИИ в ваш бизнес",titleWork:"Карта внедрения ИИ в вашу работу",meta:"{role} · {date}",
+roles:{owner:"Собственник",cfo:"Финансовый директор",acc:"Главный бухгалтер",cons:"Консультант, веду клиентов",book:"Бухгалтер",other:"Другая профессия"},
+systems:{qbo:"QuickBooks",zoho:"Zoho Books",xero:"Xero","1c":"1С (FirstBit ERP)",excel:"Excel, таблицы",other:"Другая система",none:"Нет системы"},
+keepers:{own:"Свой бухгалтер",out:"Внешний бухгалтер",none:"Никто постоянно"},
+pains:{consol:"Сводим отчёты группы вручную в Excel",close:"Месяц закрывается дольше двух недель",deadlines:"Пропускаем или впритык успеваем сроки",
+cash:"Не видно деньги группы в одном месте",ic:"Расчёты между своими компаниями не сходятся",countries:"Бухгалтеры в разных странах, трудно управлять",
+late:"Собственник получает цифры поздно"},
+ops:{s:"До 300",m:"300-3000",l:"Больше 3000"},
+riskNone:"нет учётной системы",riskKeeper:"учёт никто не ведёт постоянно",
+f:{
+multiSys:["Разных учётных систем: {n}","Сводная отчётность группы собирается руками: каждый месяц копирование, сверка и риск ошибки при переносе."],
+noSys:["Без учётной системы: {n}","Учёт в таблицах или без системы: нет следа операций, ошибку трудно найти, проверку банк или аудитор не пройдёт."],
+noKeeper:["Без постоянного бухгалтера: {n}","Сроки и первичка держатся на памяти одного человека. Это прямой путь к штрафам."],
+jur:["Юрисдикций: {n}, сроков за 12 месяцев: {d}","В каждой стране свой календарь отчётов и налогов. Без единого календаря сроки ловят вручную."],
+consol:["Ручная консолидация","Отчёт по группе живёт в Excel, его собирает один человек, решения ждут закрытия месяца."],
+close:["Долгое закрытие месяца","Цифры приходят, когда менять уже поздно. Сверки и проверки делаются руками."],
+deadlines:["Сроки впритык","Пропущенный срок это штраф и риск для лицензии или банковского счёта."],
+cash:["Деньги группы не видны","Нет одной картины остатков и движения денег по всем компаниям и валютам."],
+ic:["Внутригрупповые расчёты не сходятся","Займы и счета между своими компаниями расходятся, консолидация искажается."],
+countries:["Бухгалтеры в разных странах","Разные стандарты, языки и качество. Управлять результатом трудно."],
+late:["Собственник видит цифры поздно","Решения принимаются по старым данным или по ощущениям."]},
+road:[["Первые 30 дней","Порядок в учёте"],["1-3 месяца","Группа в одном окне"],["3-6 месяцев","Команда работает быстрее"]],
+r:{sys:"Перевести на учётную систему: {n}",keeper:"Закрепить постоянного бухгалтера: {n}",out:"Передать учёт на аутсорс Mg Accounting: {c}",
+cal:"Собрать единый календарь сроков по всем юрисдикциям ({n})",base:"Проверить, что первичка и банк сходятся по каждой компании",
+fv1:"Подключить учётные системы и выгрузки к Mg FinView",fv2:"Сводная отчётность группы и денежный поток в одном окне",fv3:"Автоматические проверки: дубли, межгрупповые расчёты, налоги",fv4:"Напоминания о сроках в Telegram",
+t1:"Обучить бухгалтеров работе с ИИ на реальных задачах",t2:"Задавать вопросы по цифрам группы ассистенту Mg FinView",t3:"Регулярный разбор цифр группы раз в месяц"},
+asked:"Заявка отправлена, мы свяжемся."},
+en:{
+deepTitle:"Go deeper",deepHint:"Answer what applies to you: skipped questions do not count in the score.",buildDeep:"Build the full map",errDeep:"Answer at least one question.",
+qHours:"How much time these tasks take",hHours:"A rough figure is fine. The map uses it to show what the routine costs per year.",lHours:"Hours a week, total",lRate:"Cost of one hour",lCur:"Currency",
+gr:{co:"Your company",sales:"Sales",fin:"Source documents",ops:"Order and knowledge",team:"Team and AI",me:"Your work",ai:"Your work with AI"},grFin2:"Finance and accounting",
+q:{ind:["What the company does",{acc:"Accounting and consulting",serv:"Services",trade:"Trade",horeca:"Restaurants and cafes",build:"Construction and real estate",it:"IT",prod:"Manufacturing",etc:"Other"}],
+size:["Team size",{a:"1-5",b:"6-20",c:"21-50",d:"Over 50"}],
+goal:["What you want in six months",{time:"Free up my time",sales:"More sales without hiring",fin:"Finance in order",team:"A faster team"}],
+leads:["Enquiries per month",{a:"Up to 30",b:"30-100",c:"Over 100"}],
+crm:["Where enquiries live",{no:"In chats and spreadsheets",part:"CRM, but not everything",yes:"All in the CRM"}],
+speed:["How fast you answer an enquiry",{day:"It varies, sometimes a day",hour:"Within an hour",min:"Within 15 minutes"}],
+calls:["Who listens to sales calls",{no:"Nobody",some:"The manager, some of them",all:"We score all of them",na:"We have no calls"}],
+docs:["How source documents arrive",{chat:"Paper, photos in chats",mail:"Email and folders",sys:"Straight into the system"}],
+rules:["Where work rules are written",{head:"In people's heads",part:"Partly written",full:"Written and updated"}],
+files:["Where company files are",{mess:"Everyone has their own place",disk:"A shared drive",sys:"One system with access rights"}],
+use:["How many people in the team use AI",{no:"Nobody",some:"A few",most:"Most"}],
+learn:["Has the team been trained in AI",{no:"No",once:"Once",reg:"Regularly"}],
+policy:["Are there rules on what data may go to AI",{no:"No",oral:"Spoken only",full:"Written"}],
+accts:["Which accounts the team uses for AI",{own:"Personal ones",corp:"Company ones",na:"We do not use AI yet"}],
+resp:["Is someone responsible for AI",{no:"No",part:"In between other work",yes:"Yes, it is their job"}],
+clients:["How many companies or clients you handle",{a:"One",b:"2-5",c:"6 or more"}],
+wgoal:["What you want in six months",{time:"Free up time",more:"Handle more clients",money:"Earn more",keep:"Keep up with the profession"}],
+tool:["What you use",{no:"Nothing",free:"A free version",paid:"A paid plan"}],
+tpl:["Do you have your own prompt templates",{no:"I write from scratch",some:"A few",lib:"A library"}],
+chk:["How you check an AI answer",{eye:"By eye",doc:"Against the document",list:"With a checklist"}],
+cdata:["What you do with client data",{no:"Upload it as is",mask:"Remove names and bank details",agree:"Rules are agreed with the client"}],
+fmt:["How you prefer to learn",{self:"On my own",group:"In a group, with webinars",pers:"With personal set-up for my tasks"}]},
+areas:{sales:"Sales",fin:"Finance and accounting",ops:"Order and knowledge",team:"Team skills",data:"Data safety",mgmt:"Managing adoption",tool:"Tool",tpl:"Templates",chk:"Checking results",cdata:"Client data"},
+stage:["Just starting","A base is there","Ready to adopt"],
+fd:{crm:["Enquiries live in chats and spreadsheets","You cannot see how many came in and how many were lost. AI has nothing to work with.","Bring enquiries from all channels into one place."],
+speed:["A client may wait a day for an answer","While the enquiry waits, the person writes to others.","Put an AI agent on the first reply: it collects the details and hands over to a manager."],
+calls:["Nobody listens to the calls","The reasons for refusals stay in the calls and the manager never hears them.","Review 50 calls against your checklist."],
+docs:["Documents arrive on paper and in chats","They get lost and are typed in by hand, so the close comes later.","Take everything in through one channel: AI reads the document and looks for duplicates, the accountant checks."],
+rules:["Work rules live in people's heads","New people ask, answers differ, AI has no rules of yours to rely on.","Write down the five most common procedures and give them to the team assistant."],
+files:["Everyone keeps files in their own place","Finding a document depends on who is online today.","Build a shared base: price lists, forms, procedures, samples."],
+use:["The team does not use AI","Routine stays manual even if the owner already uses AI.","Train the team on its own tasks."],
+learn:["The team was never trained in AI","Everyone experiments alone and good methods are not passed on.","Run a workshop where everyone builds an assistant for their role."],
+policy:["No rules on what data may go to AI","An employee decides alone, and you are the last to know.","Write the rules on one page: what is allowed, what only without names, what never."],
+accts:["Work data sits in personal accounts","When an employee leaves, the AI chats and the data leave too.","Move the team to company accounts."],
+resp:["Nobody is responsible for AI","There are trials, but nobody takes them to a result.","Name one person, one metric and a review date."],
+tool:["You have not chosen a tool yet","Without a regular tool you start from zero each time.","Choose one service and set it up for your work."],
+tpl:["Prompts are written from scratch each time","Results vary: good today, poor tomorrow.","Save the prompts that worked and refine them."],
+chk:["AI answers are checked by eye","A confident mistake in an amount or a date goes unnoticed.","Keep a short checklist for each type of task."],
+cdata:["Client data is uploaded as is","It is a risk for you and for the client.","Remove names and bank details, agree the rules with the client."]},
+fixL:"What to do:",solL:"Mg solution:",
+secReady:"AI readiness by area",readyNote:"The score comes from your answers: each gives 0 to 2 points, an area shows its share of the maximum.",
+secFd:"What we found",
+verdict:{no:"You are at the start, and that is a good place: you can build it right from day one.",try:"You are already trying AI. The next step is to turn trials into a regular process.",use:"You have working routines. The next step is to pass them to the team and join them into a system."},
+vTop:" Most of the time goes to: {t}. Start with the first task on the list.",vWeak:" The weakest area now: {a}. It is a good place to start the review call.",
+kHours:"hours of routine a year",kCost:"cost of this routine a year",kReady:"AI readiness",
+hoursNote:"From your figures: hours a week × 48 working weeks × cost of an hour. This is all the routine in the tasks you ticked, not a promised saving.",
+moreT:"This is the first part of the map. Make it complete",moreX:{biz:"5-7 more minutes: sales, finance, team, data safety. You get a readiness score in six areas, findings with solutions and tax deadlines for your countries.",work:"2 more minutes: tool, templates, checks, client data. You get a readiness score, findings and the course plan that fits."},moreB:"Go deeper",
+alsoT:"What else we do",whyL:"Why for you:",order:"Discuss",
+sol:{
+fin:{n:"AI in accounting",x:"AI does the document routine, the accountant checks exceptions.",l:["Document intake and recognition","Duplicate search and bank matching","An accountant's workspace with posting to QuickBooks"],f:"A pilot on your real documents",p:"After the review"},
+sales:{n:"AI in sales",x:"Every call is scored against your checklist, with a quote and a time stamp.",l:["Enquiries at risk and reasons for refusals","Progress of each manager","A weekly plan: who, what, by when"],f:"We start with a review of 50 calls",p:"First review is free"},
+agents:{n:"AI agents for your process",x:"We connect the data and automate one process with a clear metric.",l:["Answers to enquiries and collecting details","Draft proposals from your price list","Summaries from the CRM and the accounting system"],f:"First working set-up: about 6-8 weeks",p:"After the review"},
+personal:{n:"Hermes, a personal AI assistant",x:"Lives in Telegram, remembers your projects and agreements, understands voice messages.",l:["A day plan in the morning, what is done and pending in the evening","Meeting minutes and draft replies","Team version: an assistant for each of up to 5 people and a shared knowledge base"],f:"Personal: live in 3-5 days. Team: 7-10 days. Model subscription and server are separate",p:"€490 personal, €990 for a team"},
+team:{n:"Team training: \"Digital team\"",x:"Employees build AI assistants on company data and use them in daily work.",l:["Instructions and context for each role","Company procedures as the base for answers","Materials and a development plan after the course"],f:"6 online sessions of 2-3 hours, up to 10 people",p:"€5,555"},
+course:{n:"Accountant training: \"AI for Accountants\"",x:"A month of group accounting with AI: from the first invoice to the owner's report.",l:["18 lessons and practice files","Registers, reconciliations, reports, replies to auditors","Rules for checking and for data"],f:"Starts on 8 January, three plans, in Russian",p:"from $550"},
+fv:{n:"Mg FinView",x:"One group report on top of your accounting systems.",l:["Group reporting and cash flow","Checks: duplicates, intercompany, taxes","A deadline calendar with reminders"],f:"Works with QuickBooks, Zoho, 1C, Excel",p:"from USD 500 a month"},
+out:{n:"Outsourced accountant: one window",x:"Mg Accounting keeps the books, taxes and filings. You have one contact for all companies.",l:["Books and deadlines for each company","Documents for the auditor and the bank","An owner's report in plain language"],f:"We start after a check of the current books",p:"After the review"}},
+pilot:"Start a pilot: {s}",second:"Add the next solution: {s}",callStep:"Take the free map review and choose one process for a pilot",
+prOff:"The course \"AI for Accountants\": three plans",tarRec:"Fits you",tarB:"Choose",
+tar:{self:["Self-study","All course materials"],group:["Basic","All course materials, a participants' chat, 4 webinars with reviews and answers"],pers:["Premium","Everything in Basic and 2 personal sessions: we set up your AI for your tasks"]},
+secPpl:"Who works with you",ppl:[["Stas Zhukovets","Founder of Mg Accounting. Runs the map review, business tasks and training."],["Mikhail Zelenin","IT entrepreneur. Builds and launches the systems, Mg FinView."],["Galina Dubova","COO of Mg, international accountant with over 15 years of experience. Runs the course webinars."]],
+ctaT:"Let us review your map together: 30 minutes, free",ctaX:"Stas goes through the map with you and helps choose one process to start with. You leave with a clear first step.",ctaB:"Book the review in Telegram",ctaS:"A chat with @stanistar888 opens with a short summary of your map in the message.",callShort:"Review the map with Stas",
+callMsg:"Hello Stas! My AI adoption map is ready, I would like the free 30-minute review.",mRole:"My role",mTasks:"Tasks",mHours:"Hours a week",mWeak:"Weak areas",
+eyebrow:"Free · 3 minutes",h1:"Your personal AI adoption plan",
+lead:"For your business or for your own work. Tick what takes your time. The plan shows which tasks to give to AI, what to check yourself and in what order to go. ",
+leadPromo:" After the questions you get a promo code for 20% off our AI course for accountants.",
+s1:"A few questions",s2:"Plan and ready prompts",s3:"Free review call",
+qPath:"What the plan is for",paths:{biz:"For my business",work:"For my own work"},
+qTasks:"Which tasks take most of your time",hTasks:"Tick the top three to five. The plan has a ready AI prompt for each.",
+qLevel:"How you use AI now",levels:{no:"Not yet",try:"Trying it in a chat",use:"I have working routines"},
+qStops:"What keeps you from using AI",stops:{start:"Not sure where to start",data:"Worried about data",err:"AI makes mistakes",time:"No time to figure it out",team:"The team cannot or will not use it"},
+tasks:{doc:"Source documents: invoices, receipts",mail:"Emails with clients and suppliers",meet:"Meetings, minutes, action items",plan:"Plans, tasks, reminders",know:"Staff questions, finding documents",call:"Sales calls and quality control",report:"Reports for owners and managers",bank:"Bank and payment reconciliation",contract:"Contracts",sales:"Enquiries and proposals",audit:"Auditor and bank requests",tax:"Tax and deadline questions",close:"Month-end close"},
+plan:{
+doc:["Puts invoices and receipts into one table: date, number, supplier, currency, amount due, file name.","The amount and the recipient against the document, above all advances and similar company names.","Build a register from the attached invoices: date, number, supplier, buyer, currency, amount due, file name. If something is missing or unclear, do not guess: write \"check\" and say why."],
+mail:["Drafts replies and reminders about documents and payments.","Names, amounts, dates and promises. You press send.","Write a short polite reply to this email. Use only facts from the email and my notes below. List separately what you need from me to answer fully."],
+meet:["Turns a recording or notes into minutes and action items.","Who is responsible and by when: it must have been said at the meeting.","Turn these notes into minutes: decisions, actions (who, what, by when), open questions. If a date or a person was not named, say so."],
+plan:["Turns messages and notes into a day plan and reminds you of dates.","What matters today and what can wait: you set the priorities.","Here are my notes and messages for the day. Make a task list: what to do, for whom, by when. Show separately what I promised and what was promised to me. If no date was named, say so."],
+know:["Answers staff questions from your procedures, price lists and samples.","That the answer comes from the current document, not an old version.","Answer the question using only the attached documents. Name the file and section. If the answer is not there, write \"not in the documents\" and suggest who to ask."],
+call:["Scores a call against a checklist and quotes the call for each item.","Disputed scores: listen to that part yourself before talking to the manager.","Score this call transcript against the checklist below. For each item: done or not, a quote, the time. At the end say why the client did not buy, using only their words."],
+report:["Explains the figures in words: what changed since last month and which lines to look at.","Every figure in the text against the report. The spreadsheet calculates, AI explains.","Compare these two monthly reports. Name the five largest changes, with the report line and both figures for each. Do not invent reasons: if the data has none, write a question for the accountant."],
+bank:["Suggests which payment settles which invoice and marks unclear lines.","Part payments, one payment for several invoices, exchange differences and fees.","Match the bank statement to the list of open invoices. Make a table: payment, invoice, amount, confidence. List doubtful lines separately and say which document would settle each."],
+contract:["Finds dates, amounts, penalties, automatic renewal and exit terms.","The clauses AI refers to. Signing is up to you and your lawyer.","Extract from this contract: parties, subject, amount and payment terms, dates, penalties, automatic renewal, termination. Give the clause number and a quote for each. Mark what the contract does not cover."],
+sales:["Sorts incoming enquiries and drafts a proposal from your template.","Prices, dates and scope: they come from your price list and are not invented.","Here are a client enquiry, my price list and a sample proposal. Draft a proposal like the sample. Take prices and dates only from the price list. Turn anything missing into questions for the client."],
+audit:["Splits a request into items and suggests documents for each.","That each answer is backed by a document and does not disclose too much.","Split this request into items. For each: what is asked, which documents from my list fit, what is missing. Then draft a reply that refers to the documents."],
+tax:["Looks for primary sources: the law, tax authority guidance, the official calendar.","The date and country of the source, and that the rule fits your case.","Find the official source for the question below. Give the link, date, quote and country. Say separately when the rule does not apply. If there is no official source, say so."],
+close:["Keeps the list of closing steps, collects what is missing and drafts requests for documents.","Reconciliation results and the decision to close the period are yours.","Make a list of month-end steps for my company from the description below: step, owner, document, due date. Then compare it with what is done and show what holds up the close."]},
+does:"AI does:",checks:"You check:",prompt:"Ready prompt",copy:"Copy",copied:"Copied",
+secTasks:"Which tasks to give to AI",tasksNote:"Start with the first one, then follow the order: tasks where a mistake is easy to spot and fix come first.",
+secStops:"What gets in the way and how to solve it",
+stopFix:{start:"Take one task from the plan and one ready prompt. Add the second task when the first gives the result you need.",
+data:"Make a list: what may be shared with AI, what only without names and bank details, what never. Check in the service settings whether your data is used to train the model.",
+err:"Ask AI to show the source of every figure and to mark doubts. Calculate totals in a spreadsheet and check the answer against the document.",
+time:"Set aside half an hour a week for one task you do anyway. Give that one to AI.",
+team:"Start with one person who is interested and with their real task. A working example convinces a team better than an order."},
+secAiRoad:"Adoption plan, step by step",aiWhen:["First 30 days","1-3 months","3-6 months"],aiHead:["One task works","AI in daily work","A system, not a trial"],
+a:{no:["Choose one AI service and tell it about your work: what you do and what needs your approval"],try:["Turn one-off chats into one regular routine: one instruction and one sample result"],use:["Write down the routines that already work so that someone else can repeat them"],
+first:"Give AI the first task: {t}",check:"For the first weeks check every result against the source and write down mistakes",data:"Decide which documents may be shared with AI",
+next:"Add tasks: {t}",nextNone:"Choose a second task and go the same way",tpl:"Save good prompts as templates",
+owner:"Name a person responsible for AI and write the rules: what data is shared, who checks",measure:"Compare time before and after, keep what saves it",
+rest:"Add the rest: {t}",team:"Train the team on its own tasks",share:"Build your own set of templates for new clients and projects"},
+prTitle:"Your promo code: 20% off the course \"AI for Accountants\"",
+prText:"18 lessons and practice files: source documents, reconciliations, month-end close, owner's report, replies to auditors. Starts on 8 January. The course is in Russian.",
+prHow:"Valid until 31 December 2026 inclusive. Choose a plan and give the code in Telegram: @stanistar888.",
+prMsg:"Hello! I would like to join the course \"AI for Accountants\", plan {n}.",
+qRole:"Your role",hRole:"It sets the focus of the plan.",
+qCos:"Your companies",hCos:"One row per company: country, where the books are kept and who keeps them.",
+cCountry:"Country",cSystem:"Accounting system",cKeeper:"Who keeps the books",addCo:"+ Add a company",
+qPains:"What gets in the way in group finance",hPains:"Tick everything that sounds familiar.",qOps:"Transactions per month across the group",
+qContact:"How to reach you",hContact:"Email or Telegram. The map opens right away on this page and can be saved as a PDF.",
+phContact:"name@company.com or @telegram",build:"Get the map",
+privacy:"The plan is built from your answers by rules the Mg team wrote. Only the Mg team sees the answers.",
+errContact:"Enter an email or Telegram.",errTasks:"Tick at least one task.",errSend:"The map is ready, but the request was not sent. Download the PDF or write to us.",
+mapEyebrow:"Mg DigitAI",pdf:"Download PDF",edit:"Change answers",
+secGroup:"Your group today",secFind:"Where group finance loses money and time",secRoad:"Finance in order: the base for AI",secDl:"Next deadlines in your jurisdictions",secSvc:"Mg solutions for your map",
+dlNote:"Deadlines come from the Mg FinView calendar for a financial year ending 31 December. Check with your accountant before filing. Full calendar: finview.greennovation.co/calendar",
+foot:"Mg DigitAI and Mg Accounting. The map follows your answers and is a recommendation.",
+title:"AI adoption map for your business",titleWork:"AI adoption map for your work",meta:"{role} · {date}",
+roles:{owner:"Owner",cfo:"CFO",acc:"Chief accountant",cons:"Consultant with clients",book:"Accountant",other:"Another profession"},
+systems:{qbo:"QuickBooks",zoho:"Zoho Books",xero:"Xero","1c":"1C (FirstBit ERP)",excel:"Excel, spreadsheets",other:"Another system",none:"No system"},
+keepers:{own:"In-house accountant",out:"External accountant",none:"Nobody on a regular basis"},
+pains:{consol:"Group reports are merged by hand in Excel",close:"Month-end close takes over two weeks",deadlines:"Deadlines are missed or met at the last minute",
+cash:"No single view of the group's cash",ic:"Balances between our own companies do not match",countries:"Accountants in different countries are hard to manage",
+late:"The owner gets the figures late"},
+ops:{s:"Up to 300",m:"300-3000",l:"Over 3000"},
+riskNone:"no accounting system",riskKeeper:"nobody keeps the books regularly",
+f:{
+multiSys:["Different accounting systems: {n}","Group reporting is assembled by hand: copying, matching and transfer errors every month."],
+noSys:["No accounting system: {n}","Spreadsheets or nothing: no audit trail, errors are hard to find, a bank or auditor review fails."],
+noKeeper:["No regular accountant: {n}","Deadlines and documents depend on one person's memory. A direct path to penalties."],
+jur:["Jurisdictions: {n}, deadlines in 12 months: {d}","Each country has its own filing and tax calendar. Without one calendar deadlines are tracked by hand."],
+consol:["Manual consolidation","The group report lives in Excel, one person builds it, decisions wait for the close."],
+close:["Slow month-end close","Figures arrive when it is too late to act. Reconciliations are manual."],
+deadlines:["Deadlines at the last minute","A missed deadline means a penalty and a risk to a licence or a bank account."],
+cash:["Group cash is not visible","No single picture of balances and cash flow across companies and currencies."],
+ic:["Intercompany balances do not match","Loans and invoices between own companies diverge and distort consolidation."],
+countries:["Accountants in many countries","Different standards, languages and quality. Hard to manage the result."],
+late:["The owner sees figures late","Decisions rest on old data or gut feeling."]},
+road:[["First 30 days","Books in order"],["1-3 months","The group in one window"],["3-6 months","A faster team"]],
+r:{sys:"Move to an accounting system: {n}",keeper:"Assign a regular accountant: {n}",out:"Outsource the books to Mg Accounting: {c}",
+cal:"Build one deadline calendar for all jurisdictions ({n})",base:"Check that documents and bank match for every company",
+fv1:"Connect accounting systems and exports to Mg FinView",fv2:"Group reporting and cash flow in one window",fv3:"Automatic checks: duplicates, intercompany, taxes",fv4:"Deadline reminders in Telegram",
+t1:"Train accountants to use AI on real tasks",t2:"Ask the Mg FinView assistant about the group's figures",t3:"A monthly review of the group's figures"},
+asked:"Request sent, we will be in touch."}};
+
+var lang=/[?&]lang=en/.test(location.search)?"en":"ru",path="biz",role="owner",tasks={},level="no",stops={},pains={},ops="",cos=[],ans={},deep=false,last=null;
+function T(){return I[lang]}
+function $(id){return document.getElementById(id)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function fill(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]})}
+function cname(c){return D.countries[c]?D.countries[c][lang]:EXTRA[c][lang]}
+function list(a){return a.join(", ")}
+
+/* ---------- сроки: тот же расчёт, что в календаре (calendar.html), год по 31 декабря ---------- */
+function utc(y,m,d){return new Date(Date.UTC(y,m,d))}
+function lastDay(y,m){return new Date(Date.UTC(y,m+1,0)).getUTCDate()}
+function addMonths(dt,n){var y=dt.getUTCFullYear(),m=dt.getUTCMonth()+n,d=dt.getUTCDate();var ny=y+Math.floor(m/12),nm=((m%12)+12)%12;return utc(ny,nm,Math.min(d,lastDay(ny,nm)))}
+function addDays(dt,n){return new Date(dt.getTime()+n*86400000)}
+function periodEnds(base,fyM,year){var out=[],m;
+  if(base==="fy")out.push(utc(year,fyM-1,lastDay(year,fyM-1)));
+  else if(base==="quarter")[2,5,8,11].forEach(function(mm){out.push(utc(year,mm,lastDay(year,mm)))});
+  else for(m=0;m<12;m++)out.push(utc(year,m,lastDay(year,m)));
+  return out}
+function dueDates(rule,fyM,from,to){var res=[],y,y0=from.getUTCFullYear()-2,y1=to.getUTCFullYear()+1;
+  for(y=y0;y<=y1;y++){
+    if(rule.kind==="fixed"){rule.months.forEach(function(mm){res.push({due:utc(y,mm-1,rule.day)})})}
+    else periodEnds(rule.base,fyM,y).forEach(function(end){
+      if(rule.kind==="after")res.push({due:addDays(addMonths(end,rule.months),rule.days)});
+      else [].concat(rule.months).forEach(function(mo){res.push({due:utc(end.getUTCFullYear(),end.getUTCMonth()+mo,rule.day)})});
+    });
+  }
+  return res.filter(function(r){return r.due>=from&&r.due<=to})}
+function today(){var n=new Date();return utc(n.getFullYear(),n.getMonth(),n.getDate())}
+function deadlines(countries){var from=today(),to=addMonths(from,12),ev=[];
+  D.items.forEach(function(it){
+    if(countries.indexOf(it.country)<0||it.status==="unconfirmed"||it.rule.kind==="rolling")return;
+    if(it.requires&&it.requires!=="vat")return;
+    dueDates(it.rule,12,from,to).forEach(function(r){ev.push({it:it,due:r.due})});
+  });
+  return ev.sort(function(a,b){return a.due-b.due||a.it.country.localeCompare(b.it.country)})}
+
+/* ---------- правила карты: всё считает код из ответов ---------- */
+function analyse(){
+  var t=T(),uniq=function(a){return a.filter(function(v,i){return a.indexOf(v)===i})};
+  var countries=uniq(cos.map(function(x){return x.c}));
+  var sysReal=uniq(cos.map(function(x){return x.s}).filter(function(s){return s!=="none"&&s!=="excel"}));
+  var noSys=cos.filter(function(x){return x.s==="none"||x.s==="excel"});
+  var noKeep=cos.filter(function(x){return x.k==="none"});
+  var weak=function(x){return x.k==="none"||x.s==="none"||x.s==="excel"};
+  var mgHere=uniq(cos.filter(function(x){return MG_JUR.indexOf(x.c)>=0&&(weak(x)||(x.k==="out"&&(pains.countries||pains.deadlines)))}).map(function(x){return x.c}));
+  var names=function(a){return list(uniq(a.map(function(x){return cname(x.c)})))};
+  var ev=deadlines(countries.filter(function(c){return D.countries[c]}));
+  var F=[],R=[[],[],[]],S={},add=function(k,why){(S[k]=S[k]||[]).push(why)};  /* S: причины для FinView и аутсорса */
+  var p=function(k){return !!pains[k]};
+  if(sysReal.length+(noSys.length?1:0)>1){F.push(["hi",t.f.multiSys,{n:sysReal.length+(noSys.length?1:0)}]);add("fv",t.f.multiSys[0].replace("{n}",sysReal.length+(noSys.length?1:0)))}
+  if(noSys.length){F.push(["hi",t.f.noSys,{n:names(noSys)}]);R[0].push(fill(t.r.sys,{n:names(noSys)}))}
+  if(noKeep.length){F.push(["hi",t.f.noKeeper,{n:names(noKeep)}]);R[0].push(fill(t.r.keeper,{n:names(noKeep)}))}
+  if(mgHere.length){R[0].push(fill(t.r.out,{c:list(mgHere.map(cname))}));add("out",list(mgHere.map(cname)))}
+  if(countries.length>1){F.push(["mid",t.f.jur,{n:countries.length,d:ev.length}]);R[0].push(fill(t.r.cal,{n:countries.length}));add("fv",fill(t.f.jur[0],{n:countries.length,d:ev.length}))}
+  R[0].push(t.r.base);
+  ["consol","close","deadlines","cash","ic","countries","late"].forEach(function(k){if(p(k))F.push([k==="countries"?"mid":"hi",t.f[k],{}])});
+  if(p("consol")||p("close")||p("cash")||p("ic")||p("late")||cos.length>1){R[1].push(t.r.fv1,t.r.fv2);if(p("close")||p("ic")||cos.length>2)R[1].push(t.r.fv3);if(p("deadlines")||countries.length>1)R[1].push(t.r.fv4)}
+  ["consol","close","cash","ic","late","deadlines"].forEach(function(k){if(p(k))add("fv",t.f[k][0])});
+  if(p("deadlines")&&mgHere.length)add("out",t.f.deadlines[0]);
+  if(p("countries")){add("out",t.f.countries[0]);R[2].push(t.r.t1)}
+  if(stops.team||p("close")||role==="acc")R[2].push(t.r.t1);
+  if(p("late")||role==="owner"||role==="cfo")R[2].push(t.r.t2,t.r.t3);
+  if(!R[1].length)R[1].push(t.r.fv1,t.r.fv2);
+  if(!R[2].length)R[2].push(t.r.t1);
+  R=R.map(uniq);
+  return {countries:countries,systems:uniq(cos.map(function(x){return x.s})),ev:ev,F:F,R:R,S:S}}
+/* план внедрения ИИ: задачи в порядке TASKS, шаги по уровню, помехам и пути */
+function picked(keys,on){return keys.filter(function(k){return !!on[k]})}
+/* готовность по зонам: доля набранных баллов, зоны без ответов не показываем */
+function ready(){var out=[],A=AREAS[path];
+  Object.keys(A).forEach(function(z){var got=0,max=0;A[z].forEach(function(q){var v=SCORE[q][ans[q]];if(v!=null){got+=v;max+=2}});
+    if(z==="fin"){var n=picked(PAINS,pains).length;if(n||cos.length){got+=n>2?0:n?1:2;max+=2}
+      if(cos.length){got+=cos.some(function(x){return x.k==="none"||x.s==="none"||x.s==="excel"})?0:2;max+=2}}
+    if(max)out.push([z,Math.round(got/max*100)])});
+  return out}
+function weak(R){return R.filter(function(x){return x[1]<50}).sort(function(a,b){return a[1]-b[1]})}
+function found(){return Object.keys(T().fd).filter(function(k){return DEEP[path].some(function(g){return g[1].indexOf(k)>=0})&&ans[k]!=null&&SCORE[k][ans[k]]===0})}
+/* решения по числу причин из ответов; при равенстве порядок SOLS */
+function solutions(a){var t=T(),biz=path==="biz",S={},add=function(k,why,w){if(!k)return;S[k]=S[k]||{w:0,y:[]};S[k].w+=w||1;if(why&&S[k].y.indexOf(why)<0)S[k].y.push(why)};
+  if(deep)found().forEach(function(k){add(FD_SOL[k],t.fd[k][0],2)});
+  picked(TASKS,tasks).forEach(function(k){add(!biz&&WORK_COURSE.indexOf(k)>=0?"course":TASK_SOL[k],t.tasks[k])});
+  if(biz&&stops.team)add("team",t.stops.team,2);
+  if(!biz&&role!=="other")add("course",t.roles[role],2);
+  if(biz&&role==="acc")add("course",t.roles.acc);
+  if(deep&&biz){Object.keys(a.S).forEach(function(k){a.S[k].slice(0,3).forEach(function(y){add(k,y)})});
+    add({time:"personal",sales:"sales",fin:"fin",team:"team"}[ans.goal],ans.goal&&t.q.goal[1][ans.goal],2);
+    if(ans.leads==="c")add("agents",t.q.leads[0]+": "+t.q.leads[1].c.toLowerCase());
+    if(ans.ind==="horeca")add("fin",t.q.ind[1].horeca);if(ans.ind==="acc")add("course",t.q.ind[1].acc)}
+  var ks=SOLS.filter(function(k){return S[k]}).sort(function(x,y){return S[y].w-S[x].w||SOLS.indexOf(x)-SOLS.indexOf(y)}).slice(0,3);
+  return {top:ks,why:S,rest:SOLS.filter(function(k){return ks.indexOf(k)<0})}}
+function promoOn(){var n=today();return n.toISOString().slice(0,10)<=PROMO_LAST}
+function hours(){var h=parseFloat($("hrs").value),c=parseFloat($("rate").value);h=h>0?h:0;c=c>0?c:0;return {week:h,year:Math.round(h*WEEKS),cost:Math.round(h*WEEKS*c),cur:$("cur").value}}
+function num(n){return n.toLocaleString(lang==="ru"?"ru-RU":"en-GB")}
+function aiPlan(sol){var t=T(),a=t.a,ks=picked(TASKS,tasks),nm=function(x){return list(x.map(function(k){return lang==="ru"?"«"+t.tasks[k]+"»":"\""+t.tasks[k]+"\""}))},R=[[],[],[]];
+  R[0]=a[level].slice();if(stops.data)R[0].push(a.data);R[0].push(fill(a.first,{t:nm(ks.slice(0,1))}),a.check);
+  R[1]=[ks.length>1?fill(a.next,{t:nm(ks.slice(1,4))}):a.nextNone,a.tpl];if(path==="biz")R[1].push(a.owner);
+  if(ks.length>4)R[2].push(fill(a.rest,{t:nm(ks.slice(4))}));
+  R[2].push(a.measure,path==="biz"?a.team:a.share);
+  R[0].unshift(t.callStep);
+  if(sol.top[0])R[1].unshift(fill(t.pilot,{s:t.sol[sol.top[0]].n}));
+  if(sol.top[1])R[2].unshift(fill(t.second,{s:t.sol[sol.top[1]].n}));
+  return {ks:ks,R:R}}
+function plural(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c}
+
+/* ---------- отрисовка анкеты ---------- */
+function chips(box,keys,names,isOn,onClick){box.innerHTML="";keys.forEach(function(k){var b=el("button","chip"+(isOn(k)?" on":""),names[k]);b.type="button";b.setAttribute("aria-pressed",isOn(k));b.onclick=function(){onClick(k);renderQuiz()};box.appendChild(b)})}
+function sel(opts,val,onch){var s=el("select");opts.forEach(function(o){var x=el("option",null,o[1]);x.value=o[0];if(o[0]===val)x.selected=true;s.appendChild(x)});s.onchange=function(){onch(s.value)};return s}
+function renderQuiz(){var t=T();
+  chips($("paths"),PATHS,t.paths,function(k){return path===k},function(k){if(path!==k){deep=false;ans={};stops.team=false}path=k;if(ROLES[k].indexOf(role)<0)role=ROLES[k][0]});
+  chips($("tasks"),TASKS,t.tasks,function(k){return !!tasks[k]},function(k){tasks[k]=!tasks[k]});
+  chips($("levels"),LEVELS,t.levels,function(k){return level===k},function(k){level=k});
+  chips($("stops"),STOPS.filter(function(k){return path==="biz"||k!=="team"}),t.stops,function(k){return !!stops[k]},function(k){stops[k]=!stops[k]});
+  chips($("roles"),ROLES[path],t.roles,function(k){return role===k},function(k){role=k});
+  chips($("pains"),PAINS,t.pains,function(k){return !!pains[k]},function(k){pains[k]=!pains[k]});
+  chips($("ops"),OPS,t.ops,function(k){return ops===k},function(k){ops=ops===k?"":k});
+  $("fin").classList.toggle("off",path!=="biz");$("cohead").classList.toggle("off",!cos.length);
+  var dq=$("dq");dq.innerHTML="";DEEP[path].forEach(function(g){dq.appendChild(el("div","gr",t.gr[g[0]]));g[1].forEach(function(q){var d=el("div","q"),c=el("div","chips");d.appendChild(el("h2",null,t.q[q][0]));d.appendChild(c);
+    chips(c,Object.keys(t.q[q][1]),t.q[q][1],function(k){return ans[q]===k},function(k){ans[q]=ans[q]===k?null:k});dq.appendChild(d)})});
+  var box=$("cos");box.innerHTML="";
+  cos.forEach(function(co,i){var r=el("div","co");
+    r.appendChild(sel(ORDER.map(function(c){return [c,cname(c)]}),co.c,function(v){co.c=v}));
+    r.appendChild(sel(SYSTEMS.map(function(s){return [s,t.systems[s]]}),co.s,function(v){co.s=v}));
+    r.appendChild(sel(KEEPERS.map(function(k){return [k,t.keepers[k]]}),co.k,function(v){co.k=v}));
+    var x=el("button","x","×");x.type="button";x.setAttribute("aria-label","×");x.onclick=function(){cos.splice(i,1);renderQuiz()};r.appendChild(x);
+    box.appendChild(r)})}
+function renderText(){var t=T();document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t[e.dataset.t]});
+  $("leadText").textContent=t.lead+(promoOn()?t.leadPromo:"");
+  document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t[e.dataset.ph]});
+  document.querySelectorAll("#lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l===lang)})}
+
+/* ---------- отрисовка карты ---------- */
+function steps(box,R,head){box.innerHTML="";R.forEach(function(items,i){var d=el("div","st");d.appendChild(el("div","when",head(i)[0]));d.appendChild(el("h4",null,head(i)[1]));var u=el("ul");items.forEach(function(s){u.appendChild(el("li",null,s))});d.appendChild(u);box.appendChild(d)})}
+function renderMap(){var t=T(),a=analyse(),biz=path==="biz",sol=solutions(a),P=aiPlan(sol),Rd=deep?ready():[],W=weak(Rd),H=hours();last=a;
+  var fx=deep&&biz&&(cos.length||picked(PAINS,pains).length);
+  document.querySelectorAll("#map .fx").forEach(function(e){e.classList.toggle("off",!fx)});
+  if(!cos.length)$("groupSec").classList.add("off");if(!a.F.length)$("findSec").classList.add("off");
+  $("more").classList.toggle("off",deep);$("moreX").textContent=t.moreX[path];
+  $("verdict").textContent=t.verdict[level]+fill(t.vTop,{t:list(P.ks.slice(0,3).map(function(k){return lang==="ru"?"«"+t.tasks[k]+"»":"\""+t.tasks[k]+"\""}))})+(W.length?fill(t.vWeak,{a:t.areas[W[0][0]].toLowerCase()}):"");
+  var bs=$("bars");bs.innerHTML="";$("readySec").classList.toggle("off",!Rd.length);
+  Rd.forEach(function(x){var i=x[1]<34?0:x[1]<67?1:2,d=el("div","bar"+[" low"," mid",""][i]),tr=el("div","tr"),f=el("i");f.style.width=Math.max(x[1],3)+"%";tr.appendChild(f);
+    d.appendChild(el("b",null,t.areas[x[0]]));d.appendChild(tr);d.appendChild(el("span","st2",x[1]+"% · "+t.stage[i]));bs.appendChild(d)});
+  var fs=deep?found():[],fb=$("fd");fb.innerHTML="";$("fdSec").classList.toggle("off",!fs.length);
+  fs.forEach(function(k){var v=t.fd[k],d=el("div","fi"),w=el("div"),x=el("span","fix");d.appendChild(el("span","dot"));w.appendChild(el("b",null,v[0]));w.appendChild(el("span",null,v[1]));
+    x.appendChild(el("em",null,t.fixL+" "));x.appendChild(document.createTextNode(v[2]));w.appendChild(x);
+    if(FD_SOL[k]){x=el("span","fix");x.appendChild(el("em",null,t.solL+" "));x.appendChild(document.createTextNode(t.sol[FD_SOL[k]].n));w.appendChild(x)}d.appendChild(w);fb.appendChild(d)});
+  renderSolutions(sol);renderPromo();
+  var pb=$("ppl");pb.innerHTML="";t.ppl.forEach(function(x){var d=el("div","pp");d.appendChild(el("b",null,x[0]));d.appendChild(el("span",null,x[1]));pb.appendChild(d)});
+  var m=[t.callMsg,t.mRole+": "+t.roles[role],t.mTasks+": "+P.ks.slice(0,5).map(function(k){return t.tasks[k]}).join("; ")];if(H.week)m.push(t.mHours+": "+H.week);if(W.length)m.push(t.mWeak+": "+list(W.slice(0,3).map(function(x){return t.areas[x[0]]})));
+  document.querySelectorAll(".call").forEach(function(e){e.href=tg(m.join("\n"))});
+  var pl=$("plan");pl.innerHTML="";P.ks.forEach(function(key){var v=t.plan[key],d=el("div","tk"),line=function(h,x){var q=el("p");q.appendChild(el("b",null,h+" "));q.appendChild(document.createTextNode(x));d.appendChild(q)};
+    d.appendChild(el("h4",null,t.tasks[key]));line(t.does,v[0]);line(t.checks,v[1]);
+    var pr=el("div","pr"),lb=el("div","lbl"),c=el("button","copy",t.copy);c.type="button";lb.appendChild(el("span",null,t.prompt));lb.appendChild(c);pr.appendChild(lb);pr.appendChild(el("div",null,v[2]));d.appendChild(pr);
+    c.onclick=function(){navigator.clipboard.writeText(v[2]).then(function(){c.textContent=t.copied;setTimeout(function(){c.textContent=t.copy},1500)})};pl.appendChild(d)});
+  var sl=$("stopList"),ss=picked(STOPS,stops);sl.innerHTML="";$("stopSec").classList.toggle("off",!ss.length);
+  ss.forEach(function(key){var d=el("div","stop");d.appendChild(el("b",null,t.stops[key]));d.appendChild(el("span",null,t.stopFix[key]));sl.appendChild(d)});
+  steps($("aiRoad"),P.R,function(i){return [t.aiWhen[i],t.aiHead[i]]});
+  $("mTitle").textContent=biz?t.title:t.titleWork;
+  $("mMeta").textContent=fill(t.meta,{role:t.roles[role],date:today().toLocaleDateString(lang==="ru"?"ru-RU":"en-GB",{timeZone:"UTC",day:"numeric",month:"long",year:"numeric"})});
+  var k=$("kpis"),K=[[P.ks.length,lang==="ru"?plural(P.ks.length,"задача","задачи","задач")+" для ИИ":P.ks.length===1?"task for AI":"tasks for AI"]];k.innerHTML="";if(H.year)K.push([num(H.year),t.kHours]);if(H.cost)K.push([num(H.cost)+" "+H.cur,t.kCost]);
+  if(Rd.length)K.push([Math.round(Rd.reduce(function(n,x){return n+x[1]},0)/Rd.length)+"%",t.kReady]);
+  K.forEach(function(x){var d=el("div","kpi");d.appendChild(el("b",null,x[0]));d.appendChild(el("span",null,x[1]));k.appendChild(d)});$("hNote").classList.toggle("off",!H.year);
+  var g=$("group");g.innerHTML="";cos.forEach(function(co){var risk=co.s==="none"||co.s==="excel"||co.k==="none",d=el("div","gco"+(risk?" risk":""));
+    d.appendChild(el("b",null,cname(co.c)));d.appendChild(el("span",null,t.systems[co.s]));d.appendChild(el("span",null,t.keepers[co.k]));
+    if(co.s==="none"||co.s==="excel")d.appendChild(el("em",null,t.riskNone));else if(co.k==="none")d.appendChild(el("em",null,t.riskKeeper));g.appendChild(d)});
+  var f=$("find");f.innerHTML="";a.F.forEach(function(x){var d=el("div","fi"+(x[0]==="mid"?" mid":""));d.appendChild(el("span","dot"));var w=el("div");w.appendChild(el("b",null,fill(x[1][0],x[2])));w.appendChild(el("span",null,fill(x[1][1],x[2])));d.appendChild(w);f.appendChild(d)});
+  steps($("road"),a.R,function(i){return t.road[i]});
+  var dl=$("dl");dl.innerHTML="";$("dlSec").classList.toggle("off",!fx||!a.ev.length);
+  a.ev.slice(0,10).forEach(function(e){var tr=el("tr");tr.appendChild(el("td",null,e.due.toLocaleDateString(lang==="ru"?"ru-RU":"en-GB",{timeZone:"UTC",day:"numeric",month:"short",year:"numeric"})));tr.appendChild(el("td","c",cname(e.it.country)));tr.appendChild(el("td",null,e.it[lang]));dl.appendChild(tr)});
+  $("map").style.display="block"}
+
+function tg(text){return "https://t.me/stanistar888?text="+encodeURIComponent(text)}
+function renderSolutions(sol){var t=T(),s=$("svc"),al=$("also");s.innerHTML="";al.innerHTML="";
+  var ask=function(key){var b=el("button","ghost",t.order);b.type="button";b.onclick=function(){b.disabled=true;send(key).then(function(ok){if(ok)b.replaceWith(el("div","done",t.asked));else{b.disabled=false}})};return b};
+  sol.top.forEach(function(key){var v=t.sol[key],d=el("div","so"),m=el("div"),u=el("ul"),y=sol.why[key].y.slice(0,4),sd=el("div","side"),pr=el("div");
+    m.appendChild(el("h4",null,v.n));m.appendChild(el("p",null,v.x));v.l.forEach(function(x){u.appendChild(el("li",null,x))});m.appendChild(u);
+    if(y.length){var w=el("div","why");w.appendChild(el("b",null,t.whyL+" "));w.appendChild(document.createTextNode(y.join("; ")));m.appendChild(w)}
+    pr.appendChild(el("b",null,v.p));sd.appendChild(pr);sd.appendChild(el("div",null,v.f));sd.appendChild(ask(key));d.appendChild(m);d.appendChild(sd);s.appendChild(d)});
+  sol.rest.forEach(function(key){var v=t.sol[key],tr=el("tr"),c=el("td");c.appendChild(el("b",null,v.n));c.appendChild(el("span",null,v.x));tr.appendChild(c);tr.appendChild(el("td",null,v.p));al.appendChild(tr)})}
+/* промокод действует по PROMO_LAST включительно, после этой даты тарифы показаны без скидки */
+function renderPromo(){var t=T(),on=promoOn(),box=$("tars");$("prTitle").textContent=on?t.prTitle:t.prOff;$("prCode").classList.toggle("off",!on);box.innerHTML="";
+  TARS.forEach(function(x){var v=t.tar[x[0]],d=el("div","tar"),p=el("div","pc",num(on?x[1]*0.8:x[1])+" $"),l=el("a","main",t.tarB);
+    if(on)p.appendChild(el("s",null,num(x[1])+" $"));if(deep&&ans.fmt===x[0])d.appendChild(el("div","rec",t.tarRec));
+    d.appendChild(el("h4",null,v[0]));d.appendChild(p);d.appendChild(el("span",null,v[1]));l.target="_blank";l.rel="noopener";l.href=tg(fill(t.prMsg,{n:v[0]})+(on?" TAXERA":""));d.appendChild(l);box.appendChild(d)})}
+
+/* ---------- заявка: приёмник анкет Mg ---------- */
+/* все ответы словами, по-русски: по ним Станислав готовится к разбору */
+function answersText(){var t=I.ru,H=hours(),o=[],names=function(keys,on,d){return picked(keys,on).map(function(k){return d[k]}).join("; ")},add=function(h,x){if(x)o.push(h+": "+x)};
+  add("Задачи",names(TASKS,tasks,t.tasks));add("ИИ сейчас",t.levels[level]);add("Мешает",names(STOPS,stops,t.stops));
+  if(H.week)add("Рутина",H.week+" ч в неделю"+(H.cost?", "+H.cost+" "+H.cur+" в год":""));
+  if(deep){DEEP[path].forEach(function(g){g[1].forEach(function(q){if(ans[q])add(t.q[q][0],t.q[q][1][ans[q]])})});
+    if(path==="biz"){add("Финансы",names(PAINS,pains,t.pains));if(ops)add("Операций в месяц",t.ops[ops])}
+    add("Готовность",ready().map(function(x){return t.areas[x[0]]+" "+x[1]+"%"}).join(", "))}
+  return o.join("\n").slice(0,3000)}
+function send(service){var t=T(),a=last||analyse();
+  var biz=path==="biz",full=deep&&biz;
+  var systems=full?cos.map(function(co){return co.c+":"+co.s+":"+co.k}).join(" ").slice(0,200):"";
+  if($("website").value)return Promise.resolve(true);
+  /* приёмник анкет Mg: таблица «Анкеты», письмо на info@ и сообщение в Telegram */
+  return fetch("https://script.google.com/macros/s/AKfycbyD0x_m3pR8nmB0sFk9ci46lMgGOWO2pBquoVyVsvljDY5m1zCmMZXfp_TLEaDvyL_u4A/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify({levelName:"Анкета: Карта внедрения ИИ"+(service?" - "+I.ru.sol[service].n:""),company:(biz?"Бизнес":"Своя работа")+", "+I.ru.roles[role],contactName:$("contact").value.trim(),
+      note:"Язык: "+lang+(promoOn()?"\nПромокод: TAXERA":"")+(systems?"\nКомпании: "+systems:"")+"\n"+answersText()})})
+    .then(function(r){return r.json()}).then(function(x){return !!(x&&x.ok)}).catch(function(){return false})}
+
+$("add").onclick=function(){cos.push({c:"CY",s:"qbo",k:"out"});renderQuiz()};
+function show(btn,msg){$(btn).disabled=true;renderMap();$("map").scrollIntoView({behavior:"smooth"});send("").then(function(ok){$(btn).disabled=false;if(!ok)$(msg).textContent=T().errSend})}
+$("quiz").addEventListener("submit",function(e){e.preventDefault();var t=T();$("msg").textContent="";
+  if(!picked(TASKS,tasks).length){$("msg").textContent=t.errTasks;return}
+  if($("contact").value.trim().length<3){$("msg").textContent=t.errContact;$("contact").focus();return}
+  show("go","msg")});
+$("goMore").onclick=function(){$("deep").style.display="block";$("deep").scrollIntoView({behavior:"smooth"})};
+$("deep").addEventListener("submit",function(e){e.preventDefault();$("msg2").textContent="";
+  if(!Object.keys(ans).some(function(k){return ans[k]})&&!cos.length&&!picked(PAINS,pains).length){$("msg2").textContent=T().errDeep;return}
+  deep=true;show("goDeep","msg2")});
+$("pdf").onclick=function(){window.print()};
+$("edit").onclick=function(){$("quiz").scrollIntoView({behavior:"smooth"})};
+$("lang").onclick=function(e){var b=e.target.closest("button");if(!b)return;lang=b.dataset.l;renderText();renderQuiz();if($("map").style.display==="block")renderMap()};
+renderText();renderQuiz();
+</script>
+</body>
+</html>
