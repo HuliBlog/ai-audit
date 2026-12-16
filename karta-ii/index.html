@@ -48,10 +48,11 @@ button,input,select{font:inherit;color:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:9px 15px;cursor:pointer;min-height:42px}
 .chip.on{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:500}
-.co{display:grid;grid-template-columns:1.2fr 1fr 1fr 40px;gap:8px;margin-bottom:8px;align-items:center}
-.co select{width:100%;border:1px solid var(--line2);border-radius:10px;padding:10px 44px 10px 14px;min-height:44px;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230e6b43' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;cursor:pointer}
+.co{display:grid;grid-template-columns:1fr 1fr 1.3fr 40px;gap:8px;margin-bottom:8px;align-items:center}
+.co select{width:100%;border:1px solid var(--line2);border-radius:10px;padding:10px 34px 10px 12px;min-height:44px;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230e6b43' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;cursor:pointer}
+.co label{display:block;min-width:0}.co .ml{display:none;color:var(--ink3);font-size:13px;margin-bottom:4px}
 .co .x{border:0;background:transparent;color:var(--ink3);font-size:22px;cursor:pointer;min-height:44px}
-.cohead{display:grid;grid-template-columns:1.2fr 1fr 1fr 40px;gap:8px;color:var(--ink3);font-size:13px;margin-bottom:6px}
+.cohead{display:grid;grid-template-columns:1fr 1fr 1.3fr 40px;gap:8px;color:var(--ink3);font-size:13px;margin-bottom:6px}
 .add{border:1px dashed var(--line2);background:transparent;border-radius:10px;padding:10px 14px;cursor:pointer;color:var(--action);font-weight:500}
 .contact{display:flex;gap:10px;flex-wrap:wrap}
 .contact input{flex:1 1 280px;border:1px solid var(--line2);border-radius:10px;padding:12px;min-height:48px}
@@ -174,7 +175,8 @@ button,input,select{font:inherit;color:inherit}
 .cta a,.actions a{display:inline-flex;align-items:center;text-decoration:none}
 @media (max-width:720px){.so{grid-template-columns:1fr}.tars,.ppl,.nums{grid-template-columns:1fr}.bar{grid-template-columns:1fr auto}.bar .tr{grid-column:1/-1;grid-row:2}.also td{display:block;border-top:0;padding:0}.also tr{display:block;border-top:1px solid var(--line);padding:12px 0}.also td:last-child{text-align:left;font-weight:600;margin-top:4px}}
 .foot{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink3);font-size:13px}
-@media (max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}.road{grid-template-columns:1fr}.co,.cohead{grid-template-columns:1fr 1fr}.co .x{grid-column:2;justify-self:end}.cohead span:nth-child(n+3){display:none}.panel,.sheet{padding:20px}}
+@media (max-width:899px){.cohead{display:none}.co{grid-template-columns:1fr 36px;border:1px solid var(--line);border-radius:12px;padding:12px;gap:10px 8px;align-items:end}.co .ml{display:block}.co label:nth-child(n+2){grid-column:1/-1}.co .x{grid-column:2;grid-row:1}}
+@media (max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}.road{grid-template-columns:1fr}.panel,.sheet{padding:20px}}
 @media print{
   @page{size:A4;margin:14mm}
   body{background:#fff;font-size:12px}
@@ -259,6 +261,13 @@ button,input,select{font:inherit;color:inherit}
 <script src="calendar-data.js"></script>
 <script>
 var D=window.FV_DEADLINES;
+/* Сроки ведут в Mg FinView: берём свежие оттуда. Не открылись или изменилась структура - работает копия calendar-data.js рядом. */
+function freshCalendar(){var old=D,s=document.createElement("script");s.async=true;s.referrerPolicy="no-referrer";
+  s.src="https://finview.maizongroup.com/taxera/lm-1095cdffcbc64571975138b9/calendar-data.js";
+  s.onload=function(){var n=window.FV_DEADLINES;try{
+    if(n===old||!n.items.length||Object.keys(old.countries).some(function(c){return !n.countries[c]||!n.countries[c].ru||!n.countries[c].en}))throw 0;
+    D=n;if(!deadlines(Object.keys(old.countries)).length)throw 0}catch(e){D=old;window.FV_DEADLINES=old}};
+  document.head.appendChild(s)}
 /* Юрисдикции, которых нет в календаре сроков, но где работает Mg Global: в анкете есть, сроков по ним не считаем. */
 var EXTRA={SC:{ru:"Сейшелы",en:"Seychelles"},SG:{ru:"Сингапур",en:"Singapore"},ID:{ru:"Индонезия",en:"Indonesia"},
   QA:{ru:"Катар",en:"Qatar"},OM:{ru:"Оман",en:"Oman"},XX:{ru:"Другая страна",en:"Another country"}};
@@ -691,6 +700,7 @@ function plural(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(
 /* ---------- отрисовка анкеты ---------- */
 function chips(box,keys,names,isOn,onClick){box.innerHTML="";keys.forEach(function(k){var b=el("button","chip"+(isOn(k)?" on":""),names[k]);b.type="button";b.setAttribute("aria-pressed",isOn(k));b.onclick=function(){onClick(k);renderQuiz()};box.appendChild(b)})}
 function sel(opts,val,onch){var s=el("select");opts.forEach(function(o){var x=el("option",null,o[1]);x.value=o[0];if(o[0]===val)x.selected=true;s.appendChild(x)});s.onchange=function(){onch(s.value)};return s}
+function lab(n,s){var l=el("label");l.appendChild(el("span","ml",n));s.setAttribute("aria-label",n);l.appendChild(s);return l}
 function renderQuiz(){var t=T();
   chips($("paths"),PATHS,t.paths,function(k){return path===k},function(k){if(path!==k){deep=false;ans={};stops.team=false}path=k;if(ROLES[k].indexOf(role)<0)role=ROLES[k][0]});
   chips($("tasks"),TASKS,t.tasks,function(k){return !!tasks[k]},function(k){tasks[k]=!tasks[k]});
@@ -704,12 +714,12 @@ function renderQuiz(){var t=T();
     chips(c,Object.keys(t.q[q][1]),t.q[q][1],function(k){return ans[q]===k},function(k){ans[q]=ans[q]===k?null:k});dq.appendChild(d)})});
   var box=$("cos");box.innerHTML="";
   cos.forEach(function(co,i){var r=el("div","co");
-    r.appendChild(sel(ORDER.map(function(c){return [c,cname(c)]}),co.c,function(v){co.c=v}));
-    r.appendChild(sel(SYSTEMS.map(function(s){return [s,t.systems[s]]}),co.s,function(v){co.s=v}));
-    r.appendChild(sel(KEEPERS.map(function(k){return [k,t.keepers[k]]}),co.k,function(v){co.k=v}));
+    r.appendChild(lab(t.cCountry,sel(ORDER.map(function(c){return [c,cname(c)]}),co.c,function(v){co.c=v})));
+    r.appendChild(lab(t.cSystem,sel(SYSTEMS.map(function(s){return [s,t.systems[s]]}),co.s,function(v){co.s=v})));
+    r.appendChild(lab(t.cKeeper,sel(KEEPERS.map(function(k){return [k,t.keepers[k]]}),co.k,function(v){co.k=v})));
     var x=el("button","x","×");x.type="button";x.setAttribute("aria-label","×");x.onclick=function(){cos.splice(i,1);renderQuiz()};r.appendChild(x);
     box.appendChild(r)})}
-function renderText(){var t=T();document.documentElement.lang=lang;
+function renderText(){var t=T();document.documentElement.lang=lang;document.title=t.h1;
   document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t[e.dataset.t]});
   $("leadText").textContent=t.lead+(promoOn()?t.leadPromo:"");
   document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t[e.dataset.ph]});
@@ -802,6 +812,7 @@ $("pdf").onclick=function(){window.print()};
 $("edit").onclick=function(){$("quiz").scrollIntoView({behavior:"smooth"})};
 $("lang").onclick=function(e){var b=e.target.closest("button");if(!b)return;lang=b.dataset.l;renderText();renderQuiz();if($("map").style.display==="block")renderMap()};
 renderText();renderQuiz();
+freshCalendar();
 </script>
 </body>
 </html>
