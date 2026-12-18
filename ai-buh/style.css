@@ -197,6 +197,7 @@ li .icon,.refund .icon{color:var(--green);margin-top:2px}
 .certificate h3{margin:8px 0 10%}
 .certificate i{display:block;border-bottom:1px solid #aeb1b0;color:var(--muted);font-size:14px;padding:7px 0;width:65%}
 .certificate>div>b{display:block;font-size:14px;margin-top:10%}
+.certificate>div>em{display:block;font-style:normal;font-size:11px;line-height:1.4;color:var(--muted);margin-top:8px;width:66%}
 .seal{position:absolute;bottom:18%;right:11%;border:5px double #b18f4d;border-radius:50%;width:16%;aspect-ratio:1;display:grid;place-items:center;color:#a17c35}
 .seal svg{width:65%;height:65%}
 .role,.plan{padding:clamp(21px,2vw,32px);display:flex;flex-direction:column}
