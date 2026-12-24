@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Как принимать платежи на посадку деревьев и очистку рек по всему миру: правила ОАЭ, четыре контура, платёжные инструменты, налоги и план запуска. Отчёт Mg.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://audit.maizongroup.com/sibirsky/">
+<meta property="og:title" content="Mg · Платежи на деревья и реки по всему миру">
+<meta property="og:description" content="Что можно принимать через компанию в ОАЭ, где собирать пожертвования, как разделить потоки по странам, инструменты, налоги и план. 12 страниц, PDF внутри.">
+<meta property="og:image" content="https://audit.maizongroup.com/sibirsky/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://audit.maizongroup.com/sibirsky/og.png">
+<title>Mg - Платежи на деревья и реки · Алексей Сибирский</title>
+<style>
+  :root{
+    --ink:#10241E; --soft:#5C6B65; --mut:#8B9A94;
+    --paper:#FAF8F5; --card:#FFFFFF; --line:#E3DED5;
+    --accent:#9E2A2B; --accent-2:#7E2122; --accent-soft:#F6E7E4;
+    --on-dark:#E3B7A8; --ok:#2F6B52;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:0}
+  body{background:#CFCAC1;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;font-size:14.5px}
+
+  .page{position:relative;width:210mm;min-height:297mm;margin:0 auto 10px;
+    background:var(--paper);padding:19mm 18mm 22mm;overflow:hidden;
+    display:flex;flex-direction:column;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto;margin-bottom:0}
+  .pfoot{position:absolute;left:18mm;right:18mm;bottom:11mm;
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-top:1px solid var(--line);padding-top:7px;
+    font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+  .pfoot b{color:var(--soft);font-weight:600;text-transform:none;letter-spacing:.04em;font-size:10.5px}
+
+  /* обложка */
+  .cover{background:var(--ink);color:#F2EFE9;justify-content:space-between;padding:26mm 20mm}
+  .cover .brand{font-size:27px;font-weight:600;letter-spacing:-.01em}
+  .cover .brand b{color:var(--on-dark);font-weight:600}
+  .cover .mid{margin-top:auto}
+  .cover .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark);font-weight:600}
+  .cover h1{font-size:46px;line-height:1.08;font-weight:600;letter-spacing:-.025em;margin:14px 0 20px;max-width:15ch}
+  .cover h1 span{color:var(--on-dark)}
+  .cover .sub{font-size:15.5px;color:#C3CCC7;max-width:56ch;line-height:1.62}
+  .cover .rule{height:3px;width:56px;background:var(--accent);margin:26px 0 0;border-radius:2px}
+  .cnums{display:flex;gap:0;margin-top:auto;padding-top:34px;border-top:1px solid rgba(227,183,168,.22)}
+  .cnums div{flex:1;padding-right:14px}
+  .cnums b{display:block;font-size:22px;font-weight:600;color:#fff;letter-spacing:-.01em}
+  .cnums span{font-size:11.5px;color:#93A29B;line-height:1.4;display:block;margin-top:3px}
+  .cmeta{margin-top:26px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#8D9B94}
+
+  /* типографика полос */
+  .eyebrow{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-2);font-weight:700}
+  h2{font-size:27px;font-weight:600;letter-spacing:-.018em;margin:8px 0 10px;line-height:1.18}
+  h3.sub{font-size:17.5px;font-weight:600;margin:22px 0 10px}
+  .lead{color:var(--soft);max-width:66ch;font-size:15.4px;line-height:1.55}
+  p.body{margin-top:14px;font-size:14.8px;color:#3A4642;max-width:70ch;line-height:1.65}
+  .sechead{margin-bottom:18px}
+
+  .verdict{background:var(--ink);color:#EDE8E0;border-radius:14px;padding:24px 30px;margin-top:4px}
+  .verdict h4{color:var(--on-dark);font-size:11px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px;font-weight:700}
+  .verdict p{font-size:14.6px;line-height:1.56;color:#DCD6CD}
+  .verdict p + p{margin-top:11px}
+  .verdict b{color:#fff;font-weight:600}
+
+  .incl{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;margin-top:20px}
+  .incl div{position:relative;padding-left:26px;font-size:14.6px;color:#33403B;line-height:1.5}
+  .incl div::before{content:"✓";position:absolute;left:0;top:-1px;color:var(--accent);font-weight:700}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:17px 16px;display:flex;flex-direction:column}
+  .card.feat{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .badge{display:inline-block;align-self:flex-start;background:var(--accent-soft);color:var(--accent-2);
+    font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:4px 9px;border-radius:20px;margin-bottom:12px}
+  .tier{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);font-weight:700}
+  .card h3{font-size:17.5px;font-weight:600;margin:3px 0 12px;letter-spacing:-.01em;line-height:1.2}
+  .price{font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+  .price small{font-size:12px;color:var(--mut);font-weight:500}
+  .sale{display:inline-block;background:var(--accent);color:#fff;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:4px 9px;border-radius:20px;margin:0 0 8px}
+  .old{display:block;font-size:12.5px;color:var(--mut);text-decoration:line-through;font-weight:500;margin-top:2px}
+  .flow .old{display:inline;margin:0 6px 0 0}
+  .price .from{display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin-bottom:2px;font-weight:700}
+  .card ul{list-style:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+  .card li{position:relative;padding-left:18px;font-size:13px;color:#41504A;line-height:1.45}
+  .card li::before{content:"";position:absolute;left:2px;top:7px;width:4.5px;height:4.5px;border-radius:50%;background:var(--accent)}
+
+  .note{margin-top:20px;font-size:13.4px;color:#5F534F;background:var(--accent-soft);border-radius:10px;padding:16px 20px;line-height:1.6}
+  .note b{color:var(--accent-2)}
+
+  .tbl{width:100%;border-collapse:collapse;margin-top:13px;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.6px}
+  .tbl th{background:#F1EDE6;text-align:left;padding:12px 16px;font-size:10.5px;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--soft);font-weight:700;border-bottom:1px solid var(--line)}
+  .tbl td{padding:11px 15px;border-bottom:1px solid var(--line);vertical-align:top;color:#3A4642;line-height:1.5}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl td b{color:var(--ink);font-weight:600}
+  .tbl .num{white-space:nowrap;font-weight:700;color:var(--accent-2)}
+  .tbl.compact td{padding:9px 15px}
+  .tbl.compact .num{white-space:normal}
+  .page.tight .incl{gap:10px 30px;margin-top:16px}
+  .page.tight h3.sub{margin-top:16px}
+  .page.tight .steps{margin-top:14px}
+  .page.tight .note{margin-top:14px}
+  .page.tight .card ul{gap:6px;margin-top:11px;padding-top:11px}
+  .page.tight .cards{margin-top:14px}
+
+  .flow{margin-top:13px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);display:grid;grid-template-columns:1fr 1fr}
+  .flow .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    padding:8px 15px;border-bottom:1px solid var(--line);font-size:12.7px}
+  .flow .row:nth-child(odd){border-right:1px solid var(--line)}
+  .flow .row:nth-last-child(-n+2){border-bottom:0}
+  .flow .n{color:#3A4642}
+  .flow .p{font-weight:700;white-space:nowrap;color:var(--accent-2)}
+  .flow .p small{color:var(--mut);font-weight:500;font-size:11.5px}
+
+  .risk{display:grid;grid-template-columns:1fr 1fr;gap:24px 30px;margin-top:22px}
+  .risk-item{padding-left:20px;position:relative}
+  .risk-item::before{content:"";position:absolute;left:0;top:5px;width:8px;height:8px;background:var(--accent);border-radius:2px;transform:rotate(45deg)}
+  .risk-item h4{font-size:15.5px;font-weight:600;margin-bottom:5px;line-height:1.3}
+  .risk-item p{font-size:13.4px;color:var(--soft);line-height:1.55}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+  .step .num{width:31px;height:31px;border-radius:50%;background:var(--ink);color:var(--on-dark);
+    display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin-bottom:11px}
+  .step h4{font-size:15.6px;font-weight:600;margin-bottom:5px}
+  .step p{font-size:13.4px;color:var(--soft);line-height:1.55}
+
+  /* календарь */
+  .tl{margin-top:18px;display:flex;flex-direction:column;gap:0;border-left:2px solid var(--line);padding-left:0}
+  .tl-item{position:relative;padding:0 0 18px 26px}
+  .tl-item::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--accent)}
+  .tl-item.done::before{background:var(--ok);border-color:var(--ok)}
+  .tl-item .when{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);font-weight:700}
+  .tl-item h4{font-size:15.6px;font-weight:600;margin:3px 0 4px;line-height:1.3}
+  .tl-item p{font-size:13.4px;color:var(--soft);line-height:1.55;max-width:68ch}
+
+  .ask{margin-top:15px;display:grid;grid-template-columns:1fr 1fr;gap:9px 26px;counter-reset:q}
+  .ask div{font-size:13.6px;padding-left:25px;position:relative;color:#33403B;line-height:1.5}
+  .ask div::before{content:counter(q);counter-increment:q;position:absolute;left:0;top:1px;
+    font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);
+    width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+  .final{background:var(--ink);color:#EFEBE4;border-radius:12px;padding:24px 28px;margin-top:20px}
+  .final .eyebrow{color:var(--on-dark)}
+  .final h2{font-size:25px;font-weight:600;margin:9px 0 10px;color:#fff}
+  .final p{color:#C4CCC7;max-width:60ch;font-size:14.4px}
+  .contacts{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:20px}
+  .contact{display:flex;align-items:center;gap:8px;background:rgba(227,183,168,.12);
+    border:1px solid rgba(227,183,168,.28);border-radius:10px;padding:10px 14px;font-size:13.2px}
+  .contact span{color:#94A39C;font-size:11px}
+  .contact b{font-weight:600;color:#fff}
+  .legal{margin-top:12px;font-size:10px;line-height:1.55;color:var(--mut)}
+  .legal b{color:var(--soft);font-weight:600}
+
+  @media print{
+    body{background:#fff}
+    .page{margin:0;box-shadow:none;width:auto;min-height:297mm}
+  }
+
+  /* веб-версия: центрирование, кнопка PDF */
+  :root{color-scheme:light only}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  #deck{width:210mm;margin:0 auto}
+  .dl{position:fixed;right:20px;bottom:20px;z-index:999;display:inline-flex;align-items:center;gap:9px;
+    background:var(--ink);color:#fff;text-decoration:none;padding:13px 22px;border-radius:999px;
+    font-size:15px;font-weight:600;letter-spacing:-.01em;box-shadow:0 4px 20px rgba(0,0,0,.25);
+    transition:transform .15s ease,background .15s ease}
+  .dl:hover,.dl:focus-visible{background:#000;transform:translateY(-2px)}
+  .dl svg{width:16px;height:16px;flex:none}
+  @media print{.dl{display:none !important}}
+</style>
+<style>
+/* телефон и планшет: вместо уменьшенного листа A4 - вёрстка в одну колонку.
+   Печать и PDF не затрагивает: только screen. */
+@media screen and (max-width:840px){
+  body{background:#E9E4DC;font-size:15px}
+  #deck{width:auto}
+  #deck .page{width:auto;min-height:0;margin:0 0 8px;padding:34px 18px 26px;overflow:visible}
+  #deck .page:last-child{margin-bottom:0;padding-bottom:96px}
+  #deck .pfoot{position:static;margin-top:26px;gap:12px;font-size:10px;letter-spacing:.06em}
+  #deck .pfoot b{font-size:11px}
+  #deck .pfoot span:last-child{white-space:nowrap}
+
+  #deck .cover{padding:36px 20px 30px}
+  #deck .cover .brand{font-size:24px}
+  #deck .cover .mid{margin-top:64px}
+  #deck .cover .eyebrow{font-size:11px;letter-spacing:.14em}
+  #deck .cover h1{font-size:34px;line-height:1.1;margin:12px 0 16px}
+  #deck .cover .sub{font-size:15.5px;line-height:1.6}
+  #deck .cnums{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;margin-top:40px;padding-top:24px}
+  #deck .cnums div{padding:0}
+  #deck .cnums b{font-size:19px}
+  #deck .cnums span{font-size:12.5px;color:#A3B0AA}
+  #deck .cmeta{margin-top:24px;font-size:11px;line-height:1.55;letter-spacing:.08em}
+
+  #deck .eyebrow{font-size:11px}
+  #deck h2{font-size:24px;line-height:1.2}
+  #deck .lead{font-size:15.5px;line-height:1.55}
+  #deck .sechead{margin-bottom:18px}
+  #deck h3.sub{font-size:17px;margin:26px 0 10px}
+  #deck p.body{font-size:14.5px;line-height:1.6}
+  #deck .verdict{padding:20px 18px;border-radius:12px}
+  #deck .verdict p{font-size:15px;line-height:1.55}
+  #deck .verdict p + p{margin-top:12px}
+  #deck .note{font-size:14.5px;line-height:1.55;padding:15px 16px;margin-top:16px}
+
+  #deck .incl,#deck .risk,#deck .ask,#deck .steps,#deck .cards{grid-template-columns:1fr}
+  #deck .incl{gap:12px;margin-top:14px}
+  #deck .incl div{font-size:15px}
+  #deck .risk{gap:18px;margin-top:18px}
+  #deck .risk-item h4{font-size:16px}
+  #deck .risk-item p{font-size:14.5px}
+
+  #deck .flow{grid-template-columns:1fr}
+  #deck .flow .row{padding:11px 14px;font-size:14.5px;border-right:0;border-bottom:1px solid var(--line)}
+  #deck .flow .row:last-child{border-bottom:0}
+  #deck .flow .p{text-align:right}
+
+  /* таблицы: строка = карточка, подпись колонки над значением */
+  #deck .tbl,#deck .tbl tbody,#deck .tbl tr,#deck .tbl td{display:block;width:auto}
+  #deck .tbl th,#deck .tbl tr:first-child{display:none}
+  #deck .tbl tr{padding:13px 15px;border-bottom:1px solid var(--line)}
+  #deck .tbl tr:last-child{border-bottom:0}
+  #deck .tbl td{padding:0;border:0;font-size:14.5px;line-height:1.5}
+  #deck .tbl td:first-child{font-size:15px}
+  #deck .tbl td + td{margin-top:7px}
+  #deck .tbl td[data-label]::before{content:attr(data-label);display:block;margin-bottom:1px;
+    font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);font-weight:700}
+  #deck .tbl .num{white-space:normal}
+
+  #deck .tl-item h4{font-size:16px}
+  #deck .tl-item p{font-size:14.5px}
+
+  #deck .cards{gap:12px}
+  #deck .card{padding:18px}
+  #deck .card.feat{order:-1}
+  #deck .card li{font-size:14.5px}
+  #deck .price small{font-size:13px}
+
+  #deck .final{padding:22px 18px}
+  #deck .final h2{font-size:22px}
+  #deck .final p{font-size:15px}
+  #deck .contact{font-size:14px}
+  #deck .legal{font-size:11.5px;line-height:1.6}
+
+  .dl{right:12px;bottom:12px;padding:11px 18px;font-size:14px}
+}
+</style>
+<style>.card .price small{display:block;margin-top:4px;font-size:12.5px;white-space:nowrap}</style>
+<style>
+  .cover h1{max-width:17ch;font-size:43px}
+  .tbl.sm{font-size:12.6px}
+  .tbl.sm td{padding:7px 13px;line-height:1.43}
+  .tbl.sm th{padding:9px 13px}
+  .tbl.sm .num{white-space:normal}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+  .box h4{font-size:14.6px;font-weight:600;margin-bottom:6px;line-height:1.3}
+  .box p{font-size:13px;color:#41504A;line-height:1.52}
+  .box p + p{margin-top:6px}
+  .box.yes{border-color:#BFD8CB}
+  .box.yes h4{color:var(--ok)}
+  .box.no h4{color:var(--accent-2)}
+  .box.no{border-color:#E6C6C1}
+  .tag{display:inline-block;background:var(--accent-soft);color:var(--accent-2);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:20px;margin-bottom:8px}
+  .tag.g{background:#E4F0EA;color:var(--ok)}
+  .src{margin-top:6px;columns:2;column-gap:30px;font-size:12.6px;line-height:1.5;color:#41504A}
+  .legal{margin-top:auto;padding-top:18px}
+  .src div{break-inside:avoid;margin-bottom:11px}
+  .src a{color:var(--accent-2);text-decoration:none;word-break:break-word}
+  .page.tight .risk{gap:15px 28px;margin-top:14px}
+  .page.tight .risk-item p{font-size:12.9px;line-height:1.5}
+  .page.tight .tl-item{padding-bottom:12px}
+  .page.tight .tl-item p{font-size:13px;line-height:1.5}
+  .page.tight p.body{margin-top:10px;font-size:14px;line-height:1.58}
+  .page.tight .verdict{padding:20px 26px}
+  .page.tight .verdict p{font-size:14px;line-height:1.52}
+  @media screen and (max-width:840px){
+    #deck .two{grid-template-columns:1fr}
+    #deck .box p{font-size:14.5px}
+    #deck .box h4{font-size:16px}
+    #deck .src{columns:1;font-size:12px}
+    #deck .cover h1{font-size:32px}
+    #deck .tbl.sm td{padding:0}
+    #deck .page.tight .risk-item p,#deck .page.tight .tl-item p{font-size:14.5px}
+    #deck .page.tight p.body,#deck .page.tight .verdict p{font-size:15px}
+  }
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- ============ ОБЛОЖКА ============ -->
+<section class="page cover">
+  <div class="brand">M<b>g</b> Accounting</div>
+  <div class="mid">
+    <div class="eyebrow">Аналитический отчёт</div>
+    <h1>Как принимать платежи на деревья и реки <span>по всему миру</span></h1>
+    <div class="sub">Алексей, вы сажаете леса и чистите реки в нескольких странах, а поддерживают вас люди из России, Казахстана, США и Европы. Разобрали, как принимать эти деньги законно и без блокировок: что можно делать через компанию в ОАЭ, чего через неё делать нельзя, какие платёжные инструменты подключать и в каком порядке.</div>
+    <div class="rule"></div>
+  </div>
+  <div class="cnums">
+    <div><b>4 контура</b><span>мир, США, Россия, Казахстан: у каждого свои деньги и своё лицо</span></div>
+    <div><b>от 3,9%</b><span>комиссия Stripe в ОАЭ за оплату иностранной картой</span></div>
+    <div><b>500 000 AED</b><span>верхняя граница штрафа в ОАЭ за онлайн-сбор пожертвований без лицензии</span></div>
+    <div><b>2029</b><span>до этого года малый бизнес в ОАЭ может не платить налог на прибыль</span></div>
+  </div>
+  <div class="cmeta">Подготовлено для Алексея Сибирского · 24 декабря 2026</div>
+</section>
+
+<!-- ============ 01 КОРОТКО ============ -->
+<section class="page tight">
+  <div class="sechead">
+    <div class="eyebrow">Раздел 01</div>
+    <h2>Коротко: главный вывод</h2>
+    <p class="lead">Сначала ответ, дальше правила, инструменты, налоги и план.</p>
+  </div>
+
+  <div class="verdict">
+    <h4>Вывод</h4>
+    <p><b>Через компанию в ОАЭ принимаем оплату услуги, а не пожертвования.</b> Сбор пожертвований в ОАЭ разрешён только организациям с лицензией, и это правило действует в свободных зонах. Stripe в ОАЭ благотворительные сборы тоже не обслуживает. Зато продавать посадку дерева или уход за рекой как услугу с сертификатом и отчётом можно: вы уже так работаете в России.</p>
+    <p><b>Настоящие пожертвования собираем там, где это законно и привычно донору.</b> Для аудитории США это некоммерческая организация 501(c)(3): сначала под крылом фискального спонсора, позже своя.</p>
+    <p><b>Рубли остаются в России, тенге в Казахстане.</b> Эти деньги идут на проекты в своих странах и не смешиваются со счетами в ОАЭ. Так не возникает вопросов у банков и у регуляторов.</p>
+  </div>
+
+  <h3 class="sub">Что это даёт</h3>
+  <div class="incl">
+    <div>Оплата картой, Apple Pay и Google Pay из любой страны, в долларах, евро и ещё 130+ валютах</div>
+    <div>Подписка «деревья каждый месяц» и «река под опекой» с автосписанием</div>
+    <div>Счета для компаний: корпоративные посадки и спонсорство</div>
+    <div>Налоговый вычет для доноров из США через некоммерческий контур</div>
+    <div>Понятные для банка назначения платежей вместо слова «донат»</div>
+    <div>Запасной платёжный канал на случай заморозки основного</div>
+  </div>
+
+  <div class="note"><b>Что убрать в первую очередь.</b> Реквизиты личной карты и личного PayPal «для донатов» в шапке профиля. Заменить их ссылкой на оплату услуги. Пока сбор идёт на личные реквизиты, выше риск блокировки, нет чеков и сложнее объяснить происхождение денег банку.</div>
+
+  <div class="pfoot"><span><b>Mg Accounting</b> · Платежи на деревья и реки</span><span>Для Алексея · 2</span></div>
+</section>
+
+<!-- ============ 02 СЕЙЧАС ============ -->
+<section class="page tight">
+  <div class="sechead">
+    <div class="eyebrow">Раздел 02</div>
+    <h2>Что есть сейчас</h2>
+    <p class="lead">Собрали по открытым источникам: сайт проекта, профили, публикации СМИ. Если что-то устарело, поправим на диагностике.</p>
+  </div>
+
+  <table class="tbl sm">
+    <tr><th style="width:27%">Что</th><th style="width:36%">Как устроено</th><th>Где узкое место</th></tr>
+    <tr><td><b>Аудитория</b></td><td data-label="Как устроено">Около 1 млн подписчиков в Instagram, экочаты в 30+ странах</td><td data-label="Узкое место">Зарубежный зритель хочет платить картой в один клик, а такого способа нет</td></tr>
+    <tr><td><b>Продукт</b></td><td data-label="Как устроено">Посадка дерева с сертификатом: 199 ₽ в России, 990 ₸ в Казахстане, 2,5 $ для остальных стран. Есть подписка на 5 деревьев</td><td data-label="Узкое место">Сайт только на русском. Цены в долларах есть, удобной оплаты в долларах нет</td></tr>
+    <tr><td><b>Юридическое лицо</b></td><td data-label="Как устроено">Российское ИП. На сайте прямо сказано: оплата не является пожертвованием, это коммерческая деятельность</td><td data-label="Узкое место">Модель верная, но российское ИП не подключит западные платёжные системы</td></tr>
+    <tr><td><b>Приём оплаты</b></td><td data-label="Как устроено">Tribute в Telegram, Kaspi, ссылка PayPal, оплата из России</td><td data-label="Узкое место">Нет Stripe, Apple Pay, Google Pay. PayPal личный, а не бизнес-аккаунт</td></tr>
+    <tr><td><b>Поддержка рек</b></td><td data-label="Как устроено">Боны на реках в Таиланде, Казахстане и Малайзии. В шапке профиля для поддержки указаны личные реквизиты «для донатов»</td><td data-label="Узкое место">Слово «донат» и личная карта: самое слабое место всей схемы</td></tr>
+    <tr><td><b>Компания в ОАЭ</b></td><td data-label="Как устроено">Есть компания, резидентская виза и счета</td><td data-label="Узкое место">В приёме платежей не используется. Это главный неиспользованный ресурс</td></tr>
+    <tr><td><b>США</b></td><td data-label="Как устроено">Зрители из США есть, отдельного способа поддержать проект для них нет</td><td data-label="Узкое место">Американский донор привык к налоговому вычету. Сейчас его нет</td></tr>
+  </table>
+
+  <p class="body">Правильная основа уже есть: вы продаёте услугу с ценой за единицу и сертификатом. Не хватает трёх вещей: лица, которое может подключить мировые платёжные системы (это компания в ОАЭ), законного канала для пожертвований из США и чистого разделения денег по странам.</p>
+
+  <div class="note"><b>Масштаб задачи.</b> По данным сайта проекта, посажено 543 000 деревьев, цель на весну 2027 года: ещё 500 000. При цене 2,5 $ за дерево это оборот порядка миллиона долларов за сезон: такой поток нельзя вести через личные карты.</div>
+
+  <div class="pfoot"><span><b>Mg Accounting</b> · Платежи на деревья и реки</span><span>Для Алексея · 3</span></div>
+</section>
+
+<!-- ============ 03 ПРАВО ОАЭ ============ -->
+<section class="page tight">
+  <div class="sechead">
+    <div class="eyebrow">Раздел 03</div>
+    <h2>Правила ОАЭ: что можно, что нельзя</h2>
+    <p class="lead">Это главное ограничение всей конструкции. От него зависит, какие слова стоят на сайте и какие деньги идут на счёт в ОАЭ.</p>
+  </div>
+
+  <table class="tbl sm">
+    <tr><th style="width:30%">Норма</th><th style="width:42%">Что говорит</th><th>Последствия</th></tr>
+    <tr><td><b>Федеральный закон № 3 от 2021 года о пожертвованиях</b></td><td data-label="Что говорит">Физлицам сбор запрещён. Организации собирают только с лицензией или разрешением. Закон действует по всей стране, включая свободные зоны</td><td data-label="Последствия" class="num">Штраф 150 000 - 300 000 AED и (или) лишение свободы, конфискация собранного</td></tr>
+    <tr><td><b>Закон о киберпреступлениях, статья 46</b></td><td data-label="Что говорит">Нельзя создавать сайт или страницу и публиковать призывы к пожертвованиям без лицензии</td><td data-label="Последствия" class="num">Штраф 200 000 - 500 000 AED, возможно лишение свободы</td></tr>
+    <tr><td><b>Поправки от 13 декабря 2026 года</b></td><td data-label="Что говорит">Единый электронный реестр, предварительное согласование сборов на зарубежные проекты, ежегодные отчёты об использовании денег</td><td data-label="Последствия">Контроль усиливается. Номер закона и дата вступления в силу ещё не опубликованы</td></tr>
+        <tr><td><b>Разрешение рекламодателя от Медиасовета</b></td><td data-label="Что говорит">С 1 февраля 2026 года нужно всем, кто размещает рекламу в соцсетях, платную и бесплатную</td><td data-label="Последствия">Проверить, нужно ли вам как резиденту ОАЭ. Штрафы до 1 млн AED</td></tr>
+  </table>
+
+  <div class="two">
+    <div class="box yes">
+      <span class="tag g">Можно</span>
+      <h4>Продавать услугу</h4>
+      <p>Посадка дерева, уход за саженцем, установка и обслуживание бона, корпоративный пакет. Есть цена, договор-оферта, результат и отчёт.</p>
+      <p>Получать деньги за рекламу и спонсорство: это обычный коммерческий договор.</p>
+      <p>Тратить на проекты собственную прибыль компании.</p>
+    </div>
+    <div class="box no">
+      <span class="tag">Нельзя</span>
+      <h4>Собирать пожертвования</h4>
+      <p>Кнопка «Donate», слова «пожертвование», «сбор», «донат» на сайте и в платёжной форме компании ОАЭ.</p>
+      <p>Акции «1 доллар с каждой покупки уйдёт на...»: сбор денег с покупателей на благое дело тоже требует разрешения.</p>
+      <p>Название не спасает: деньги без встречной услуги остаются пожертвованием.</p>
+    </div>
+  </div>
+
+  <div class="note"><b>Позиция платёжных систем совпадает с законом.</b> Stripe в ОАЭ не открывает счета некоммерческим организациям, а благотворительный сбор поддерживает только в Австралии, Канаде, Великобритании и США. PayPal требует для пожертвований предварительного согласования. Компания, которая продаёт услугу, под эти ограничения не попадает.</div>
+
+  <div class="pfoot"><span><b>Mg Accounting</b> · Платежи на деревья и реки</span><span>Для Алексея · 4</span></div>
+</section>
+
+<!-- ============ 04 МОДЕЛЬ ============ -->
+<section class="page tight">
+  <div class="sechead">
+    <div class="eyebrow">Раздел 04</div>
+    <h2>Модель: услуга, а не пожертвование</h2>
+    <p class="lead">Так работают заметные проекты в этой нише. Это не обход закона, а честная сделка.</p>
+  </div>
+
+  <table class="tbl sm">
+    <tr><th style="width:22%">Проект</th><th style="width:30%">Форма</th><th>Как берут деньги</th></tr>
+    <tr><td><b>Mossy Earth</b></td><td data-label="Форма">Частная компания в Великобритании</td><td data-label="Как берут деньги">Членская подписка. Сами пишут: мы не благотворительная организация, членство не является пожертвованием</td></tr>
+    <tr><td><b>Planet Wild</b></td><td data-label="Форма">Компания (GmbH) в Берлине</td><td data-label="Как берут деньги">Подписка от 6 € в месяц, каждый месяц новая миссия и видеоотчёт. Отдельные пакеты для бизнеса</td></tr>
+    <tr><td><b>TeamSeas</b></td><td data-label="Форма">Кампания двух блогеров</td><td data-label="Как берут деньги">Собрано больше 33 млн $. Деньги шли напрямую двум некоммерческим партнёрам: «1 доллар = 1 фунт мусора»</td></tr>
+  </table>
+
+  <p class="body">Вам подходят обе модели сразу. Компания в ОАЭ работает как Mossy Earth и Planet Wild: продаёт услугу и подписку. Контур в США работает как TeamSeas: принимает пожертвования с вычетом.</p>
+
+  <h3 class="sub">Линейка продуктов для компании в ОАЭ</h3>
+  <table class="tbl sm">
+    <tr><th style="width:27%">Продукт</th><th style="width:40%">Что получает покупатель</th><th>Оплата</th></tr>
+    <tr><td><b>Посадить дерево</b></td><td data-label="Что получает">Именной сертификат, регион посадки, отчёт после сезона</td><td data-label="Оплата">Разовая, карта, Apple Pay, Google Pay</td></tr>
+    <tr><td><b>Деревья каждый месяц</b></td><td data-label="Что получает">5, 10 или 25 деревьев ежемесячно, личный счётчик</td><td data-label="Оплата">Подписка с автосписанием</td></tr>
+    <tr><td><b>Река под опекой</b></td><td data-label="Что получает">Обслуживание бона на конкретной реке, видеоотчёт и вес собранного мусора</td><td data-label="Оплата">Подписка или оплата месяца</td></tr>
+    <tr><td><b>Лес для компании</b></td><td data-label="Что получает">Участок от 1 000 деревьев, отчёт для ESG</td><td data-label="Оплата">Счёт, перевод</td></tr>
+    <tr><td><b>Спонсорство миссии</b></td><td data-label="Что получает">Интеграция бренда в ролик об уборке или посадке</td><td data-label="Оплата">Рекламный договор</td></tr>
+  </table>
+
+  <div class="note"><b>Что делает услугу услугой.</b> Оферта с результатом и сроком, цена за единицу, сертификат и отчёт, правила возврата, учёт предоплат как обязательств перед покупателем. Без этого банк вправе увидеть в платежах сбор пожертвований.</div>
+
+  <div class="pfoot"><span><b>Mg Accounting</b> · Платежи на деревья и реки</span><span>Для Алексея · 5</span></div>
+</section>
+
+<!-- ============ 05 АРХИТЕКТУРА ============ -->
+<section class="page tight">
+  <div class="sechead">
+    <div class="eyebrow">Раздел 05</div>
+    <h2>Архитектура: четыре контура</h2>
+    <p class="lead">Один бренд, четыре потока денег. У каждого своё юридическое лицо, свои платёжные инструменты и свои проекты.</p>
+  </div>
+
+  <table class="tbl sm">
+    <tr><th style="width:17%">Контур</th><th style="width:21%">Кто принимает</th><th style="width:31%">Чем принимает</th><th>На что идут деньги</th></tr>
+    <tr><td><b>1. Мир</b><br>доллары, евро, дирхамы</td><td data-label="Кто принимает">Компания в ОАЭ</td><td data-label="Чем принимает">Stripe (карты, Apple Pay, Google Pay, подписки), PayPal Business, счета для компаний</td><td data-label="На что идут">Проекты вне России: Таиланд, Малайзия, Казахстан, новые страны. Производство контента</td></tr>
+    <tr><td><b>2. США</b><br>пожертвования</td><td data-label="Кто принимает">Фискальный спонсор, позже своя 501(c)(3)</td><td data-label="Чем принимает">Платформа спонсора, карты, PayPal, корпоративные программы пожертвований</td><td data-label="На что идут">Реки и леса вне России по утверждённой программе</td></tr>
+    <tr><td><b>3. Россия</b><br>рубли</td><td data-label="Кто принимает">Действующее ИП</td><td data-label="Чем принимает">Интернет-эквайринг и СБП на сайте, Tribute в Telegram</td><td data-label="На что идут">Посадки и уборки в России</td></tr>
+    <tr><td><b>4. Казахстан</b><br>тенге</td><td data-label="Кто принимает">Казахстанское юрлицо или партнёр</td><td data-label="Чем принимает">Kaspi</td><td data-label="На что идут">Посадки и реки в Казахстане</td></tr>
+  </table>
+
+  <h3 class="sub">Контур США: два шага</h3>
+  <div class="two">
+    <div class="box">
+      <span class="tag g">Шаг 1 · быстро</span>
+      <h4>Фискальный спонсор</h4>
+      <p>Действующая организация 501(c)(3) принимает пожертвования на ваш проект под своим статусом. Донор получает вычет, вы получаете деньги на программу за вычетом комиссии спонсора.</p>
+      <p>Ориентир по комиссии: 9-10% у Earth Island Institute. Но он требует базу проекта в США. Зарубежные команды принимают не все, поэтому подаём заявки нескольким: EarthShare, Global Impact и другим.</p>
+    </div>
+    <div class="box">
+      <span class="tag">Шаг 2 · при объёме</span>
+      <h4>Своя 501(c)(3)</h4>
+      <p>Некоммерческая корпорация в одном из штатов и заявление в налоговую службу. Пошлина 600 $ по форме 1023, срок от 3 до 6 месяцев. Упрощённая форма за 275 $ подходит только при сборах до 50 000 $ в год.</p>
+      <p>Нужны независимый совет директоров и счёт в американском банке.</p>
+    </div>
+  </div>
+
+  <div class="note"><b>Казахстан.</b> Для собственного некоммерческого лица есть вариант в МФЦА: Non-profit Incorporated Organisation, регистрационный сбор 1 500 $ при подаче онлайн. Решаем после запуска контуров 1 и 2.</div>
+
+  <div class="pfoot"><span><b>Mg Accounting</b> · Платежи на деревья и реки</span><span>Для Алексея · 6</span></div>
+</section>
+
+<!-- ============ 06 ИНСТРУМЕНТЫ ============ -->
+<section class="page tight">
+  <div class="sechead">
+    <div class="eyebrow">Раздел 06</div>
+    <h2>Платёжные инструменты</h2>
+    <p class="lead">Что подключаем, сколько стоит и что важно знать заранее. Тарифы публичные, сверены на 24 декабря 2026 года.</p>
+  </div>
+
+  <table class="tbl sm">
+    <tr><th style="width:19%">Инструмент</th><th style="width:27%">Комиссия</th><th style="width:27%">Сильные стороны</th><th>Ограничения</th></tr>
+    <tr><td><b>Stripe ОАЭ</b><br>основной</td><td data-label="Комиссия" class="num">2,9% + 1 AED. Иностранная карта +1%. Конвертация +1%</td><td data-label="Сильные стороны">Карты Visa и Mastercard, Apple Pay, Google Pay, подписки, платёжные ссылки, 135+ валют</td><td data-label="Ограничения">Выплата на счёт через 5 рабочих дней. Карты «Мир» и подсанкционные банки не обслуживает</td></tr>
+    <tr><td><b>PayPal Business ОАЭ</b><br>второй</td><td data-label="Комиссия" class="num">Порядка 3,4-4,9% плюс около 4% за конвертацию</td><td data-label="Сильные стороны">Привычен покупателям из США и Европы. Заменяет личную ссылку PayPal</td><td data-label="Ограничения">Нужна торговая лицензия. Расчёты в долларах. Дороже Stripe</td></tr>
+    <tr><td><b>Местный шлюз</b><br>запасной</td><td data-label="Комиссия" class="num">Ziina: 2,6% + 1 AED, иностранная карта +1,5%</td><td data-label="Сильные стороны">Резерв, если основной аккаунт заморожен на проверку</td><td data-label="Ограничения">Слабее по подпискам и по иностранным картам</td></tr>
+    <tr><td><b>Tribute</b><br>Telegram</td><td data-label="Комиссия" class="num">10% за всё</td><td data-label="Сильные стороны">Оплата внутри Telegram, карты любых стран и «Мир», рубли, евро, доллары</td><td data-label="Ограничения">Дорого. Оставляем для русскоязычной аудитории и подписок в Telegram</td></tr>
+    <tr><td><b>Kaspi</b><br>Казахстан</td><td data-label="Комиссия">По тарифу для бизнеса</td><td data-label="Сильные стороны">Главный способ оплаты в Казахстане</td><td data-label="Ограничения">Нужно казахстанское лицо</td></tr>
+      </table>
+
+  <h3 class="sub">Как снизить комиссию Stripe</h3>
+  <p class="body">Покупатель из США платит иностранной картой: 2,9% + 1% = 3,9% и 1 AED с платежа. Если выставлять цену в долларах и получать выплаты на долларовый счёт компании, конвертация не нужна и ещё 1% не теряется. Для платежа в 2,5 $ фиксированный дирхам съедает больше 10%, поэтому минимальный чек на сайте стоит поставить от 5 деревьев. С ростом оборота Stripe даёт индивидуальный тариф.</p>
+
+  <div class="note"><b>Что понадобится для Stripe.</b> Торговая лицензия ОАЭ, устав, подтверждение счёта в банке ОАЭ, паспорт, Emirates ID и резидентская виза владельца. Stripe работает с компаниями свободных зон. На сайте до подачи заявки должны быть оферта, цены, контакты и правила возврата, без слова «donate».</div>
+
+  <div class="pfoot"><span><b>Mg Accounting</b> · Платежи на деревья и реки</span><span>Для Алексея · 7</span></div>
+</section>
+
+<!-- ============ 07 РОССИЯ И САНКЦИИ ============ -->
+<section class="page tight">
+  <div class="sechead">
+    <div class="eyebrow">Раздел 07</div>
+    <h2>Рубли, банки и санкционные правила</h2>
+    <p class="lead">Российский паспорт владельца не закрывает ни Stripe, ни счета в ОАЭ. Закрывает их неаккуратное смешение потоков.</p>
+  </div>
+
+  <div class="verdict">
+    <h4>Правило стены</h4>
+    <p><b>Рубли идут на проекты в России. Валюта идёт на проекты за её пределами.</b> Компания в ОАЭ не получает переводов из российских банков и не финансирует работы в России. Некоммерческий контур в США тоже. Это одно правило снимает сразу четыре риска, описанные ниже.</p>
+  </div>
+
+  <div class="risk">
+    <div class="risk-item">
+      <h4>Банки ОАЭ</h4>
+      <p>С 2024 года банки ОАЭ ограничивают платежи, связанные с Россией, и закрывают счета из-за угрозы вторичных санкций. К клиентам с российским паспортом применяют усиленную проверку. Поступления из подсанкционных банков почти гарантируют вопросы.</p>
+    </div>
+    <div class="risk-item">
+      <h4>Платёжные системы</h4>
+      <p>Россия не входит в список стран, гражданам которых Stripe отказывает. Но Stripe не проводит операции с подсанкционными российскими банками и не принимает «Мир». Карты, выпущенные в России, за рубежом не работают. Значит, российский покупатель платит только через российский контур.</p>
+    </div>
+    <div class="risk-item">
+      <h4>Американские правила</h4>
+      <p>Для некоммерческих организаций действует генеральная лицензия OFAC № 27: она разрешает проекты по охране природы в России. Но спонсоры и банки в США таких переводов избегают. Надёжнее не вести российские проекты через этот контур.</p>
+    </div>
+    <div class="risk-item">
+      <h4>Российское регулирование</h4>
+      <p>Иностранное финансирование публичного человека с большой аудиторией регулируется отдельным законом. Когда зарубежные деньги не заходят в российские проекты, вопросов меньше. Подтвердить у российского юриста.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">Криптовалюта</h3>
+  <p class="body">Через компанию в ОАЭ принимать USDT, биткоин и другие токены в оплату услуг нельзя: это прямой запрет Центробанка для продавцов. Криптовалюту можно оставить там, где её принимает сама платформа, например Tribute в российском контуре, или подключить позже в американском контуре через специализированного провайдера. TeamSeas, например, принимал и криптопожертвования.</p>
+
+  <div class="note"><b>Переводы на личную карту.</b> Регулярные поступления от множества людей на карту физлица банк вправе счесть неоформленным бизнесом и ограничить операции. Российский покупатель должен платить на сайте через ИП: картой или по СБП, с чеком.</div>
+
+  <div class="pfoot"><span><b>Mg Accounting</b> · Платежи на деревья и реки</span><span>Для Алексея · 8</span></div>
+</section>
+
+<!-- ============ 08 НАЛОГИ ============ -->
+<section class="page tight">
+  <div class="sechead">
+    <div class="eyebrow">Раздел 08</div>
+    <h2>Налоги и личный статус</h2>
+    <p class="lead">Три страны, три набора правил. Ниже то, что влияет на конструкцию. Точный расчёт делаем на ваших цифрах.</p>
+  </div>
+
+  <table class="tbl sm">
+    <tr><th style="width:21%">Где</th><th style="width:45%">Правило</th><th>Что это значит для вас</th></tr>
+    <tr><td><b>ОАЭ</b><br>налог на прибыль</td><td data-label="Правило">9% с прибыли свыше 375 000 AED. Льгота для малого бизнеса: при выручке до 3 млн AED налог не платится. Льготу продлили на периоды до 31 декабря 2029 года</td><td data-label="Что значит">На старте налог нулевой, но регистрация и декларация обязательны. При выручке выше 3 млн AED считаем заранее</td></tr>
+    <tr><td><b>ОАЭ</b><br>НДС</td><td data-label="Правило">Регистрация обязательна при обороте свыше 375 000 AED. Услуги покупателям за пределами ОАЭ, как правило, облагаются по ставке 0%</td><td data-label="Что значит">Регистрация понадобится быстро. Ставку для каждого продукта подтверждаем до запуска</td></tr>
+    <tr><td><b>ОАЭ</b><br>лицензия</td><td data-label="Правило">Компания вправе вести только те виды деятельности, что указаны в лицензии</td><td data-label="Что значит">Проверяем и при необходимости добавляем: экологические услуги, онлайн-продажи, реклама</td></tr>
+    <tr><td><b>Таиланд</b><br>личный налог</td><td data-label="Правило">180 дней в году делают человека налоговым резидентом. Зарубежный доход, заработанный с 2024 года и ввезённый в Таиланд, облагается по шкале от 0 до 35%. Обещанная льгота на декабрь 2026 года не принята</td><td data-label="Что значит">Считаем, сколько денег реально ввозится в Таиланд. Долгосрочная виза LTR освобождает зарубежный доход от налога</td></tr>
+    <tr><td><b>Таиланд</b><br>право на работу</td><td data-label="Правило">Виза DTV разрешает удалённую работу на зарубежную компанию. Работать на тайских клиентов по ней нельзя. Съёмка контента в Таиланде на продажу остаётся спорной зоной</td><td data-label="Что значит">Проверить визовый статус под реальную деятельность: съёмки, найм местных рабочих, работа с властями</td></tr>
+    <tr><td><b>Таиланд</b><br>компания</td><td data-label="Правило">Если компанией ОАЭ управляют из Таиланда, налоговая вправе поставить вопрос о постоянном представительстве</td><td data-label="Что значит">Нужен короткий письменный вывод тайского налогового консультанта</td></tr>
+      </table>
+
+  <h3 class="sub">Статус резидента ОАЭ и российское ИП</h3>
+  <p class="body">Резидентская виза и Emirates ID нужны и банку, и Stripe. Чтобы виза не аннулировалась, в ОАЭ, как правило, нужно въезжать не реже раза в 180 дней. Банк может спросить, где вы фактически живёте и откуда управляете компанией: ответ должен быть готов заранее и совпадать во всех анкетах. Российское ИП платит налог по своему режиму независимо от страны проживания, проверяем только лимиты под рост оборота.</p>
+
+
+  <div class="pfoot"><span><b>Mg Accounting</b> · Платежи на деревья и реки</span><span>Для Алексея · 9</span></div>
+</section>
+
+<!-- ============ 09 ПЛАН ============ -->
+<section class="page tight">
+  <div class="sechead">
+    <div class="eyebrow">Раздел 09</div>
+    <h2>План запуска</h2>
+    <p class="lead">Сроки ориентировочные. Они зависят от проверки в Stripe, банке и у фискального спонсора.</p>
+  </div>
+
+  <div class="tl">
+    <div class="tl-item">
+      <div class="when">Неделя 1</div>
+      <h4>Диагностика и быстрые правки</h4>
+      <p>Проверяем лицензию и счета компании в ОАЭ, текущие потоки, визовый статус. Убираем из профилей реквизиты личной карты и слово «донаты». Готовим ответы на вопросы банка о новом потоке.</p>
+    </div>
+    <div class="tl-item">
+      <div class="when">Недели 2-4</div>
+      <h4>Мировой контур через ОАЭ</h4>
+      <p>Английская версия сайта, оферта, правила возврата, сертификат. Заявки в Stripe и PayPal Business. Запуск разовой оплаты и подписки в долларах. Регистрация по НДС, если оборот уже выше порога.</p>
+    </div>
+    <div class="tl-item">
+      <div class="when">Месяцы 2-3</div>
+      <h4>Контур США и продажи бизнесу</h4>
+      <p>Заявки нескольким фискальным спонсорам, программа и бюджет проекта на английском. Пакеты для компаний и спонсоров. Формат отчёта: фото, координаты, вес мусора, приживаемость.</p>
+    </div>
+    <div class="tl-item">
+      <div class="when">Месяцы 4-9</div>
+      <h4>Масштаб и устойчивость</h4>
+      <p>Своя 501(c)(3), если сборы в США этого требуют. Казахстанское лицо под Kaspi. Запасной платёжный шлюз. Годовой публичный отчёт о деньгах и результатах.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">Что нужно от вас для диагностики</h3>
+  <div class="ask">
+    <div>Лицензия и устав компании в ОАЭ, список банков и валют счетов</div>
+    <div>Сколько денег и из каких стран приходит сейчас, по каналам</div>
+    <div>На кого оформлены PayPal и Kaspi</div>
+    <div>Через кого сейчас идёт «оплата из России» на сайте</div>
+    <div>Какая у вас виза в Таиланде и сколько дней в году вы там</div>
+    <div>Сколько дней в году вы в ОАЭ и в России</div>
+    <div>Кто исполняет работы в каждой стране: свои люди, подрядчики, партнёры</div>
+    <div>Есть ли в США человек или организация, готовые войти в совет</div>
+  </div>
+
+  <div class="pfoot"><span><b>Mg Accounting</b> · Платежи на деревья и реки</span><span>Для Алексея · 10</span></div>
+</section>
+
+<!-- ============ 10 РИСКИ И ШАГ ============ -->
+<section class="page tight">
+  <div class="sechead">
+    <div class="eyebrow">Раздел 10</div>
+    <h2>Что может пойти не так</h2>
+    <p class="lead">Шесть рисков, которые закрываем на старте, а не после первой блокировки.</p>
+  </div>
+
+  <div class="risk">
+    <div class="risk-item"><h4>Заморозка аккаунта Stripe</h4><p>Новый аккаунт с быстрым ростом и мелкими платежами часто уходит на проверку. Держим готовый пакет документов, отчёты о посадках и второй шлюз.</p></div>
+    <div class="risk-item"><h4>Вопросы банка</h4><p>Тысячи мелких поступлений от физлиц выглядят необычно. Заранее даём банку описание модели, оферту и договор со Stripe.</p></div>
+    <div class="risk-item"><h4>Слова на сайте</h4><p>Одна кнопка «Donate» на странице компании ОАЭ превращает продажу услуги в сбор пожертвований. Тексты и рекламу вычитываем до запуска.</p></div>
+    <div class="risk-item"><h4>Возвраты и споры</h4><p>Покупатель вправе оспорить платёж. Сертификат, отчёт и понятные правила возврата снижают долю споров и берегут аккаунт.</p></div>
+    <div class="risk-item"><h4>Невыполненные обещания</h4><p>Деньги за дерево получены сегодня, посадка через полгода. Нужен учёт обязательств и резерв, чтобы продажи не обгоняли возможности посадки.</p></div>
+    <div class="risk-item"><h4>Смешение контуров</h4><p>Один перевод из российского банка на счёт в ОАЭ может стоить всего счёта. Стена между контурами закрепляется в договорах и в учёте.</p></div>
+  </div>
+
+  <div class="final">
+    <div class="eyebrow">Следующий шаг</div>
+    <h2>Созвон 30 минут</h2>
+    <p>Пройдём отчёт, сверим исходные данные и договоримся о диагностике. После неё назовём точный состав работ, сроки и стоимость сопровождения.</p>
+    <div class="contacts">
+      <div class="contact"><span>Сайт</span><b>maizongroup.com</b></div>
+      <div class="contact"><span>Email</span><b>hello@maizongroup.com</b></div>
+      <div class="contact"><span>Telegram</span><b>@stanistar888</b></div>
+    </div>
+  </div>
+
+  <div class="pfoot"><span><b>Mg Accounting</b> · Платежи на деревья и реки</span><span>Для Алексея · 11</span></div>
+</section>
+
+<!-- ============ ИСТОЧНИКИ ============ -->
+<section class="page tight">
+  <div class="sechead">
+    <div class="eyebrow">Приложение</div>
+    <h2>Источники</h2>
+    <p class="lead">Нормы, тарифы и примеры, на которые опирается отчёт. Все сверены 24 декабря 2026 года.</p>
+  </div>
+  <div class="src">
+    <div>Закон ОАЭ № 3 от 2021 года о пожертвованиях: <a href="https://uaelegislation.gov.ae/en/legislations/1500/download">uaelegislation.gov.ae</a></div>
+    <div>Разбор закона и штрафов: <a href="https://hzlegal.ae/blog/fundraising-uae-donation-permits-online-campaigns-corporate-sponsorship-criminal-risk">hzlegal.ae</a>, <a href="https://www.lexismiddleeast.com/news/2026-02-26_3/en">Lexis Middle East</a></div>
+    <div>Поправки декабря 2026 года: <a href="https://taxadepts.com/uae-donations-charities-donors-new-rules">taxadepts.com</a></div>
+    <div>Stripe, ограничения и требования в ОАЭ: <a href="https://stripe.com/legal/restricted-businesses">stripe.com</a>, <a href="https://support.stripe.com/questions/what-types-of-businesses-can-open-a-uae-account">support.stripe.com</a></div>
+    <div>Тарифы Stripe в ОАЭ: <a href="https://stripe.com/ae/pricing">stripe.com/ae/pricing</a></div>
+    <div>PayPal, правила допустимого использования: <a href="https://www.paypal.com/c2/legalhub/acceptableuse-full">paypal.com</a></div>
+    <div>Запрет криптовалюты для продавцов: <a href="https://muhami.ae/articles/accepting-crypto-payments-in-the-uae-merchant-sale-or-regulated-activity/">muhami.ae</a></div>
+    <div>Льгота малому бизнесу до 2029 года: <a href="https://mof.gov.ae/en/news/ministry-of-finance-announces-extension-of-small-business-relief-for-corporate-tax-purposes-until-31-december-2029/">mof.gov.ae</a></div>
+    <div>Разрешение рекламодателя: <a href="https://gulfnews.com/uae/new-uae-law-advertiser-permit-now-mandatory-for-influencers-and-creators-for-social-media-1.500427938">gulfnews.com</a></div>
+    <div>Банки ОАЭ и вторичные санкции: <a href="https://globallawexperts.com/news/u-s-eu-and-uk-sanctions-in-the-uae-how-far-do-they-really-reach-25-june-2026">globallawexperts.com</a></div>
+    <div>Генеральная лицензия OFAC № 27: <a href="https://ofac.treasury.gov/media/922211/download">ofac.treasury.gov</a></div>
+    <div>Таиланд, налог на ввезённый доход: <a href="https://www.forvismazars.com/th/en/insights/doing-business-in-thailand/tax/tax-rules-on-foreign-sourced-income">Forvis Mazars</a>, <a href="https://www.thailandelitevisas.com/thailand-foreign-income-tax-2026/">thailandelitevisas.com</a></div>
+    <div>Таиланд, виза DTV: <a href="https://www.fragomen.com/insights/thailand-destination-thailand-remote-work-visa-introduced.html">Fragomen</a></div>
+    <div>501(c)(3), пошлины и сроки: <a href="https://www.foley.com/insights/publications/2026/05/establishing-a-new-section-501c3-organization/">Foley</a>, <a href="https://www.irs.gov/node/39891">irs.gov</a></div>
+    <div>Фискальные спонсоры: <a href="https://fiscalsponsordirectory.org/earth-island-institute/">Earth Island</a>, <a href="https://www.earthshare.org/fiscal-sponsorship/">EarthShare</a>, <a href="https://charity.org/fiscal-sponsorship/">Global Impact</a></div>
+    <div>МФЦА, некоммерческая организация: <a href="https://afsa.aifc.kz/registration/types-of-participants/non-profit-incorporated-organisation/">afsa.aifc.kz</a></div>
+    <div>Модели: <a href="https://mossy.earth/methodologies/business-ethos">Mossy Earth</a>, <a href="https://planetwild.com/">Planet Wild</a>, <a href="https://teamseas.org/all-donors/">TeamSeas</a></div>
+    <div>Tribute: <a href="https://wiki.tribute.tg/ru/general/voprosy-i-otvety">wiki.tribute.tg</a>. Проект: <a href="https://sibirsky.world/">sibirsky.world</a></div>
+  </div>
+
+
+  <div class="legal">
+    <b>Maizon Group LLC-FZ</b> · Бухгалтерия и регистрация компаний в 11 странах · Лицензия 2423151.01<br>
+    Отчёт подготовлен 24 декабря 2026 года по открытым источникам и сведениям, переданным клиентом. Тарифы, ставки и нормы сверены на эту дату и могут измениться. Сведения о текущей схеме клиента взяты из публичных страниц и уточняются на диагностике. Mg не консультирует по праву Таиланда, США, России и Казахстана: эти части подтверждают местные консультанты. Материал носит информационный характер, не является юридическим заключением и публичной офертой.
+  </div>
+
+
+  <div class="pfoot"><span><b>Mg Accounting</b> · Платежи на деревья и реки</span><span>Для Алексея · 12</span></div>
+</section>
+
+
+</div>
+
+<a class="dl" href="Mg-Platezhi-na-derevya-i-reki-Sibirsky.pdf" download>
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5v8.5M4.5 7L8 10.5 11.5 7M2 13.5h12"/></svg>
+  Скачать PDF
+</a>
+
+</body>
+</html>
