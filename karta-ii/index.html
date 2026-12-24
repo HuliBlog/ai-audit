@@ -215,7 +215,7 @@ button,input,select{font:inherit;color:inherit}
     <label><span data-t="lRate"></span><input id="rate" type="number" min="0" max="10000" inputmode="decimal"></label>
     <label><span data-t="lCur"></span><select id="cur"><option>EUR</option><option>USD</option><option>AED</option><option>RUB</option></select></label></div></div>
   <div class="q"><h2 data-t="qContact"></h2><p class="hint" data-t="hContact"></p>
-    <div class="contact"><input id="contact" autocomplete="email" data-ph="phContact"><input id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <div class="contact"><input id="contact" autocomplete="off" autocapitalize="none" spellcheck="false" aria-required="true" data-ph="phContact"><input id="email" type="email" autocomplete="email" data-ph="phEmail"><input id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     <button class="go" id="go" type="submit" data-t="build"></button></div>
     <div class="msg" id="msg" role="status"></div>
     <p class="small" data-t="privacy"></p>
@@ -410,10 +410,10 @@ qRole:"Кто вы",hRole:"От этого зависит, на чём сдел�
 qCos:"Ваши компании",hCos:"По строке на каждую компанию: страна, где ведётся учёт и кто его ведёт.",
 cCountry:"Страна",cSystem:"Учётная система",cKeeper:"Кто ведёт учёт",addCo:"+ Добавить компанию",
 qPains:"Что мешает в финансах группы",hPains:"Отметьте всё, что знакомо.",qOps:"Сколько операций в месяц по всей группе",
-qContact:"Как с вами связаться",hContact:"Почта или Telegram. Карта откроется сразу на этой странице, её можно скачать в PDF.",
-phContact:"name@company.com или @telegram",build:"Получить карту",
+qContact:"Как с вами связаться",hContact:"Telegram обязателен: ник или номер телефона. Почта по желанию. Карта откроется сразу на этой странице, её можно скачать в PDF.",
+phContact:"@telegram или +971 50 000 00 00",phEmail:"Почта, необязательно",build:"Получить карту",
 privacy:"План собирается из ваших ответов по правилам, которые составила команда Mg. Ответы видит только команда Mg.",
-errContact:"Укажите почту или Telegram.",errTasks:"Отметьте хотя бы одну задачу.",errSend:"Карта готова, но заявку отправить не удалось. Скачайте PDF или напишите нам.",
+errContact:"Укажите ник в Telegram или номер телефона с кодом страны.",errEmail:"Проверьте почту или оставьте поле пустым.",errTasks:"Отметьте хотя бы одну задачу.",errSend:"Карта готова, но заявку отправить не удалось. Скачайте PDF или напишите нам.",
 mapEyebrow:"Mg DigitAI",pdf:"Скачать PDF",edit:"Изменить ответы",
 secGroup:"Ваша группа сегодня",secFind:"Где финансы группы теряют деньги и время",secRoad:"Порядок в финансах: основа для ИИ",secDl:"Ближайшие сроки по вашим юрисдикциям",secSvc:"Решения Mg под вашу карту",
 dlNote:"Сроки рассчитаны по календарю Mg FinView для финансового года по 31 декабря. Перед подачей проверьте у бухгалтера. Полный календарь: finview.greennovation.co/calendar",
@@ -557,10 +557,10 @@ qRole:"Your role",hRole:"It sets the focus of the plan.",
 qCos:"Your companies",hCos:"One row per company: country, where the books are kept and who keeps them.",
 cCountry:"Country",cSystem:"Accounting system",cKeeper:"Who keeps the books",addCo:"+ Add a company",
 qPains:"What gets in the way in group finance",hPains:"Tick everything that sounds familiar.",qOps:"Transactions per month across the group",
-qContact:"How to reach you",hContact:"Email or Telegram. The map opens right away on this page and can be saved as a PDF.",
-phContact:"name@company.com or @telegram",build:"Get the map",
+qContact:"How to reach you",hContact:"Telegram is required: username or phone number. Email is optional. The map opens right away on this page and can be saved as a PDF.",
+phContact:"@telegram or +971 50 000 00 00",phEmail:"Email, optional",build:"Get the map",
 privacy:"The plan is built from your answers by rules the Mg team wrote. Only the Mg team sees the answers.",
-errContact:"Enter an email or Telegram.",errTasks:"Tick at least one task.",errSend:"The map is ready, but the request was not sent. Download the PDF or write to us.",
+errContact:"Enter your Telegram username or a phone number with country code.",errEmail:"Check the email or leave the field empty.",errTasks:"Tick at least one task.",errSend:"The map is ready, but the request was not sent. Download the PDF or write to us.",
 mapEyebrow:"Mg DigitAI",pdf:"Download PDF",edit:"Change answers",
 secGroup:"Your group today",secFind:"Where group finance loses money and time",secRoad:"Finance in order: the base for AI",secDl:"Next deadlines in your jurisdictions",secSvc:"Mg solutions for your map",
 dlNote:"Deadlines come from the Mg FinView calendar for a financial year ending 31 December. Check with your accountant before filing. Full calendar: finview.greennovation.co/calendar",
@@ -792,13 +792,18 @@ function answersText(){var t=I.ru,H=hours(),o=[],names=function(keys,on,d){retur
     if(path==="biz"){add("Финансы",names(PAINS,pains,t.pains));if(ops)add("Операций в месяц",t.ops[ops])}
     add("Готовность",ready().map(function(x){return t.areas[x[0]]+" "+x[1]+"%"}).join(", "))}
   return o.join("\n").slice(0,3000)}
+/* Telegram: @ник, ник, ссылка t.me или телефон с кодом страны; иначе пустая строка */
+function tgContact(){var v=$("contact").value.trim(),u=v.replace(/^(https?:\/\/)?(www\.)?(t\.me|telegram\.me)\//i,"").replace(/^@/,"").replace(/[\/?].*$/,"");
+  if(/^[a-z][a-z0-9_]{3,31}$/i.test(u))return "@"+u;
+  var d=v.replace(/[\s().-]/g,"").replace(/^00/,"+");
+  return /^\+?\d{9,15}$/.test(d)?(d[0]==="+"?d:"+"+d):""}
 function send(service){var t=T(),a=last||analyse();
   var biz=path==="biz",full=deep&&biz;
   var systems=full?cos.map(function(co){return co.c+":"+co.s+":"+co.k}).join(" ").slice(0,200):"";
   if($("website").value)return Promise.resolve(true);
   /* приёмник анкет Mg: таблица «Анкеты», письмо на info@ и сообщение в Telegram */
   return fetch("https://script.google.com/macros/s/AKfycbyD0x_m3pR8nmB0sFk9ci46lMgGOWO2pBquoVyVsvljDY5m1zCmMZXfp_TLEaDvyL_u4A/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify({levelName:"Анкета: Карта внедрения ИИ"+(service?" - "+I.ru.sol[service].n:""),company:(biz?"Бизнес":"Своя работа")+", "+I.ru.roles[role],contactName:$("contact").value.trim(),
+    body:JSON.stringify({levelName:"Анкета: Карта внедрения ИИ"+(service?" - "+I.ru.sol[service].n:""),company:(biz?"Бизнес":"Своя работа")+", "+I.ru.roles[role],contactName:[tgContact(),$("email").value.trim()].filter(Boolean).join(" · "),
       note:"Язык: "+lang+(SRC?"\nИсточник: "+SRC:"")+(promoOn()?"\nПромокод: TAXERA":"")+(systems?"\nКомпании: "+systems:"")+"\n"+answersText()})})
     .then(function(r){return r.json()}).then(function(x){return !!(x&&x.ok)}).catch(function(){return false})}
 
@@ -806,7 +811,8 @@ $("add").onclick=function(){cos.push({c:"CY",s:"qbo",k:"out"});renderQuiz()};
 function show(btn,msg){$(btn).disabled=true;renderMap();$("map").scrollIntoView({behavior:"smooth"});send("").then(function(ok){$(btn).disabled=false;if(!ok)$(msg).textContent=T().errSend})}
 $("quiz").addEventListener("submit",function(e){e.preventDefault();var t=T();$("msg").textContent="";
   if(!picked(TASKS,tasks).length){$("msg").textContent=t.errTasks;return}
-  if($("contact").value.trim().length<3){$("msg").textContent=t.errContact;$("contact").focus();return}
+  if(!tgContact()){$("msg").textContent=t.errContact;$("contact").focus();return}
+  if($("email").value.trim()&&!/^\S+@\S+\.\S+$/.test($("email").value.trim())){$("msg").textContent=t.errEmail;$("email").focus();return}
   show("go","msg")});
 $("goMore").onclick=function(){$("deep").style.display="block";$("deep").scrollIntoView({behavior:"smooth"})};
 $("deep").addEventListener("submit",function(e){e.preventDefault();$("msg2").textContent="";
